@@ -14,10 +14,9 @@ import {
   undo,
 } from './engine'
 import { glossary } from './glossary'
-import { args as godArgs, views as godViews } from './godData'
 import { Library, Medallion } from './Library'
 import { LogoMark } from './Logo'
-import { findPhilosopher, libSchools, philosophers } from './libraryData'
+import { findPhilosopher } from './libraryData'
 import { problemMetas } from './problems'
 import { go, href, useRoute, type Route } from './router'
 import { Rich, Term } from './Rich'
@@ -186,7 +185,7 @@ function progressOf(game: GameState | undefined, lang: Lang) {
   }
 }
 
-function PlayCards({ lang, games, hints = false }: { lang: Lang; games: Games; hints?: boolean }) {
+function PlayCards({ lang, games, detailed = false }: { lang: Lang; games: Games; detailed?: boolean }) {
   const items = [
     { mode: 'main' as const, link: href.story, art: 'store', title: home.story, hint: home.storyHint },
     { mode: 'problems' as const, link: href.experiments, art: 'p-trolley', title: home.experiments, hint: home.experimentsHint },
@@ -200,8 +199,8 @@ function PlayCards({ lang, games, hints = false }: { lang: Lang; games: Games; h
             <Art name={item.art} />
             <span className="play-card-body">
               <strong>{t(lang, item.title)}</strong>
-              {hints && <span className="muted">{t(lang, item.hint)}</span>}
-              {progress && (
+              {detailed && <span className="muted">{t(lang, item.hint)}</span>}
+              {detailed && progress && (
                 <span className="progress-line">
                   <span className="meter">
                     <span style={{ width: `${Math.min(progress.fraction, 1) * 100}%` }} />
@@ -253,18 +252,12 @@ function LearnCards({ lang }: { lang: Lang }) {
       <a className="learn-card featured" href={href.god}>
         <Art name="god" fill />
         <span className="learn-card-body">
-          <span className="tag">
-            {godViews.length} {t(lang, home.views)} · {godArgs.length} {t(lang, home.args)}
-          </span>
           <strong>{t(lang, lib.tabGod)}</strong>
         </span>
       </a>
       <a className="learn-card" href={href.learn}>
         <LearnGlyph kind="schools" />
         <strong>{t(lang, lib.tabSchools)}</strong>
-        <span className="count">
-          {libSchools.length} {t(lang, lib.schoolsCount)}
-        </span>
       </a>
       <a className="learn-card" href={href.people}>
         <span className="faces">
@@ -273,9 +266,6 @@ function LearnCards({ lang }: { lang: Lang }) {
           ))}
         </span>
         <strong>{t(lang, lib.tabPeople)}</strong>
-        <span className="count">
-          {philosophers.length} {t(lang, lib.peopleCount)}
-        </span>
       </a>
       <a className="learn-card" href={href.timeline}>
         <LearnGlyph kind="timeline" />
@@ -289,12 +279,9 @@ function LearnCards({ lang }: { lang: Lang }) {
   )
 }
 
-function SectionHead({ title, link, num }: { title: string; link: string; num: string }) {
+function SectionHead({ title, link }: { title: string; link: string }) {
   return (
     <header className="section-head">
-      <span className="section-num" aria-hidden="true">
-        {num}
-      </span>
       <div>
         <h2>
           <a href={link}>{title}</a>
@@ -533,11 +520,11 @@ export default function App() {
               <h1 className="home-title">{t(lang, ui.title)}</h1>
             </div>
             <section className="home-section">
-              <SectionHead num="01" title={t(lang, home.playTitle)} link={href.play} />
+              <SectionHead title={t(lang, home.playTitle)} link={href.play} />
               <PlayCards lang={lang} games={games} />
             </section>
             <section className="home-section">
-              <SectionHead num="02" title={t(lang, home.learnTitle)} link={href.learn} />
+              <SectionHead title={t(lang, home.learnTitle)} link={href.learn} />
               <LearnCards lang={lang} />
             </section>
             <p className="keys">{t(lang, ui.tapHint)}</p>
@@ -570,7 +557,7 @@ export default function App() {
           <section className="play-hub">
             <h1>{t(lang, home.playTitle)}</h1>
             <p className="lede-sm">{t(lang, home.playHubLede)}</p>
-            <PlayCards lang={lang} games={games} hints />
+            <PlayCards lang={lang} games={games} detailed />
             <p className="keys">
               {t(lang, ui.tapHint)} {t(lang, ui.keysHint)}
             </p>

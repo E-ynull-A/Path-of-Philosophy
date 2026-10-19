@@ -3197,3 +3197,13 @@ blockquote {
     grid-template-rows: 150px auto;
   }
 }
+
+/* home: headings stand alone, no markers next to them */
+.section-head {
+  align-items: baseline;
+  gap: 0;
+}
+
+.section-head h2 {
+  margin: 0;
+}
