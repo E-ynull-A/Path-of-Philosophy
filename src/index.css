@@ -3613,3 +3613,77 @@ blockquote {
     display: none;
   }
 }
+
+/* side panel: larger, easier to read */
+.layout,
+.layout.wide {
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.layout .side h3,
+.journal-toggle {
+  font-size: 0.8rem;
+}
+
+.layout .side .sual {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.layout .side .hint {
+  font-size: 0.94rem;
+}
+
+.compass-top {
+  font-size: 1.04rem;
+}
+
+.compass-top .school-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.compass-track {
+  height: 5px;
+}
+
+.lead-tag {
+  font-size: 0.68rem;
+}
+
+.compass-empty {
+  font-size: 0.92rem;
+}
+
+.count-chip {
+  font-size: 0.78rem;
+}
+
+.layout .entry {
+  font-size: 0.98rem;
+}
+
+.layout .entry-quote {
+  font-size: 1.12rem;
+}
+
+.sual-head .logo-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.tip.compact {
+  font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+  .layout,
+  .layout.wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tip .tip-more {
+  display: block;
+  width: fit-content;
+}
