@@ -89,7 +89,7 @@ export const libSchools: LibSchool[] = [
   {
     id: 'kantian',
     inGame: true,
-    name: { az: 'Vəzifə etikası', en: 'Duty ethics' },
+    name: { az: 'Deontologiya', en: 'Deontology' },
     tagline: {
       az: 'Bəzi şeylər nəticəsindən asılı olmayaraq doğru və ya yanlışdır.',
       en: 'Some things are right or wrong whatever the outcome.',
@@ -149,7 +149,7 @@ export const libSchools: LibSchool[] = [
   {
     id: 'buddhist',
     inGame: true,
-    name: { az: 'Buddist mərhəmət', en: 'Buddhist compassion' },
+    name: { az: 'Buddizm', en: 'Buddhism' },
     tagline: {
       az: 'Əziyyətin kökü yapışmaqdadır; mərhəmət onu yüngülləşdirir.',
       en: 'Suffering is rooted in clinging; compassion eases it.',

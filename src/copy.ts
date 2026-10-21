@@ -22,11 +22,17 @@ export const ui = {
   },
   continue: { az: 'Davam et', en: 'Continue' },
   journal: { az: 'Jurnal', en: 'Journal' },
-  compass: { az: 'Kompas', en: 'Compass' },
+  compass: { az: 'Düşüncə kompası', en: 'Thinking compass' },
+  closest: { az: 'ən yaxın', en: 'closest' },
+  promptLabel: { az: 'Sual soruşur', en: 'Sual asks' },
+  compassEmpty: {
+    az: 'İlk seçimindən sonra burada hansı cərəyana yaxın olduğun görünəcək.',
+    en: 'After your first choice, this shows which school you are closest to.',
+  },
   sual: { az: 'Sual', en: 'Sual' },
   sualIntro: {
-    az: 'Mən Sualam. Sənə “belə et” demirəm. Yalnız soruşuram. Çətin cümlə gələndə də qorxma — izah seçimdən sonra, sadə dildə gələcək.',
-    en: 'I am Sual. I will not tell you what to do. I only ask. If a sentence feels hard, wait — the explanation comes after the choice, in plain language.',
+    az: 'Mən Sualam. Sənə nə edəcəyini demirəm, yalnız soruşuram. İzah seçimdən sonra, sadə dildə gəlir.',
+    en: 'I am Sual. I won’t tell you what to do; I only ask. The explanation comes after your choice, in plain words.',
   },
   walkAgain: { az: 'Ana səhifəyə qayıt', en: 'Back to home' },
   yourPath: { az: 'Sənin yolun', en: 'Your path' },
@@ -78,18 +84,18 @@ export const ui = {
     en: 'Tap any underlined word to see what it means.',
   },
   compassHint: {
-    az: 'Hər seçim bu altı düşüncə məktəbindən birinə yaxındır. Kompas hansına daha çox meyl etdiyini göstərir.',
-    en: 'Every choice sits close to one of these six schools of thought. The compass shows where you lean.',
+    az: 'Hər seçim bir fəlsəfi cərəyana yaxındır. Ada toxun və ya üstünə gəl, qısa izahı çıxacaq.',
+    en: 'Every choice sits near a school of philosophy. Tap or hover a name for a short explanation.',
   },
 } as const satisfies Record<string, Text>
 
 export const schoolName: Record<School, Text> = {
-  stoic: { az: 'Stoiklər', en: 'Stoics' },
-  utilitarian: { az: 'Ən çoxun xeyri', en: 'Greatest good' },
-  kantian: { az: 'Qayda və vəzifə', en: 'Duty and rules' },
-  existential: { az: 'Özünü yazmaq', en: 'Writing yourself' },
-  virtue: { az: 'Xarakter', en: 'Character' },
-  buddhist: { az: 'Mərhəmət', en: 'Compassion' },
+  stoic: { az: 'Stoisizm', en: 'Stoicism' },
+  utilitarian: { az: 'Utilitarizm', en: 'Utilitarianism' },
+  kantian: { az: 'Deontologiya', en: 'Deontology' },
+  existential: { az: 'Ekzistensializm', en: 'Existentialism' },
+  virtue: { az: 'Fəzilət etikası', en: 'Virtue ethics' },
+  buddhist: { az: 'Buddizm', en: 'Buddhism' },
 }
 
 /** Library + navigation strings. */
@@ -155,28 +161,28 @@ export const lib = {
 /** One-line explanation of each school, shown when you tap it in the compass. */
 export const schoolInfo: Record<School, Text> = {
   stoic: {
-    az: 'Stoisizm. Səndən asılı olana diqqət et, olmayana görə əsəbləşmə. Epiktet, Mark Avreli, Seneka.',
-    en: 'Stoicism. Focus on what depends on you; don’t be upset by what doesn’t. Epictetus, Marcus Aurelius, Seneca.',
+    az: 'Səndən asılı olana diqqət et, olmayanı sakit qəbul et. Epiktet, Mark Avreli, Seneka.',
+    en: 'Focus on what depends on you; accept calmly what doesn’t. Epictetus, Marcus Aurelius, Seneca.',
   },
   utilitarian: {
-    az: 'Utilitarizm. Ən yaxşı seçim ən çox insana ən çox fayda verəndir. Bentham, Mill.',
-    en: 'Utilitarianism. The best choice brings the most good to the most people. Bentham, Mill.',
+    az: 'Doğru seçim ən çox insana ən çox fayda verən seçimdir. Bentham, Mill.',
+    en: 'The right choice brings the most good to the most people. Bentham, Mill.',
   },
   kantian: {
-    az: 'Vəzifə etikası (deontologiya). Bəzi qaydalar nəticədən asılı olmayaraq doğrudur. Kant.',
-    en: 'Duty ethics (deontology). Some rules are right regardless of results. Kant.',
+    az: 'Vəzifə etikası: bəzi qaydalar nəticədən asılı olmayaraq doğrudur. Kant.',
+    en: 'Duty ethics: some rules are right whatever the results. Kant.',
   },
   existential: {
-    az: 'Ekzistensializm. Sən hazır doğulmursan — seçimlərinlə özünü yaradırsan. Sartre, Camus, Kierkegaard.',
-    en: 'Existentialism. You are not born finished — you create yourself through choices. Sartre, Camus, Kierkegaard.',
+    az: 'İnsan hazır doğulmur, seçimləri ilə özünü yaradır. Sartre, Camus, Kierkegaard.',
+    en: 'You are not born finished; you create yourself through your choices. Sartre, Camus, Kierkegaard.',
   },
   virtue: {
-    az: 'Fəzilət etikası. Əsas sual: necə insan olmaq istəyirəm? Xarakter vərdişlə qurulur. Aristotel.',
-    en: 'Virtue ethics. The key question: who do I want to be? Character is built by habit. Aristotle.',
+    az: 'Əsas sual: necə insan olmaq istəyirəm? Xarakter vərdişlə qurulur. Aristotel.',
+    en: 'The key question: who do I want to be? Character is built by habit. Aristotle.',
   },
   buddhist: {
-    az: 'Buddist mərhəmət. Əziyyətin kökü yapışmaqdadır; mərhəmət və diqqət onu yüngülləşdirir. Budda.',
-    en: 'Buddhist compassion. Suffering is rooted in clinging; compassion and attention ease it. The Buddha.',
+    az: 'Əziyyətin kökü yapışmaqdadır; mərhəmət və diqqət onu yüngülləşdirir. Budda.',
+    en: 'Suffering is rooted in clinging; compassion and attention ease it. The Buddha.',
   },
 }
 

@@ -3207,3 +3207,409 @@ blockquote {
 .section-head h2 {
   margin: 0;
 }
+
+/* ═══════════════ story page: reading layout ═══════════════
+   Reading column on the left (text ~65ch wide), a quiet sticky panel on the right. */
+
+.layout,
+.layout.wide {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 44px;
+}
+
+.scene.reader {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+.reader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.reader .chapter {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.reader .scene-art {
+  margin: 0 0 26px;
+  border-radius: 16px;
+}
+
+.reader .scene-art .photo,
+.reader .scene-art .art {
+  aspect-ratio: 2 / 1;
+}
+
+.reader .echo {
+  display: grid;
+  gap: 2px;
+  max-width: 65ch;
+  margin: 0 0 22px;
+  padding: 10px 14px;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  background: rgba(196, 165, 116, 0.06);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: normal;
+}
+
+.reader .echo strong {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.reader .scene-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.4vw, 2.7rem);
+  line-height: 1.08;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+
+.reader .body {
+  max-width: 65ch;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: #d6ccb9;
+}
+
+.prompt-box {
+  max-width: 65ch;
+  margin-top: 28px;
+  padding: 16px 20px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  background: rgba(196, 165, 116, 0.06);
+}
+
+.prompt-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.reader .prompt {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.reader .choices {
+  max-width: 65ch;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.reader .choice {
+  align-items: center;
+  gap: 14px;
+  padding: 14px 44px 14px 14px;
+  border-radius: 12px;
+  background: rgba(16, 24, 20, 0.85);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.reader .choice .num {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  background: rgba(196, 165, 116, 0.08);
+  font-size: 0.8rem;
+}
+
+.reader .choice:hover {
+  background: rgba(196, 165, 116, 0.07);
+}
+
+.reader-foot {
+  max-width: 65ch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.reader-foot .undo {
+  margin: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-dim);
+  font-size: 0.88rem;
+}
+
+.reader-foot .undo:hover {
+  color: var(--gold-2);
+}
+
+.keys-hint {
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+  opacity: 0.7;
+}
+
+/* the side panel */
+.layout .side {
+  top: 20px;
+  padding: 0;
+  border-radius: 16px;
+  background: rgba(16, 24, 20, 0.6);
+}
+
+.side-block {
+  padding: 20px 22px;
+}
+
+.side-block + .side-block {
+  border-top: 1px solid var(--line);
+}
+
+.layout .side h3 {
+  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sual-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.sual-head h3 {
+  margin: 0 !important;
+}
+
+.sual-head .logo-mark {
+  border-radius: 8px;
+  flex: none;
+}
+
+.layout .side .sual {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+.layout .side .hint {
+  margin: 0 0 16px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* compass */
+.compass {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 13px;
+}
+
+.compass-row {
+  display: grid;
+  gap: 7px;
+}
+
+.compass-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+
+.compass-top .school-icon {
+  flex: none;
+  color: var(--gold);
+}
+
+.compass-top .term {
+  color: inherit;
+  text-decoration-color: rgba(196, 165, 116, 0.55);
+}
+
+.compass-row.lead .compass-top {
+  color: var(--gold-2);
+  font-weight: 600;
+}
+
+.lead-tag {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #1a140c;
+  font-size: 0.64rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.compass-value {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-dim);
+}
+
+.lead-tag + .compass-value {
+  margin-left: 6px;
+}
+
+.compass-track {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(232, 220, 200, 0.08);
+  overflow: hidden;
+}
+
+.compass-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--moss-2), var(--gold));
+  transition: width 0.5s ease;
+}
+
+.compass-row.lead .compass-fill {
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+}
+
+.compass-empty {
+  margin: 16px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink-dim);
+}
+
+/* small popup for compass names */
+.tip.compact {
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* journal */
+.journal-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
+  font: 600 0.72rem var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.count-chip {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(196, 165, 116, 0.15);
+  color: var(--gold-2);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+}
+
+.chev {
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.2s;
+}
+
+.chev.up {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.layout .journal {
+  margin-top: 14px;
+  max-height: 320px;
+}
+
+.layout .entry {
+  white-space: normal;
+}
+
+/* the ending shows the same compass, with numbers */
+.ending .compass {
+  max-width: 560px;
+}
+
+@media (max-width: 900px) {
+  .layout,
+  .layout.wide {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .layout .side {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .reader .scene-art .photo,
+  .reader .scene-art .art {
+    aspect-ratio: 16 / 10;
+  }
+
+  .reader .body {
+    font-size: 1.02rem;
+  }
+
+  .reader .prompt {
+    font-size: 1.28rem;
+  }
+
+  .keys-hint {
+    display: none;
+  }
+}

@@ -19,10 +19,13 @@ export function Term({
   def,
   href,
   more,
+  compact = false,
 }: {
   children: ReactNode
   title: string
   def: string
+  /** Smaller popup, for labels in tight places (the compass). */
+  compact?: boolean
   /** Optional link shown at the bottom of the popup (e.g. to the library). */
   href?: string
   more?: string
@@ -38,7 +41,7 @@ export function Term({
   useLayoutEffect(() => {
     if (!open || !anchor.current) return
     const rect = anchor.current.getBoundingClientRect()
-    const width = Math.min(TIP_WIDTH, window.innerWidth - 24)
+    const width = Math.min(compact ? 250 : TIP_WIDTH, window.innerWidth - 24)
     const left = Math.min(
       Math.max(12, rect.left + rect.width / 2 - width / 2),
       window.innerWidth - width - 12,
@@ -51,7 +54,7 @@ export function Term({
       left,
       top: flip ? rect.bottom + 8 : rect.top - 8,
     })
-  }, [open])
+  }, [open, compact])
 
   useEffect(() => {
     if (!open) return
@@ -122,7 +125,7 @@ export function Term({
           ref={tip}
           id={id}
           role="tooltip"
-          className={`tip${below ? ' below' : ''}`}
+          className={`tip${below ? ' below' : ''}${compact ? ' compact' : ''}`}
           style={style}
           onPointerEnter={() => window.clearTimeout(hoverTimer.current)}
           onPointerLeave={(event) => {

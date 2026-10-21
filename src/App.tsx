@@ -25,13 +25,14 @@ import type { GameState, Insight, Lang, Mode, School, Scene } from './types'
 
 // ───────────────────────────────────────── small pieces
 
-function SchoolLabel({ school, lang }: { school: School; lang: Lang }) {
+function SchoolLabel({ school, lang, compact }: { school: School; lang: Lang; compact?: boolean }) {
   return (
     <Term
       title={t(lang, schoolName[school])}
       def={t(lang, schoolInfo[school])}
       href={href.school(school)}
       more={t(lang, lib.readMore)}
+      compact={compact}
     >
       {t(lang, schoolName[school])}
     </Term>
@@ -68,27 +69,38 @@ function Compass({
   lang,
   percents,
   highlight,
+  values,
 }: {
   lang: Lang
+  /** Bar length, relative to the leading school (0–100). */
   percents: Record<School, number>
   highlight?: School
+  /** Optional numbers to show (share of all choices, in %). */
+  values?: Record<School, number>
 }) {
   return (
-    <div className="compass">
+    <ul className="compass">
       {SCHOOLS.map((school) => (
-        <div className={`bar${school === highlight ? ' lead' : ''}`} key={school}>
-          <span className="bar-name">
-            <SchoolIcon school={school} size={16} />
-            <SchoolLabel school={school} lang={lang} />
+        <li className={`compass-row${school === highlight ? ' lead' : ''}`} key={school}>
+          <span className="compass-top">
+            <SchoolIcon school={school} size={15} />
+            <SchoolLabel school={school} lang={lang} compact />
+            {school === highlight && <em className="lead-tag">{t(lang, ui.closest)}</em>}
+            {values && <span className="compass-value">{values[school]}%</span>}
           </span>
-          <div className="track">
-            <div className="fill" style={{ width: `${percents[school]}%` }} />
-          </div>
-          <span>{percents[school]}</span>
-        </div>
+          <span className="compass-track" aria-hidden="true">
+            <span className="compass-fill" style={{ width: `${percents[school]}%` }} />
+          </span>
+        </li>
       ))}
-    </div>
+    </ul>
   )
+}
+
+/** Each school's share of all points, rounded to whole percents. */
+function sharesOf(scores: Record<School, number>): Record<School, number> {
+  const total = SCHOOLS.reduce((sum, school) => sum + scores[school], 0) || 1
+  return Object.fromEntries(SCHOOLS.map((school) => [school, Math.round((scores[school] / total) * 100)])) as Record<School, number>
 }
 
 function ProblemsHub({
@@ -368,6 +380,7 @@ export default function App() {
   const atEnd = !!game && game.sceneId === 'ending' && !game.pendingInsight
   const ending = atEnd && game ? resolveEnding(game) : null
   const isHub = scene?.id === 'problems-hub'
+  const leadNow = game && game.journal.length > 0 ? dominantSchool(game.scores, game.journal) : null
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -417,7 +430,7 @@ export default function App() {
     if (!ending || !percents) return
     const lines = [
       `${t(lang, ui.title)} — ${t(lang, ending.title)}`,
-      ...SCHOOLS.map((school) => `${t(lang, schoolName[school])}: ${percents[school]}`),
+      ...SCHOOLS.map((school) => `${t(lang, schoolName[school])}: ${sharesOf(game!.scores)[school]}%`),
     ]
     try {
       await navigator.clipboard.writeText(lines.join('\n'))
@@ -569,16 +582,9 @@ export default function App() {
             {isHub ? (
               <ProblemsHub lang={lang} scene={scene} game={game} onPick={choose} />
             ) : (
-              <article className="scene" key={scene.id}>
-                {picture && <Art name={picture} className="scene-art" fill />}
-                {game.lastEcho && (
-                  <p className="echo">
-                    <strong>{t(lang, ui.echoLabel)}. </strong>
-                    {t(lang, game.lastEcho)}
-                  </p>
-                )}
-                <div className="chapter-row">
-                  <div className="chapter">{t(lang, scene.chapter)}</div>
+              <article className="scene reader" key={scene.id}>
+                <header className="reader-head">
+                  <span className="chapter">{t(lang, scene.chapter)}</span>
                   {scene.step && (
                     <ol className="steps" aria-label={`${scene.step} / 5`}>
                       {[1, 2, 3, 4, 5].map((n) => (
@@ -586,10 +592,22 @@ export default function App() {
                       ))}
                     </ol>
                   )}
-                </div>
-                <h2>{t(lang, scene.title)}</h2>
+                </header>
+                {picture && <Art name={picture} className="scene-art" fill />}
+                {game.lastEcho && (
+                  <p className="echo">
+                    <strong>{t(lang, ui.echoLabel)}</strong>
+                    {t(lang, game.lastEcho)}
+                  </p>
+                )}
+                <h2 className="scene-title">{t(lang, scene.title)}</h2>
                 <Rich className="body" text={scene.body} lang={lang} />
-                {scene.prompt && <Rich className="prompt" text={scene.prompt} lang={lang} />}
+                {scene.prompt && (
+                  <div className="prompt-box">
+                    <span className="prompt-label">{t(lang, ui.promptLabel)}</span>
+                    <Rich className="prompt" text={scene.prompt} lang={lang} />
+                  </div>
+                )}
                 <div className="choices">
                   {scene.choices.map((choice, index) => (
                     <button
@@ -605,45 +623,60 @@ export default function App() {
                     </button>
                   ))}
                 </div>
-                {game.history.length > 0 && (
-                  <button type="button" className="ghost undo" onClick={stepBack}>
-                    {t(lang, ui.undo)}
-                  </button>
-                )}
+                <footer className="reader-foot">
+                  {game.history.length > 0 ? (
+                    <button type="button" className="undo" onClick={stepBack}>
+                      {t(lang, ui.undo)}
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="keys-hint">{t(lang, ui.keysHint)}</span>
+                </footer>
               </article>
             )}
 
             <aside className="side">
-              <h3>{t(lang, ui.sual)}</h3>
-              <p className="sual">{t(lang, ui.sualIntro)}</p>
-              <h3>{t(lang, ui.compass)}</h3>
-              <p className="hint">{t(lang, ui.compassHint)}</p>
-              <Compass lang={lang} percents={percents} />
-              <div style={{ marginTop: 18 }}>
+              <section className="side-block">
+                <div className="sual-head">
+                  <LogoMark size={28} />
+                  <h3>{t(lang, ui.sual)}</h3>
+                </div>
+                <p className="sual">{t(lang, ui.sualIntro)}</p>
+              </section>
+              <section className="side-block">
+                <h3>{t(lang, ui.compass)}</h3>
+                <p className="hint">{t(lang, ui.compassHint)}</p>
+                <Compass lang={lang} percents={percents} highlight={leadNow ?? undefined} />
+                {game.journal.length === 0 && <p className="compass-empty">{t(lang, ui.compassEmpty)}</p>}
+              </section>
+              <section className="side-block">
                 <button
                   type="button"
-                  className="ghost"
+                  className="journal-toggle"
                   aria-expanded={journalOpen}
                   onClick={() => setJournalOpen((open) => !open)}
                 >
-                  {t(lang, ui.journal)} · {game.journal.length} {journalOpen ? '▴' : '▾'}
+                  <span>
+                    {t(lang, ui.journal)}
+                    {game.journal.length > 0 && <span className="count-chip">{game.journal.length}</span>}
+                  </span>
+                  <span className={`chev${journalOpen ? ' up' : ''}`} aria-hidden="true" />
                 </button>
-              </div>
-              {journalOpen && (
-                <div className="journal">
-                  {game.journal.length === 0 && (
-                    <p className="explain">{t(lang, ui.emptyJournal)}</p>
-                  )}
-                  {[...game.journal].reverse().map((entry) => (
-                    <div className="entry" key={`${entry.sceneId}-${entry.choiceId}`}>
-                      <strong>
-                        <Who insight={entry.insight} lang={lang} />
-                      </strong>
-                      <span className="entry-quote">“{t(lang, entry.insight.quote)}”</span>
-                    </div>
-                  ))}
-                </div>
-              )}
+                {journalOpen && (
+                  <div className="journal">
+                    {game.journal.length === 0 && <p className="explain">{t(lang, ui.emptyJournal)}</p>}
+                    {[...game.journal].reverse().map((entry) => (
+                      <div className="entry" key={`${entry.sceneId}-${entry.choiceId}`}>
+                        <strong>
+                          <Who insight={entry.insight} lang={lang} />
+                        </strong>
+                        <span className="entry-quote">“{t(lang, entry.insight.quote)}”</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </section>
             </aside>
           </div>
         )}
@@ -712,7 +745,7 @@ export default function App() {
             )}
 
             <h3>{t(lang, ui.yourCompass)}</h3>
-            <Compass lang={lang} percents={percents} highlight={lead} />
+            <Compass lang={lang} percents={percents} highlight={lead} values={sharesOf(game.scores)} />
             {runnerUp && (
               <p className="explain near">
                 <strong>{t(lang, ui.alsoNear)}.</strong> {t(lang, ui.alsoNearBody)}{' '}
