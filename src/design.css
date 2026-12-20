@@ -26235,3 +26235,8 @@ button.dc-trail-mark:hover {
     display: none;
   }
 }
+
+/* the title gets focus on arrival for screen readers; it is not a control, so no ring */
+.scene.reader .scene-title:focus {
+  outline: none;
+}

@@ -175,7 +175,7 @@ function CreditRow({ photo, label, lang }: { photo: Photo; label: string; lang: 
         <img src={photo.src} alt="" loading="lazy" decoding="async" />
         <span className="credit-text">
           <strong>{label}</strong>
-          <span className="muted small">{t(lang, lib.creditsGenerated)}</span>
+          <span className="muted small">{t(lang, photo.artist === 'Google Flow' ? lib.creditsGenerated : lib.creditsProvided)}</span>
         </span>
       </li>
     )

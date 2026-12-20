@@ -236,6 +236,10 @@ export const lib = {
     az: 'Bu layihə üçün süni intellektlə yaradılıb (Google Flow) — real fotoşəkil deyil',
     en: 'Made for this project with AI (Google Flow) — not a real photograph',
   },
+  creditsProvided: {
+    az: 'Layihə müəllifinin təqdim etdiyi süni intellekt şəkli — real fotoşəkil deyil',
+    en: 'An AI image supplied by the project’s author — not a real photograph',
+  },
   creditsDrawings: {
     az: 'Şəkillər tətbiqin içində saxlanılır. Hər hansı biri açılmasa, yerinə tətbiqin öz vektor illüstrasiyası göstərilir.',
     en: 'The images are stored inside the app. If one cannot load, the app shows its own vector illustration instead.',

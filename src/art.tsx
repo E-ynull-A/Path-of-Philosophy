@@ -895,7 +895,7 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
 
   // ───────── short problems
   'p-trolley': {
-    label: 'A runaway wagon heading for a fork: five people on one track, one on the other',
+    label: 'A steam train comes down the rails at sunset',
     draw: (ids) => (
       <>
         <rect width={W} height={H} fill={ids('dawn')} />
@@ -931,7 +931,7 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
     ),
   },
   'p-theseus': {
-    label: 'Two identical ships: one sails on the water, one rebuilt from old planks on the shore',
+    label: 'Workers replace the planks of an old ship in a shipyard below the Acropolis',
     draw: (ids) => (
       <>
         <rect width={W} height={H} fill={ids('dawn')} />
@@ -1002,7 +1002,7 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
     ),
   },
   'p-gyges': {
-    label: 'A golden ring glows; a figure beside it fades into invisibility',
+    label: 'A gold ring with a red stone on velvet; a castle and soldiers behind it',
     draw: (ids) => (
       <>
         <rect width={W} height={H} fill={ids('night')} />
@@ -1038,7 +1038,7 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
     ),
   },
   'p-machine': {
-    label: 'A person asleep in a glowing machine, dreaming of a sunny island',
+    label: 'A man asleep in a brass machine; beside him a brain glows in a glass tank',
     draw: (ids) => (
       <>
         <rect width={W} height={H} fill={ids('night')} />
@@ -1072,7 +1072,7 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
     ),
   },
   'p-veil': {
-    label: 'Behind a curtain stand people of different ages and sizes; nobody knows who they will be',
+    label: 'An audience faces a theatre curtain that opens onto an ancient landscape',
     draw: (ids) => (
       <>
         <rect width={W} height={H} fill={ids('warm')} />
@@ -1109,7 +1109,7 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
     ),
   },
   'p-pond': {
-    label: 'A child splashes in a pond in the park; new shoes wait on the bank',
+    label: 'A child plays with a toy boat at the edge of a pond',
     draw: (ids) => (
       <>
         <rect width={W} height={H} fill={ids('dawn')} />
