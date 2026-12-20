@@ -244,7 +244,10 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
       style={band ? ({ '--iq-band': `url("${absolute(band)}")` } as CSSProperties) : undefined}
     >
       <header className="iq-sec-head">
-        <h2 id={`iq-${id}-h`}>{t(lang, iq.sections[id])}</h2>
+        <h2 id={`iq-${id}-h`}>
+          {t(lang, iq.sections[id])}
+          <span className="iq-sec-orn" aria-hidden="true" />
+        </h2>
         {lede && <p className="iq-sec-lede">{t(lang, lede)}</p>}
       </header>
       {children}
@@ -258,9 +261,9 @@ function Overview() {
   const { inquiry } = useCtx()
   return (
     <Section id="overview">
-      {inquiry.overview.map((chapter: Chapter) => (
+      {inquiry.overview.map((chapter: Chapter, index) => (
         <div key={chapter.id} id={`iq-overview-${chapter.id}`} className="iq-chapter" data-iq-target={`overview-${chapter.id}`}>
-          <ChapterTitle chapter={chapter} />
+          <ChapterTitle chapter={chapter} n={index + 1} />
           <Blocks blocks={chapter.blocks} />
         </div>
       ))}
@@ -268,10 +271,43 @@ function Overview() {
   )
 }
 
-function ChapterTitle({ chapter }: { chapter: Chapter }) {
+/** A chapter heading with a classical section number (01, 02 …) in a small gilt octagon. */
+function ChapterTitle({ chapter, n }: { chapter: Chapter; n: number }) {
   const { lang } = useCtx()
-  return <h3 className="iq-h3">{t(lang, chapter.title)}</h3>
+  return (
+    <h3 className="iq-h3">
+      <span className="iq-num" aria-hidden="true">
+        {String(n).padStart(2, '0')}
+      </span>
+      <span>{t(lang, chapter.title)}</span>
+    </h3>
+  )
 }
+
+/** Small engraved icons for the topic map and the reading companion. */
+function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'target' | 'layers' | 'people' | 'quill' | 'link' | 'spark' }) {
+  const paths: Record<string, string[]> = {
+    book: ['M12 6.5C9.6 5 6.6 4.8 3.5 5.6v13c3.1-.8 6.1-.6 8.5.9 2.4-1.5 5.4-1.7 8.5-.9v-13c-3.1-.8-6.1-.6-8.5.9zM12 6.5v13'],
+    scales: ['M12 4v15.5M7.5 20h9M5 7.5h14', 'M5 7.5L2.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7zM19 7.5L16.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7z'],
+    columns: ['M3.5 9h17M4.5 9L12 4.5 19.5 9M6 9v9M10 9v9M14 9v9M18 9v9M3.5 20h17'],
+    scroll: ['M7 4.5h10a2 2 0 0 1 2 2V18a1.5 1.5 0 0 1-3 0v-1.5H5V6.5a2 2 0 0 1 2-2zM16 18a1.5 1.5 0 0 0 1.5 1.5H7', 'M8.5 8.5h7M8.5 11.5h7'],
+    target: ['M12 4a8 8 0 1 0 8 8', 'M12 8a4 4 0 1 0 4 4', 'M12 12l7-7M16.5 4.5H19.5V7.5'],
+    layers: ['M12 4l8.5 4.5L12 13 3.5 8.5z', 'M3.5 12.5L12 17l8.5-4.5M3.5 16L12 20.5l8.5-4.5'],
+    people: ['M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19.5c.8-3 2.9-4.8 5.5-4.8s4.7 1.8 5.5 4.8', 'M15.5 5.3a3 3 0 0 1 0 5.4M17 14.9c1.8.5 3 2 3.5 4.6'],
+    quill: ['M19.5 4.5C13 5.5 8.5 10 6.5 17l-1 2.5 2.5-1.5c7-2 11-7 11.5-13.5z', 'M6.5 17L14 9.5'],
+    link: ['M10 14l4-4', 'M8.5 11.5l-2 2a3 3 0 0 0 4.2 4.2l2-2M15.5 12.5l2-2a3 3 0 0 0-4.2-4.2l-2 2'],
+    spark: ['M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z'],
+  }
+  return (
+    <svg className="iq-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      {paths[name].map((d) => (
+        <path key={d} d={d} />
+      ))}
+    </svg>
+  )
+}
+
+const GROUP_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = { debate: 'scales', people: 'columns', more: 'scroll' }
 
 // ───────────────────────────────────────── B. history — interactive timeline
 
@@ -1230,10 +1266,16 @@ function TopicMap({ targets, active, lang }: { targets: Target[]; active: string
         <span aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>
       <div className="iq-map-body">
-        <p className="iq-map-title">{t(lang, iq.map)}</p>
+        <p className="iq-map-title">
+          <Icon name="book" />
+          {t(lang, iq.map)}
+        </p>
         {groups.map((g) => (
           <div key={g.id} className="iq-map-group">
-            <p className="iq-map-group-title">{t(lang, iq.groups[g.id])}</p>
+            <p className="iq-map-group-title">
+              {GROUP_ICONS[g.id] && <Icon name={GROUP_ICONS[g.id]} />}
+              {t(lang, iq.groups[g.id])}
+            </p>
             <ul>
               {g.items.map((item) => (
                 <li key={item.id}>
@@ -1275,7 +1317,10 @@ function Panel({ activeSection }: { activeSection: SectionId }) {
   return (
     <aside className="iq-panel" aria-label={t(lang, iq.panel)}>
       <section className="iq-box">
-        <h2 className="iq-box-title">{t(lang, iq.summary)}</h2>
+        <h2 className="iq-box-title">
+          <Icon name="book" />
+          {t(lang, iq.summary)}
+        </h2>
         <p>
           <Inline text={inquiry.summary} />
         </p>
@@ -1283,14 +1328,19 @@ function Panel({ activeSection }: { activeSection: SectionId }) {
       {context && (
         <section className="iq-box context" aria-live="polite">
           <h2 className="iq-box-title">
-            {t(lang, iq.context)} · <span className="iq-muted">{t(lang, iq.sections[activeSection])}</span>
+            <Icon name="target" />
+            {t(lang, iq.context)}
+            <span className="iq-box-tag">{t(lang, iq.sections[activeSection])}</span>
           </h2>
           <p>{t(lang, context)}</p>
         </section>
       )}
       {concepts.length > 0 && (
         <section className="iq-box">
-          <h2 className="iq-box-title">{t(lang, iq.keyConcepts)}</h2>
+          <h2 className="iq-box-title">
+            <Icon name="layers" />
+            {t(lang, iq.keyConcepts)}
+          </h2>
           <ul className="iq-chips">
             {concepts.map((c) => {
               const { entry, term, def } = conceptText(c, lang)
@@ -1311,7 +1361,10 @@ function Panel({ activeSection }: { activeSection: SectionId }) {
       )}
       {people.length > 0 && (
         <section className="iq-box">
-          <h2 className="iq-box-title">{t(lang, iq.people)}</h2>
+          <h2 className="iq-box-title">
+            <Icon name="people" />
+            {t(lang, iq.people)}
+          </h2>
           <ul className="iq-people">
             {people.map((p) => (
               <li key={p.id}>
@@ -1329,7 +1382,10 @@ function Panel({ activeSection }: { activeSection: SectionId }) {
       )}
       {reading.length > 0 && (
         <section className="iq-box">
-          <h2 className="iq-box-title">{t(lang, iq.reading)}</h2>
+          <h2 className="iq-box-title">
+            <Icon name="quill" />
+            {t(lang, iq.reading)}
+          </h2>
           <ol className="iq-reading">
             {reading.map((s) => (
               <li key={s.id}>
@@ -1353,7 +1409,10 @@ function Panel({ activeSection }: { activeSection: SectionId }) {
       )}
       {related.length > 0 && (
         <section className="iq-box">
-          <h2 className="iq-box-title">{t(lang, iq.related)}</h2>
+          <h2 className="iq-box-title">
+            <Icon name="link" />
+            {t(lang, iq.related)}
+          </h2>
           <ul className="iq-related">
             {related.map((q) => (
               <li key={q.id}>
@@ -1367,7 +1426,10 @@ function Panel({ activeSection }: { activeSection: SectionId }) {
       )}
       {challenge && (
         <section className="iq-box">
-          <h2 className="iq-box-title">{t(lang, iq.challenge)}</h2>
+          <h2 className="iq-box-title">
+            <Icon name="spark" />
+            {t(lang, iq.challenge)}
+          </h2>
           <a className="iq-btn" href={href.challenge(challenge.id)}>
             {t(lang, challenge.title)} <span aria-hidden="true">→</span>
           </a>

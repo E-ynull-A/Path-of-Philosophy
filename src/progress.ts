@@ -1,3 +1,4 @@
+import { noteLocalChange } from './account'
 import type { ChallengeId } from './challenges/types'
 
 /*
@@ -206,6 +207,7 @@ export function loadProgress(): Progress {
 export function saveProgress(progress: Progress): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(progress))
+    noteLocalChange()
   } catch {
     // Private mode or blocked storage: everything still works for this visit.
   }

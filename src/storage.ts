@@ -1,3 +1,4 @@
+import { noteLocalChange } from './account'
 import type { GameState, Lang, Mode } from './types'
 
 /*
@@ -43,6 +44,7 @@ export function loadSaved(): Saved | null {
 export function save(data: Omit<Saved, 'version'>): void {
   try {
     localStorage.setItem(KEY, JSON.stringify({ version: 3, ...data }))
+    noteLocalChange()
   } catch {
     // Private mode or blocked storage: the app still works, it just will not resume.
   }
@@ -60,6 +62,7 @@ export function loadVotes(): Record<string, Vote> {
 export function saveVotes(votes: Record<string, Vote>): void {
   try {
     localStorage.setItem(VOTES, JSON.stringify(votes))
+    noteLocalChange()
   } catch {
     // ignore
   }

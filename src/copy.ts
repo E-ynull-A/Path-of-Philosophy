@@ -1813,3 +1813,50 @@ export const ms = {
   journalEmpty: { az: 'Hələ boşdur. İlk qərarından sonra burada izi qalacaq.', en: 'Empty for now. After your first decision its trace will stay here.' },
   chapterLabel: { az: 'Fəsil', en: 'Chapter' },
 }
+
+/** The optional account (Google sign-in) and its progress sync. */
+export const acct = {
+  signIn: { az: 'Daxil ol', en: 'Sign in' },
+  account: { az: 'Hesab', en: 'Account' },
+  google: { az: 'Google ilə daxil ol', en: 'Continue with Google' },
+  why: {
+    az: 'Daxil olsan, irəliləyişin, qeydlərin və seçilmişlərin hesabında saxlanılır və başqa cihazda da açılır. Daxil olmadan da hər şey bu brauzerdə işləyir.',
+    en: 'Sign in to keep your progress, notes and saved items in your account and open them on another device. Without signing in, everything still works in this browser.',
+  },
+  privacy: {
+    az: 'Google-dan yalnız adın və e-poçtun alınır. Parol saxlanılmır.',
+    en: 'Only your name and email come from Google. No password is stored.',
+  },
+  status: {
+    idle: { az: '', en: '' },
+    saving: { az: 'Saxlanılır…', en: 'Saving…' },
+    saved: { az: 'Hesabında saxlanılıb', en: 'Saved to your account' },
+    offline: { az: 'Hələ yüklənməyib — bağlantını yoxla', en: 'Not uploaded yet — check your connection' },
+    conflict: { az: 'Seçim gözləyir', en: 'Waiting for your choice' },
+  },
+  signOut: { az: 'Çıxış', en: 'Sign out' },
+  signOutNote: { az: 'Çıxanda bu brauzerdəki irəliləyiş burada qalır.', en: 'When you sign out, the progress in this browser stays here.' },
+  deleteAccount: { az: 'Hesabı sil', en: 'Delete account' },
+  deleteConfirm: {
+    az: 'Hesabın və serverdə saxlanılan bütün irəliləyişin silinəcək. Bu brauzerdəki nüsxə qalır. Bunu geri qaytarmaq olmur.',
+    en: 'Your account and all progress stored on the server will be deleted. The copy in this browser stays. This cannot be undone.',
+  },
+  deleteYes: { az: 'Bəli, sil', en: 'Yes, delete' },
+  cancel: { az: 'Ləğv et', en: 'Cancel' },
+  deleteFailed: { az: 'Silinmədi. Bir az sonra yenə yoxla.', en: 'Could not delete. Try again in a moment.' },
+  deleted: { az: 'Hesabın silindi.', en: 'Your account was deleted.' },
+  conflictTitle: { az: 'Hansı irəliləyiş qalsın?', en: 'Which progress should stay?' },
+  conflictText: {
+    az: 'Bu brauzerdə və hesabında fərqli irəliləyiş var. Birini seç — o biri onun yerinə yazılacaq.',
+    en: 'This browser and your account hold different progress. Choose one — it will replace the other.',
+  },
+  accountChanged: (date: string): Text => ({ az: `Hesabda son dəyişiklik: ${date}`, en: `Last change in your account: ${date}` }),
+  keepDevice: { az: 'Bu brauzerdəkini saxla', en: 'Keep this browser’s' },
+  keepAccount: { az: 'Hesabdakını götür', en: 'Use the account’s' },
+  flags: {
+    ok: { az: 'Daxil oldun.', en: 'You are signed in.' },
+    failed: { az: 'Giriş alınmadı. Yenidən cəhd et.', en: 'Sign-in did not work. Please try again.' },
+    cancelled: { az: 'Giriş ləğv olundu.', en: 'Sign-in was cancelled.' },
+    expired: { az: 'Girişin vaxtı bitdi. Yenidən cəhd et.', en: 'The sign-in timed out. Please try again.' },
+  } as Record<string, Text>,
+}

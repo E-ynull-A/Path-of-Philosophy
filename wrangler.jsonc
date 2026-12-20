@@ -1,10 +1,26 @@
 {
   // Cloudflare Workers: serves the built static site (npm run build -> dist/) at
-  // https://path-of-philosophy.<account>.workers.dev. No server code.
+  // https://path-of-philosophy.<account>.workers.dev. Only /api/* runs the Worker
+  // (optional Google sign-in and saved progress); every other path is a static file.
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "path-of-philosophy",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "path-of-philosophy",
+      "database_id": "425c7350-59ac-428a-9742-1637c8439130",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // The OAuth client ID is public. The client secret is NOT kept here: it is a Worker
+  // secret named GOOGLE_CLIENT_SECRET, set in the Cloudflare dashboard.
+  "vars": {
+    "GOOGLE_CLIENT_ID": ""
   }
 }

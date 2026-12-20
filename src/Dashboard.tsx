@@ -430,7 +430,6 @@ export default function Dashboard({ lang, progress, setProgress, games, story, n
         </div>
 
         <nav className="dash-tiles" aria-label={t(lang, db.navLabel)}>
-          <Tile img="universe" title={db.tiles.universe} text={db.tiles.universeText} to={href.universe} lang={lang} />
           <Tile img="journal" title={db.tiles.journal} text={db.tiles.journalText} to={href.journal} lang={lang} />
           <Tile img="compare" title={db.tiles.compare} text={db.tiles.compareText} to={href.questions} lang={lang} />
         </nav>

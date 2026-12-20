@@ -1,3 +1,4 @@
+import { AccountMenu } from './AccountMenu'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { absolute } from './assetUrl'
 import { db, t } from './copy'
@@ -375,6 +376,7 @@ export function Shell({
                 <span className="focus-btn-label">{t(lang, focusing ? db.focusOff : db.focusOn)}</span>
               </button>
             )}
+            <AccountMenu lang={lang} />
             <LangSwitch lang={lang} setLang={setLang} />
           </div>
         </header>

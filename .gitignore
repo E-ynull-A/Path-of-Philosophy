@@ -18,3 +18,7 @@ dist-ssr
 Thumbs.db
 *.suo
 *.sw?
+
+# Cloudflare local dev state and secrets
+.wrangler
+.dev.vars
