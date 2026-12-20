@@ -7,8 +7,9 @@ export default defineConfig({
   // Relative paths: the built site works from any folder or sub-path (GitHub Pages, a Claude link, a USB stick).
   base: './',
   build: {
-    // Most of the bundle is bilingual text (story, library, the God section):
-    // ~600 kB raw, ~200 kB gzipped. That is fine for one app, so no warning.
+    // Most of the bundle is bilingual text (story, library, God section,
+    // challenges): ~810 kB raw, ~270 kB gzipped. The challenge flow and the
+    // reasoning lessons are separate chunks, loaded when first opened.
     chunkSizeWarningLimit: 900,
   },
 })

@@ -9,6 +9,8 @@ import '@fontsource/cormorant-garamond/500.css'
 import '@fontsource/cormorant-garamond/600.css'
 import '@fontsource/cormorant-garamond/500-italic.css'
 import './index.css'
+// Visual design layer ("ink and parchment"); styles only — see the header of design.css.
+import './design.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(

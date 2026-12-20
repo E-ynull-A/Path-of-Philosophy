@@ -380,8 +380,8 @@ export const philosophers: Philosopher[] = [
   {
     id: 'socrates',
     name: { az: 'Sokrat', en: 'Socrates' },
-    years: { az: 'e.ə. 470–399', en: '470–399 BC' },
-    born: -470,
+    years: { az: 'e.ə. 469–399', en: '469–399 BC' },
+    born: -469,
     era: 'ancient',
     place: { az: 'Afina, Yunanıstan', en: 'Athens, Greece' },
     schools: ['virtue', 'knowledge'],

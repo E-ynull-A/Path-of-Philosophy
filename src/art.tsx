@@ -138,6 +138,8 @@ function Frame({
       preserveAspectRatio={fill ? 'xMidYMid slice' : 'xMidYMid meet'}
       role="img"
       aria-label={label}
+      // the picture descriptions are written in English: say so, so an Azerbaijani voice does not read them
+      lang="en"
     >
       <Defs id={id} />
       <rect width={W} height={H} fill={ids('sky')} />
@@ -147,8 +149,9 @@ function Frame({
   )
 }
 
-function Glow({ ids, x, y, r }: { ids: Ids; x: number; y: number; r: number }) {
-  return <circle cx={x} cy={y} r={r} fill={ids('glow')} />
+function Glow({ ids, x, y, r, flicker = false }: { ids: Ids; x: number; y: number; r: number; flicker?: boolean }) {
+  // Light sources breathe slowly; a failing bulb flickers (CSS: .a-glow, .a-flicker).
+  return <circle cx={x} cy={y} r={r} fill={ids('glow')} className={flicker ? 'a-glow a-flicker' : 'a-glow'} />
 }
 
 function Stars({ n = 18, seed = 1, maxY = 70 }: { n?: number; seed?: number; maxY?: number }) {
@@ -160,7 +163,8 @@ function Stars({ n = 18, seed = 1, maxY = 70 }: { n?: number; seed?: number; max
           cx={(i * 97 + seed * 41) % W}
           cy={(i * 53 + seed * 13) % maxY}
           r={i % 4 === 0 ? 1.1 : 0.6}
-          className="a-ink a-faint"
+          className="a-ink a-faint a-star"
+          style={{ animationDelay: `${(i * 0.7) % 5}s` }}
         />
       ))}
     </>
@@ -176,7 +180,8 @@ function Snow({ n = 34, seed = 3 }: { n?: number; seed?: number }) {
           cx={(i * 73 + seed * 31) % W}
           cy={(i * 41 + seed * 17) % 150}
           r={i % 3 === 0 ? 1.7 : 1}
-          className="a-ink a-soft"
+          className="a-ink a-soft a-flake"
+          style={{ animationDelay: `${-((i * 0.9) % 8)}s`, animationDuration: `${6 + (i % 5)}s` }}
         />
       ))}
     </>
@@ -573,8 +578,8 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
           08:00
         </text>
         {/* phone in the middle with ripples */}
-        <path d="M118 46 C104 62 104 92 118 108 M202 46 C216 62 216 92 202 108" className="a-line" />
-        <path d="M108 36 C88 60 88 96 108 118 M212 36 C232 60 232 96 212 118" className="a-line a-soft" />
+        <path d="M118 46 C104 62 104 92 118 108 M202 46 C216 62 216 92 202 108" className="a-line a-ripple" />
+        <path d="M108 36 C88 60 88 96 108 118 M212 36 C232 60 232 96 212 118" className="a-line a-soft a-ripple a-ripple-2" />
         <rect x={136} y={28} width={48} height={92} rx={9} className="a-dark" />
         <rect x={140} y={36} width={40} height={74} rx={4} className="a-screen" />
         <rect x={146} y={46} width={28} height={12} rx={3} className="a-rust" />
@@ -671,6 +676,219 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
         <Person x={294} y={162} s={0.55} c="a-dress" hair="bun" />
         <Person x={142} y={176} s={1.06} c="a-gold" hair="short" />
         <Snow />
+      </>
+    ),
+  },
+
+  // ───────── main story, chapters V–VI
+  cast: {
+    label: 'A small kitchen in the evening: a man with his arm in a cast tries to make tea while his daughter colours',
+    draw: (ids) => (
+      <>
+        <rect width={W} height={H} fill={ids('warm')} />
+        {/* window with evening sky */}
+        <rect x={210} y={18} width={84} height={62} rx={3} fill={ids('dawn')} />
+        <Stars n={5} seed={4} maxY={40} />
+        <path d="M210 70 L226 62 L240 66 L256 56 L272 64 L294 58 L294 80 L210 80 Z" className="a-city" />
+        <rect x={210} y={18} width={84} height={62} rx={3} className="a-frame" />
+        <path d="M252 18 V80" className="a-frame" />
+        {/* hanging lamp */}
+        <path d="M120 0 V24" className="a-thin" />
+        <path d="M108 24 h24 l-5 10 h-14 Z" className="a-gold" />
+        <Glow ids={ids} x={120} y={46} r={80} />
+        {/* wall tiles */}
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={`M0 ${70 + i * 12} H200`} className="a-thin a-faint" />
+        ))}
+        {/* the father, behind the table: arm in a cast and a sling */}
+        <Person x={150} y={128} s={1.4} c="a-uniform" hair="short" shadow={false} />
+        <rect x={134} y={96} width={26} height={9} rx={4.5} className="a-paper" />
+        <path d="M140 86 L162 100 L160 104 L136 90 Z" className="a-paper a-soft" />
+        {/* daughter, sitting at the table */}
+        <Person x={62} y={132} s={1} c="a-dress" hair="bun" shadow={false} />
+        {/* table */}
+        <rect x={0} y={118} width={W} height={62} className="a-wood-dark" />
+        <rect x={0} y={112} width={W} height={8} className="a-wood" />
+        {/* colouring book and pencils */}
+        <rect x={74} y={104} width={34} height={9} rx={1} className="a-paper" />
+        <path d="M78 109 q6 -4 12 0 q6 4 12 0" className="a-rust" stroke="currentColor" />
+        {[112, 116, 120].map((x, i) => (
+          <rect key={x} x={x} y={106} width={2.4} height={7} rx={1} className={['a-rust', 'a-gold', 'a-moss2'][i]} />
+        ))}
+        {/* teapot, its lid fallen beside it */}
+        <ellipse cx={196} cy={102} rx={16} ry={11} className="a-moss" />
+        <rect x={190} y={88} width={12} height={4} rx={2} className="a-moss2" />
+        <path d="M212 100 C220 96 222 90 228 88" className="a-teapot-spout" />
+        <ellipse cx={176} cy={111} rx={6} ry={2} className="a-moss2" />
+        {/* two glasses */}
+        <rect x={236} y={102} width={6} height={10} rx={1.5} className="a-tea" />
+        <rect x={246} y={102} width={6} height={10} rx={1.5} className="a-glass" />
+      </>
+    ),
+  },
+  ledger: {
+    label: 'An old credit notebook open on a shop counter under a lamp, a pen beside it',
+    draw: (ids) => (
+      <>
+        <rect width={W} height={H} fill={ids('warm')} />
+        <Glow ids={ids} x={160} y={60} r={130} />
+        {/* back shelves */}
+        <rect x={10} y={10} width={300} height={70} className="a-wall" />
+        {[34, 58].map((y, i) => (
+          <Shelf key={y} x={16} y={y} w={288} seed={i + 4} />
+        ))}
+        {/* counter */}
+        <rect x={0} y={84} width={W} height={96} className="a-wood-dark" opacity={0.85} />
+        <rect x={0} y={80} width={W} height={7} className="a-wood" />
+        {/* the notebook */}
+        <g transform="rotate(-3 160 130)">
+          <rect x={86} y={96} width={152} height={74} rx={3} className="a-shadow" transform="translate(3 3)" />
+          <rect x={86} y={96} width={74} height={74} rx={2} className="a-paper" />
+          <rect x={162} y={96} width={76} height={74} rx={2} className="a-paper" />
+          <path d="M161 96 V170" className="a-dark-line" />
+          {[106, 116, 126, 136, 146, 156].map((y) => (
+            <g key={y}>
+              <rect x={94} y={y} width={36} height={2.2} className="a-ink-line" />
+              <rect x={136} y={y} width={16} height={2.2} className="a-ink-line" />
+              <rect x={170} y={y} width={34} height={2.2} className="a-ink-line" />
+              <rect x={210} y={y} width={20} height={2.2} className="a-ink-line" />
+            </g>
+          ))}
+          <rect x={94} y={100} width={22} height={3} className="a-rust" />
+          {/* "repaid" tick */}
+          <path d="M210 124 l4 4 l8 -9" className="a-rust" stroke="currentColor" strokeWidth={2} fill="none" />
+        </g>
+        {/* finger pointing at a line */}
+        <rect x={220} y={134} width={36} height={7} rx={3.5} className="a-skin-old" transform="rotate(16 238 138)" />
+        <rect x={250} y={142} width={40} height={22} rx={8} className="a-cardigan" />
+        {/* pen */}
+        <g transform="rotate(-40 66 140)">
+          <rect x={62} y={104} width={7} height={64} rx={3} className="a-gold" />
+          <path d="M62 168 L65.5 178 L69 168 Z" className="a-dark" />
+        </g>
+        {/* old calculator */}
+        <rect x={18} y={96} width={40} height={50} rx={4} className="a-dark" />
+        <rect x={23} y={101} width={30} height={10} rx={1} className="a-screen" />
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={24 + c * 10} y={116 + r * 9} width={7} height={6} rx={1} className="a-ink a-soft" />),
+        )}
+      </>
+    ),
+  },
+  bread: {
+    label: 'Night outside a block of flats: a bag of bread hangs on a door handle as a man in a cap steps back',
+    draw: (ids) => (
+      <>
+        <rect width={W} height={H} fill={ids('night')} />
+        <Stars n={16} seed={11} maxY={60} />
+        <circle cx={46} cy={30} r={9} className="a-moon" />
+        {/* building */}
+        <rect x={90} y={14} width={230} height={150} className="a-wall" />
+        {[28, 60].map((y) =>
+          [104, 136, 252, 284].map((x) => (
+            <rect key={`${x}-${y}`} x={x} y={y} width={20} height={18} className={(x + y) % 4 ? 'a-dark' : 'a-window'} />
+          )),
+        )}
+        {/* entrance canopy and door */}
+        <path d="M160 82 h84 l-8 10 h-68 Z" className="a-dark" />
+        <rect x={178} y={92} width={48} height={72} className="a-dark" />
+        <rect x={180} y={94} width={44} height={68} fill={ids('warm')} opacity={0.35} />
+        <circle cx={218} cy={130} r={2.4} className="a-gold" />
+        {/* the bag on the handle */}
+        <path d="M216 130 q2 6 2 8" className="a-thin" />
+        <path d="M208 138 h20 l-2 18 h-16 Z" className="a-paper a-soft" />
+        <ellipse cx={218} cy={140} rx={7} ry={3} className="a-bread" />
+        {/* lamp over the door */}
+        <Glow ids={ids} x={202} y={88} r={46} />
+        {/* pavement */}
+        <rect x={0} y={162} width={W} height={18} className="a-pavement" />
+        {/* Rauf stepping back */}
+        <Person x={148} y={170} s={0.95} c="a-uniform" hair="cap" lean={-6} />
+        {/* you, at the corner */}
+        <Person x={50} y={172} s={0.9} c="a-gold" hair="short" />
+        <path d="M60 150 q14 -6 28 -4" className="a-line a-faint" strokeDasharray="2 4" />
+      </>
+    ),
+  },
+  stairs: {
+    label: 'A cold stairwell with a flickering bulb; someone stands on the steps, blocking the way up',
+    draw: (ids) => (
+      <>
+        <rect width={W} height={H} fill={ids('night')} />
+        <rect x={0} y={0} width={W} height={H} className="a-wall" opacity={0.85} />
+        {/* bulb */}
+        <path d="M200 0 V18" className="a-thin" />
+        <circle cx={200} cy={22} r={5} className="a-sun a-flicker" />
+        <Glow ids={ids} x={200} y={26} r={70} flicker />
+        <path d="M188 14 l-6 -4 M212 14 l6 -4 M200 32 v6" className="a-line a-soft" />
+        {/* steps going up to the right */}
+        {Array.from({ length: 7 }, (_, i) => (
+          <g key={i}>
+            <rect x={110 + i * 30} y={160 - i * 16} width={W} height={18} className="a-wood-dark" />
+            <rect x={110 + i * 30} y={160 - i * 16} width={W} height={2.5} className="a-wood" />
+          </g>
+        ))}
+        {/* railing */}
+        <path d="M110 128 L320 28" className="a-rail" />
+        {Array.from({ length: 8 }, (_, i) => (
+          <path key={i} d={`M${120 + i * 28} ${123 - i * 13.3} V${160 - i * 16 + 2}`} className="a-thin a-faint" />
+        ))}
+        {/* mailboxes */}
+        <rect x={16} y={60} width={64} height={46} rx={2} className="a-dark" />
+        {[0, 1].map((r) =>
+          [0, 1, 2].map((c) => (
+            <g key={`${r}${c}`}>
+              <rect x={20 + c * 20} y={64 + r * 21} width={16} height={17} rx={1} className="a-ink a-soft" />
+              <rect x={23 + c * 20} y={68 + r * 21} width={10} height={2} className="a-dark" />
+            </g>
+          )),
+        )}
+        {/* ground floor */}
+        <rect x={0} y={160} width={W} height={20} className="a-floor" />
+        {/* the person blocking the way, on the steps */}
+        <Person x={206} y={114} s={1.02} c="a-jacket" hair="short" />
+        {/* you, at the bottom with a bag */}
+        <Person x={126} y={172} s={1} c="a-gold" hair="short" />
+        <path d="M134 150 h12 l-1 14 h-10 Z" className="a-paper a-soft" />
+      </>
+    ),
+  },
+  eve: {
+    label: 'A shop stockroom: twenty boxes on the floor, a list taped to the door, neighbours talking',
+    draw: (ids) => (
+      <>
+        <rect width={W} height={H} fill={ids('warm')} />
+        <Glow ids={ids} x={150} y={20} r={120} />
+        <path d="M150 0 V10" className="a-thin" />
+        <rect x={134} y={10} width={32} height={4} rx={2} className="a-ink" />
+        {/* door with the list */}
+        <rect x={252} y={28} width={56} height={132} className="a-wood" />
+        <rect x={252} y={28} width={56} height={132} className="a-frame" />
+        <circle cx={258} cy={100} r={2.4} className="a-gold" />
+        <rect x={266} y={46} width={30} height={40} className="a-paper" />
+        {[52, 58, 64, 70, 76].map((y) => (
+          <rect key={y} x={270} y={y} width={22} height={1.8} className="a-ink-line" />
+        ))}
+        {/* floor */}
+        <rect x={0} y={150} width={W} height={30} className="a-floor" />
+        {/* stacked boxes */}
+        {[
+          [20, 128], [50, 128], [80, 128], [110, 128], [140, 128],
+          [34, 106], [64, 106], [94, 106], [124, 106],
+          [50, 84], [80, 84], [110, 84],
+        ].map(([x, y], i) => (
+          <g key={`${x}-${y}`}>
+            <rect x={x} y={y} width={28} height={22} rx={1} className={i % 3 === 0 ? 'a-gold' : 'a-gold2'} />
+            <path d={`M${x} ${y + 7} H${x + 28} M${x + 14} ${y} V${y + 7}`} className="a-dark-line a-faint" />
+          </g>
+        ))}
+        {/* sack of flour */}
+        <path d="M176 150 q-6 -26 8 -32 q14 6 8 32 Z" className="a-paper a-soft" />
+        {/* neighbours */}
+        <Person x={206} y={160} s={0.95} c="a-cardigan" hair="grey" />
+        <Person x={232} y={158} s={0.9} c="a-dress" hair="long" arm={40} />
+        <Person x={290} y={164} s={0.92} c="a-coat" hair="scarf" />
+        <Person x={180} y={176} s={1.05} c="a-gold" hair="short" />
       </>
     ),
   },
@@ -989,12 +1207,56 @@ const pictures: Record<string, { label: string; draw: (ids: Ids) => ReactNode }>
       </>
     ),
   },
+  'p-demon': {
+    label: 'A sealed envelope on a desk at night, under a sky turning like clockwork',
+    draw: (ids) => {
+      const gear = (cx: number, cy: number, r: number, teeth: number) =>
+        Array.from({ length: teeth }, (_, i) => {
+          const a = (i / teeth) * Math.PI * 2
+          const x1 = cx + Math.cos(a) * r
+          const y1 = cy + Math.sin(a) * r
+          const x2 = cx + Math.cos(a) * (r + 7)
+          const y2 = cy + Math.sin(a) * (r + 7)
+          return `M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}`
+        }).join(' ')
+      return (
+        <>
+          <rect width={W} height={H} fill={ids('night')} />
+          <Stars n={22} seed={11} maxY={110} />
+          {/* the sky as a mechanism: two meshing gears */}
+          <g className="a-faint">
+            <circle cx={212} cy={58} r={40} className="a-line" fill="none" />
+            <path d={gear(212, 58, 40, 18)} className="a-line" />
+            <circle cx={212} cy={58} r={8} className="a-gold" />
+            <circle cx={272} cy={104} r={22} className="a-line" fill="none" />
+            <path d={gear(272, 104, 22, 11)} className="a-line" />
+          </g>
+          {/* orbit line through the gears */}
+          <path d="M150 20 C210 4 290 30 312 86" className="a-line a-soft" strokeDasharray="2 7" />
+          {/* desk and lamp */}
+          <rect x={0} y={132} width={W} height={48} className="a-wood-dark" />
+          <rect x={0} y={130} width={W} height={4} className="a-wood" />
+          <Glow ids={ids} x={70} y={118} r={56} />
+          <path d="M58 130 L66 96 L84 96 L92 130" className="a-wood" />
+          <path d="M60 96 L90 96 L82 80 L68 80 Z" className="a-window" />
+          {/* the envelope, sealed */}
+          <g transform="rotate(-6 176 128)">
+            <rect x={136} y={108} width={84} height={46} rx={2} className="a-paper" />
+            <path d="M136 108 L178 136 L220 108" className="a-dark-line" />
+            <circle cx={178} cy={134} r={7} className="a-rust" />
+          </g>
+          {/* a pen left next to it — nothing decided yet */}
+          <path d="M238 150 L282 140" className="a-ribbon" />
+        </>
+      )
+    },
+  },
 }
 
 /** Credit line for a photo (CC BY / BY-SA require it). */
 export function Credit({ name }: { name: string }) {
   const photo = scenePhotos[name]
-  if (!photo) return null
+  if (!photo || photo.generated) return null
   return (
     <a className="credit" href={photo.page} target="_blank" rel="noopener noreferrer">
       {photo.artist} · {photo.license}
@@ -1033,6 +1295,7 @@ export function Art({
           srcSet={photo.srcSet}
           sizes={photo.srcSet ? '100vw' : undefined}
           alt={picture?.label ?? ''}
+          lang={picture ? 'en' : undefined}
           loading={photo.srcSet ? 'eager' : 'lazy'}
           decoding="async"
           style={focus[name] ? { objectPosition: focus[name] } : undefined}

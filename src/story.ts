@@ -1,13 +1,20 @@
+import { aftermath } from './aftermath'
+import { eve } from './eve'
 import { finale } from './finale'
 import type { Scene } from './types'
 
 /*
- * Main story — everyday life, plain language.
+ * Main story — everyday life, plain language. Seven chapters:
  *
- *   I  morning ─┬─ II store ─┬─ lie   → III home ─┬─ join   → IV night ─┐
- *               │            │                     └─ refuse → IV owner ─┤
- *               │            ├─ truth → III statement ──────→ IV pharmacy┤→ V meeting → ending
- *               │            └─ quiet → III calls ──────────→ IV tea ────┘
+ *   I morning → II store ─┬─ lie   → III home ─┬─ join   → IV night    → V cast   ─┐
+ *                         │                    └─ refuse → IV owner    → V ledger ─┤
+ *                         ├─ truth → III statement ──────→ IV pharmacy → V bread  ─┤→ VI eve → VII meeting → ending
+ *                         └─ quiet → III calls ──────────→ IV tea      → V stairs ─┘
+ *
+ * Chapter V (src/aftermath.ts) shows what the earlier choices did to people;
+ * VI (src/eve.ts) lets the neighbours argue before VII (src/finale.ts) decides.
+ * Later scenes remember earlier choices through `memory` lines and, in a few
+ * places, offer a choice only if the road made it possible (`when`).
  *
  * Writing rule: short sentences. Say what happens. The name of the idea comes
  * after the choice, inside the insight card. Words from the glossary
@@ -45,6 +52,11 @@ export const scenes: Scene[] = [
             az: 'Biz ədalətli işlər görə-görə ədalətli oluruq.',
             en: 'We become just by doing just acts.',
           },
+          kind: 'quote',
+          source: {
+            az: 'Aristotel, “Nikomax etikası”, II kitab, 1-ci fəsil',
+            en: 'Aristotle, Nicomachean Ethics, II kitab, 1-ci fəsil',
+          },
           explain: {
             az: 'Aristotelə görə yaxşılıq bir dəfəlik qərar deyil, vərdişdir. Hər gün məşq edən idmançı güclənir. Hər gün düzgün seçən insan da yaxşılaşır.\n\nBuna fəzilət etikası deyilir. Burada əsas sual “indi nə etməliyəm?” yox, “necə insan olmaq istəyirəm?” sualıdır.',
             en: 'For Aristotle, goodness is not a one-time decision. It is a habit. An athlete who trains every day gets stronger. A person who chooses well every day gets better.\n\nThis is called virtue ethics. Its main question is not “what should I do right now?” but “what kind of person do I want to be?”',
@@ -73,6 +85,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Nifrət nifrətlə sönmür. Yalnız sevgi ilə sönür.',
             en: 'Hatred does not cease by hatred. It ceases only by love.',
+          },
+          kind: 'quote',
+          source: {
+            az: '“Dhammapada”, 5-ci beyt',
+            en: 'Dhammapada, verse 5',
           },
           explain: {
             az: 'Buddaya görə həyatda ağrı var. Amma onun böyük hissəsi bizim yapışmağımızdan gəlir: qəzəbə, qorxuya, “mən haqlıyam” inadına.\n\nMəqsəd kimisə məğlub etmək yox, ağrını azaltmaqdır — öz ağrını da, başqasınınkını da. Buna mərhəmət yolu deyə bilərik.',
@@ -103,6 +120,11 @@ export const scenes: Scene[] = [
             az: 'İnsan özünü necə yaradırsa, elə də olur.',
             en: 'Man is nothing else but what he makes of himself.',
           },
+          kind: 'quote',
+          source: {
+            az: 'Sartr, “Ekzistensializm humanizmdir” (1946)',
+            en: 'Sartre, Existentialism Is a Humanism (1946)',
+          },
           explain: {
             az: 'Fransız filosofu Sartre deyirdi: sən hazır doğulmursan. Əvvəl dünyaya gəlirsən, sonra seçimlərinlə özünü “yazırsan”. Buna ekzistensializm deyilir.\n\nBu, böyük azadlıqdır. Amma həm də məsuliyyətdir: artıq “məni belə yaradıblar” deyə bəhanə gətirə bilmirsən.',
             en: 'The French philosopher Sartre said you are not born finished. First you exist, then you “write” yourself through your choices. This is called existentialism.\n\nThat is a huge freedom. It is also a responsibility: you can no longer say “I was just made this way.”',
@@ -132,6 +154,11 @@ export const scenes: Scene[] = [
             az: 'Bir iş xoşbəxtliyi nə qədər artırırsa, o qədər doğrudur.',
             en: 'Actions are right in proportion as they tend to promote happiness.',
           },
+          kind: 'quote',
+          source: {
+            az: 'Mill, “Utilitarizm” (1861), 2-ci fəsil',
+            en: 'Mill, Utilitarianism (1861), ch. 2',
+          },
           explain: {
             az: 'Bu düşüncənin adı utilitarizmdir. Sualı sadədir: bu seçimdən sonra dünyada ağrı azalır, yoxsa artır? Ən yaxşı seçim ən çox insana ən çox fayda verəndir.\n\nGüclü fikirdir. Amma bir təhlükəsi var: “çoxluq” deyəndə tək bir insanın üzü görünməz ola bilər.',
             en: 'This way of thinking is called utilitarianism. Its question is simple: after this choice, is there more pain in the world or less? The best choice brings the most good to the most people.\n\nIt is a strong idea. But there is a danger: when you think about “the many”, one person’s face can disappear.',
@@ -157,8 +184,8 @@ export const scenes: Scene[] = [
     chapter: { az: 'II · Market', en: 'II · The shop' },
     title: { az: 'Kassanın yanında', en: 'By the checkout' },
     body: {
-      az: 'Dərsdən sonra evinin yanındakı marketə girirsən. Kassanın yanında qonşunun oğlu Muradı görürsən. On üç yaşı var. Gödəkçəsinin altına çörək və bir qutu dərman gizlədir. Pulunu ödəmədən çıxır.\n\nSən onun ailəsini tanıyırsan. Anası Səbinə xala bir aydır xəstədir, işləyə bilmir. Evdə Muradın balaca bacısı Lalə də var.\n\nBir dəqiqə sonra mühafizəçi Rauf qaçaraq gəlir: “Kamera bir uşaq göstərir. Sən burada idin. Kim idi, gördün?”',
-      en: 'After class you walk into the little shop near your home. By the checkout you see Murad, the neighbours’ son. He is thirteen. He hides bread and a box of medicine under his jacket and walks out without paying.\n\nYou know his family. His mother, Sabina, has been ill for a month and cannot work. His little sister Lala lives with them too.\n\nA minute later Rauf, the security guard, runs up: “The camera shows a kid. You were here. Did you see who it was?”',
+      az: 'Dərsdən sonra evinin yanındakı marketə girirsən. Bu, Kamal dayının marketidir — məhəllənin ən köhnə dükanı. Kassanın yanında qonşunun oğlu Muradı görürsən. On üç yaşı var. Gödəkçəsinin altına çörək və bir qutu dərman gizlədir. Pulunu ödəmədən çıxır.\n\nSən onun ailəsini tanıyırsan. Anası Səbinə xala bir aydır xəstədir, işləyə bilmir. Evdə Muradın balaca bacısı Lalə də var. Keçən həftə Murad Kamal dayıdan iş istəmişdi — qutu daşımaq. Kamal dayı “sən hələ uşaqsan” demişdi.\n\nBir dəqiqə sonra mühafizəçi Rauf qaçaraq gəlir. Nəfəsi təngiyib: “Kamera bir uşaq göstərir. Bu ay itən mal yenə mənim maaşımdan çıxılacaq. Sən burada idin. Kim idi, gördün?”',
+      en: 'After class you walk into the little shop near your home. It is Mr Kamal’s shop — the oldest one in the neighbourhood. By the checkout you see Murad, the neighbours’ son. He is thirteen. He hides bread and a box of medicine under his jacket and walks out without paying.\n\nYou know his family. His mother, Sabina, has been ill for a month and cannot work. His little sister Lala lives with them too. Last week Murad asked Mr Kamal for work — carrying boxes. Mr Kamal told him, “You’re still a child.”\n\nA minute later Rauf, the security guard, runs up, out of breath: “The camera shows a kid. Whatever goes missing this month comes out of my pay again. You were here. Did you see who it was?”',
     },
     prompt: {
       az: 'Rauf sənə baxır və cavab gözləyir.',
@@ -179,6 +206,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Ən çox insan üçün ən böyük xoşbəxtlik.',
             en: 'The greatest happiness of the greatest number.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Bentam, “Hökumət haqqında fraqment” (1776), ön söz; ifadə ondan əvvəl Frensis Hatçesonda (1725) var',
+            en: 'Bentham, A Fragment on Government (1776), preface; the phrase appears earlier in Francis Hutcheson (1725)',
           },
           explain: {
             az: 'Sən nəticəyə baxdın: yalan pisdir, amma bu yalan ac bir ailəni qoruyur. Utilitarizm belə düşünür: əsas olan qaydanın təmizliyi yox, sonda ağrının azalmasıdır.\n\nKant isə etiraz edərdi: “Hamı ‘yaxşı səbəblə’ yalan danışsa, heç kim heç kimə inanmaz.”',
@@ -209,6 +241,11 @@ export const scenes: Scene[] = [
             az: 'Elə hərəkət et ki, sənin qaydan hamı üçün qanun ola bilsin.',
             en: 'Act only on a rule that you could want to be a law for everyone.',
           },
+          kind: 'paraphrase',
+          source: {
+            az: 'Kant, “Əxlaq metafizikasının əsası” (1785), 4:421',
+            en: 'Kant, Groundwork of the Metaphysics of Morals (1785), 4:421',
+          },
           explain: {
             az: 'Bu, Kantın məşhur kateqorik imperativi fikridir. Sadə dillə: bir şey etməzdən əvvəl soruş — hamı belə etsə, dünya necə olar?\n\nHamı “yaxşı səbəblə” yalan danışsa, söz dəyərsizləşər. Kant üçün nəticə də vacibdir, amma düzgün qaydanı pozmağa bəhanə olmamalıdır.',
             en: 'This is Kant’s famous categorical imperative. In plain words: before you act, ask — what if everyone did this?\n\nIf everyone lied for “good reasons”, words would lose their value. Results matter to Kant too, but they should not become an excuse to break a right rule.',
@@ -238,6 +275,11 @@ export const scenes: Scene[] = [
             az: 'Bəzi şeylər bizim əlimizdədir, bəziləri isə yox.',
             en: 'Some things are within our power, and some are not.',
           },
+          kind: 'quote',
+          source: {
+            az: 'Epiktet, “Təlimat” (Enchiridion), 1',
+            en: 'Epictetus, Enchiridion, 1',
+          },
           explain: {
             az: 'Stoiklər — qədim Yunanıstan və Romanın filosofları — deyirdilər: həyatı iki hissəyə böl. Səndən asılı olanlar: sözlərin, hərəkətlərin, münasibətin. Səndən asılı olmayanlar: başqalarının qərarı, keçmiş, şans.\n\nEnerjini birinciyə sərf et. Raufun nə edəcəyini idarə edə bilməzsən, amma öz sözünə sahibsən.',
             en: 'The Stoics — philosophers of ancient Greece and Rome — said: split life into two parts. What depends on you: your words, actions, attitude. What does not: other people’s decisions, the past, luck.\n\nSpend your energy on the first. You cannot control what Rauf does, but you own your words.',
@@ -248,8 +290,8 @@ export const scenes: Scene[] = [
           },
         },
         echo: {
-          az: 'Rauf əsəbiləşir: “Yaxşı, sənsiz də taparıq.” Axşam telefonuna eyni anda iki zəng gəlir.',
-          en: 'Rauf gets annoyed: “Fine, we’ll find out without you.” That evening, two calls hit your phone at once.',
+          az: 'Rauf əsəbiləşir: “Yaxşı, sənsiz də taparıq.” Muradla axşam danışmaq istəyirsən. Amma axşam telefonuna eyni anda iki zəng gəlir.',
+          en: 'Rauf gets annoyed: “Fine, we’ll find out without you.” You mean to talk to Murad in the evening. But that evening, two calls hit your phone at once.',
         },
       },
     ],
@@ -263,8 +305,8 @@ export const scenes: Scene[] = [
     chapter: { az: 'III · Muradgil', en: 'III · Murad’s flat' },
     title: { az: 'Kiçik mətbəx', en: 'A small kitchen' },
     body: {
-      az: 'Muradgilin evi soyuqdur. Səbinə xala divanda uzanıb, öskürür. Lalə dərs oxuyur, qarnı acdır. Stolun üstündə Muradın gətirdiyi çörək var.\n\nMurad pıçıldayır: “Dərmanın yarısı çatmadı. Sabah yenə gedəcəm. Sən Raufu söhbətə tut, mən götürüm. Onsuz da sən artıq bizimləsən — yalanı sən dedin.”',
-      en: 'Murad’s flat is cold. Sabina lies on the sofa, coughing. Lala is doing homework on an empty stomach. On the table is the bread Murad brought.\n\nMurad whispers: “Half the medicine is missing. I’m going back tomorrow. You keep Rauf talking, I’ll grab it. You’re already with us anyway — you told the lie.”',
+      az: 'Muradgilin evi soyuqdur. Səbinə xala divanda uzanıb, öskürür. Lalə dərs oxuyur, qarnı acdır. Stolun üstündə Muradın gətirdiyi çörək var.\n\nSəbinə xala səni görəndə yorğanı düzəldir, utanır: “Murad deyir, çörəyi qonşu verib. Allah razı olsun.” Murad sənə baxır. Yalvarmır, yoxlayır: deyəcəksən, yoxsa yox?\n\nSonra səni dəhlizə çəkir, pıçıldayır: “Dərmanın yarısı çatmadı. Sabah yenə gedəcəm. Sən Raufu söhbətə tut, mən götürüm. Onsuz da sən artıq bizimləsən — yalanı sən dedin.”',
+      en: 'Murad’s flat is cold. Sabina lies on the sofa, coughing. Lala is doing homework on an empty stomach. On the table is the bread Murad brought.\n\nWhen Sabina sees you, she straightens her blanket, embarrassed: “Murad says a neighbour gave us the bread. God bless them.” Murad looks at you. He isn’t pleading — he is testing: will you tell her or not?\n\nThen he pulls you into the hallway and whispers: “Half the medicine is missing. I’m going back tomorrow. You keep Rauf talking, I’ll grab it. You’re already with us anyway — you told the lie.”',
     },
     prompt: {
       az: 'Sual soruşur: bir dəfə kömək etdin. İkinci dəfə də edəcəksən?',
@@ -285,6 +327,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Ən böyük xoşbəxtlik prinsipi əxlaqın təməlidir.',
             en: 'The Greatest Happiness Principle is the foundation of morals.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Mill, “Utilitarizm” (1861), 2-ci fəsil',
+            en: 'Mill, Utilitarianism (1861), ch. 2',
           },
           explain: {
             az: 'Sən yenə nəticəyə baxdın: dərman lazımdır, pul yoxdur. Utilitarizm deyir ki, qaydalar insanlara xidmət etməlidir, əksinə yox.\n\nAmma təhlükəli tərəfi də var: “yaxşı məqsəd üçün” deyə hər sərhədi keçmək olar. Bir yalandan oğurluğa keçmək çox asandır.',
@@ -315,6 +362,11 @@ export const scenes: Scene[] = [
             az: 'Cəsarət qorxaqlıqla ehtiyatsızlığın ortasındadır.',
             en: 'Courage is the mean between cowardice and recklessness.',
           },
+          kind: 'paraphrase',
+          source: {
+            az: 'Aristotel, “Nikomax etikası”, II.7 və III.6–7',
+            en: 'Aristotle, Nicomachean Ethics, II.7 and III.6–7',
+          },
           explain: {
             az: 'Aristotel hər yaxşı xüsusiyyəti iki ifratın ortasında görürdü. Buna qızıl orta deyilir. Məsələn, cəsarət qorxaqlıqla düşüncəsizliyin arasındadır.\n\nSən də ortanı tapdın: Muradı satmadın, amma oğurluğa da qoşulmadın. “Başqa yol tapaq” demək fəzilətin başlanğıcıdır.',
             en: 'Aristotle saw every good trait as a middle point between two extremes. This is called the golden mean. Courage, for example, sits between cowardice and recklessness.\n\nYou found a middle too: you did not betray Murad, and you did not join the theft. “Let’s find another way” is where virtue begins.',
@@ -340,8 +392,8 @@ export const scenes: Scene[] = [
     chapter: { az: 'IV · Yenə market', en: 'IV · The shop again' },
     title: { az: 'Yaş döşəmə', en: 'A wet floor' },
     body: {
-      az: 'Hər şey bir dəqiqədə olur. Murad dərmanı götürüb qaçır. Rauf onu görür, arxasınca qaçır. Yenicə silinmiş döşəmədə sürüşüb yıxılır. Qolu qəribə vəziyyətdə qalır — sınıb.\n\nMurad qapının ağzından qışqırır: “Qaç!” Rauf yerdə inildəyir. Hələ heç kim sənin adını bilmir.\n\nSual: sən oğurluğun içindəsən. İndi zərər çəkən biri də var.',
-      en: 'It all happens in one minute. Murad grabs the medicine and runs. Rauf sees him and gives chase. He slips on the freshly mopped floor and falls. His arm lands at a strange angle — it is broken.\n\nMurad shouts from the door: “Run!” Rauf groans on the floor. Nobody knows your name yet.\n\nSual: you are inside the theft now. And someone got hurt.',
+      az: 'Hər şey bir dəqiqədə olur. Murad dərmanı götürüb qaçır. Rauf onu görür, arxasınca qaçır. Yenicə silinmiş döşəmədə sürüşüb yıxılır. Qolu qəribə vəziyyətdə qalır — sınıb.\n\nMurad qapının ağzından qışqırır: “Qaç!” Rauf yerdə inildəyir. Hələ heç kim sənin adını bilmir.\n\nSual susur. Bu dəfə soruşmağa ehtiyac yoxdur.',
+      en: 'It all happens in one minute. Murad grabs the medicine and runs. Rauf sees him and gives chase. He slips on the freshly mopped floor and falls. His arm lands at a strange angle — it is broken.\n\nMurad shouts from the door: “Run!” Rauf groans on the floor. Nobody knows your name yet.\n\nSual is silent. This time it doesn’t need to ask.',
     },
     prompt: {
       az: 'Nə edirsən?',
@@ -354,7 +406,7 @@ export const scenes: Scene[] = [
           az: 'Qaçmıram. Təcili yardımı çağırıram və nə olduğunu düzünə danışıram.',
           en: 'I don’t run. I call an ambulance and tell the truth about what happened.',
         },
-        next: 'meeting',
+        next: 'cast',
         weights: { virtue: 2, kantian: 1 },
         insight: {
           school: 'virtue',
@@ -362,6 +414,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Ədalət başqalarına yönəlmiş fəzilətdir.',
             en: 'Justice is complete virtue in relation to others.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Aristotel, “Nikomax etikası”, V.1',
+            en: 'Aristotle, Nicomachean Ethics, V.1',
           },
           explain: {
             az: 'Sən əvvəl nəticə üçün qaydanı pozdun, sonra səhvinin yanında qaldın. Fəzilət etikasında yaxşı insan heç vaxt səhv etməyən deyil — səhvinin məsuliyyətini götürəndir.\n\nBu, ziddiyyət kimi görünə bilər. Amma insan elə budur.',
@@ -383,7 +440,7 @@ export const scenes: Scene[] = [
           az: 'Qaçıram. Dərman evə çatmalıdır. Raufa başqaları kömək edər.',
           en: 'I run. The medicine has to get home. Others will help Rauf.',
         },
-        next: 'meeting',
+        next: 'cast',
         weights: { utilitarian: 2 },
         insight: {
           school: 'utilitarian',
@@ -391,6 +448,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Ağrı və həzz — bizi idarə edən iki hökmdardır.',
             en: 'Pain and pleasure are the two sovereign masters that govern us.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Bentam, “Əxlaq və qanunvericiliyin prinsiplərinə giriş” (1789), 1-ci fəsil',
+            en: 'Bentham, An Introduction to the Principles of Morals and Legislation (1789), ch. 1',
           },
           explain: {
             az: 'Bu, məşhur vaqon probleminə bənzəyir: bir nəfərin ağrısı, bir ailənin xilası. Sən hesabladın və qaçdın.\n\nBəziləri bunu soyuqluq sayar. Sən isə deyə bilərsən: qalsaydım, dərman da gedərdi. Amma ürək həmişə hesabla razılaşmır — bu da fəlsəfənin bir hissəsidir.',
@@ -412,7 +474,7 @@ export const scenes: Scene[] = [
           az: 'Murad dərmanla getsin. Mən Raufun yanında qalıb kömək çağırıram, amma Muradın adını demirəm.',
           en: 'Murad goes with the medicine. I stay with Rauf and call for help — but I don’t say Murad’s name.',
         },
-        next: 'meeting',
+        next: 'cast',
         weights: { buddhist: 2, stoic: 1 },
         insight: {
           school: 'buddhist',
@@ -420,6 +482,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Bütün canlılara qarşı sonsuz mərhəmət bəslə.',
             en: 'Cultivate a boundless heart towards all beings.',
+          },
+          kind: 'quote',
+          source: {
+            az: '“Karaniya metta sutta” (Sutta Nipata 1.8)',
+            en: 'Karaniya Metta Sutta (Sutta Nipata 1.8)',
           },
           explain: {
             az: 'Sən iki ağrını birdən gördün: xəstə ananı və yerdə yatan Raufu. Buddist baxışda mərhəmət hamını razı salmaq deyil — hər iki ağrını görməkdir.\n\nƏlin tam təmiz qalmadı. Amma nə “qəhrəman”, nə də “xain” olmağa çalışdın.',
@@ -446,8 +513,8 @@ export const scenes: Scene[] = [
     chapter: { az: 'IV · Kamal dayı', en: 'IV · Mr Kamal' },
     title: { az: 'Adını de', en: 'Say the name' },
     body: {
-      az: 'Kamal dayı yetmiş yaşındadır. Marketi otuz ildir işlədir. Gözlərində qəzəb yox, yorğunluq var.\n\n“Hər həftə nəsə itir,” deyir. “Kamerada bir uşaq görünür. Sən bu məhəllədə yaşayırsan. Kimdir?”\n\nAdı desən, Murad problemə düşəcək, bəlkə də polisə. Deməsən, oğurluq davam edəcək və Kamal dayı ziyan çəkəcək.',
-      en: 'Mr Kamal is seventy. He has run the shop for thirty years. There is no anger in his eyes, only tiredness.\n\n“Something goes missing every week,” he says. “The camera shows a kid. You live around here. Who is it?”\n\nIf you say the name, Murad gets in trouble — maybe with the police. If you don’t, the stealing goes on and Mr Kamal keeps losing money.',
+      az: 'Kamal dayı yetmiş yaşındadır. Marketi otuz ildir işlədir. Gözlərində qəzəb yox, yorğunluq var.\n\n“Metronun yanında böyük supermarket açılandan müştəri azalıb,” deyir. “Üstəlik hər həftə nəsə itir. Rauf da deyinir — itən mal onun maaşından çıxılır. Kamerada bir uşaq görünür. Sən bu məhəllədə yaşayırsan. Kimdir?”\n\nAdı desən, Murad problemə düşəcək, bəlkə də polisə. Deməsən, oğurluq davam edəcək. Ziyanı isə Kamal dayı ilə Rauf çəkəcək.',
+      en: 'Mr Kamal is seventy. He has run the shop for thirty years. There is no anger in his eyes, only tiredness.\n\n“Since that big supermarket opened by the metro, I’ve fewer customers,” he says. “And something goes missing every week. Rauf grumbles too — it comes out of his pay. The camera shows a kid. You live around here. Who is it?”\n\nIf you say the name, Murad gets in trouble — maybe with the police. If you don’t, the stealing goes on. And Mr Kamal and Rauf pay for it.',
     },
     prompt: {
       az: 'Sual: sən oğurluğa getmədin. Amma bildiyin şey də bir yükdür.',
@@ -460,7 +527,7 @@ export const scenes: Scene[] = [
           az: 'Adı deyirəm. Amma xahiş edirəm: polisə yox, əvvəlcə ailəsi ilə danışsın.',
           en: 'I say the name. But I ask him: not the police — talk to the family first.',
         },
-        next: 'meeting',
+        next: 'ledger',
         weights: { kantian: 2, virtue: 1 },
         insight: {
           school: 'kantian',
@@ -468,6 +535,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Doğruluq hər kəsə qarşı borcumuzdur.',
             en: 'Truthfulness is a duty we owe to everyone.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Kant, “İnsansevərlikdən yalan danışmaq hüququ haqqında” (1797)',
+            en: 'Kant, On a Supposed Right to Lie from Philanthropy (1797)',
           },
           explain: {
             az: 'Sən doğru danışmaq qaydasını tutdun, amma yanına mərhəmət də qoydun. Kant üçün vəzifə şərtsizdir — “amma”sız.\n\nSən isə qaydanın yanında insanı da görmək istədin. Bu, təmiz Kant deyil. Amma çox insani bir qarışıqdır.',
@@ -489,7 +561,7 @@ export const scenes: Scene[] = [
           az: 'Susuram. Mən heç kimin şahidi olmağa söz verməmişəm.',
           en: 'I stay silent. I never promised to be anyone’s witness.',
         },
-        next: 'meeting',
+        next: 'ledger',
         weights: { existential: 2, stoic: 1 },
         insight: {
           school: 'existential',
@@ -497,6 +569,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Biz bəhanəsiz təkik.',
             en: 'We are left alone, without excuse.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Sartr, “Ekzistensializm humanizmdir” (1946)',
+            en: 'Sartre, Existentialism Is a Humanism (1946)',
           },
           explain: {
             az: 'Sən kənarda qalmaq istədin. Amma Sartre deyərdi: susmaq da bir hərəkətdir, onun da nəticəsi var. Sonra “mən qarışmadım” demək olmur.\n\nStoik isə deyərdi: başqasının məhkəməsini öz üzərinə götürmə. İkisi də sənin susqunluğunun içindədir.',
@@ -518,7 +595,7 @@ export const scenes: Scene[] = [
           az: 'Ad demirəm. Əvəzində təklif edirəm: həftədə iki gün marketdə pulsuz işləyim, o da Muradgilə ərzaq versin.',
           en: 'I don’t give the name. Instead I offer: I’ll work in the shop two days a week for free, and he gives Murad’s family food.',
         },
-        next: 'meeting',
+        next: 'ledger',
         weights: { virtue: 2, buddhist: 1 },
         insight: {
           school: 'virtue',
@@ -526,6 +603,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Cömərd insan düzgün adama, düzgün qədər və düzgün vaxtda verir.',
             en: 'The generous person gives to the right people, the right amount, at the right time.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Aristotel, “Nikomax etikası”, IV.1',
+            en: 'Aristotle, Nicomachean Ethics, IV.1',
           },
           explain: {
             az: 'Sən “ya satım, ya susum” tələsindən çıxdın və özündən verdin. Bu, Aristotelin qızıl ortasına yaxındır: qanunu tapdalamırsan, insanı da satmırsan.\n\nBu, hər problemi həll etmir. Amma sənin kim olduğunu göstərir.',
@@ -552,8 +634,8 @@ export const scenes: Scene[] = [
     chapter: { az: 'III · Ofis', en: 'III · The office' },
     title: { az: 'İmzala', en: 'Sign here' },
     body: {
-      az: 'Kamal dayının kiçik ofisi. Rauf da buradadır. Stolun üstündə bir vərəq var: “Şahid ifadəsi.”\n\nOrada yazılıb: “Murad oğrudur. Bir daha marketə buraxılmasın. Polisə məlumat verilsin.”\n\nKamal dayı deyir: “Sən düzünü dedin. İndi imzala, iş bitsin.”\n\nSən Muradın götürdüyünü gördün. Amma xəstə anasını da bilirsən.',
-      en: 'Mr Kamal’s tiny office. Rauf is here too. On the desk lies a sheet: “Witness statement.”\n\nIt says: “Murad is a thief. He must never enter the shop again. The police should be informed.”\n\nMr Kamal says: “You told the truth. Now sign, and we are done.”\n\nYou saw Murad take the things. But you also know about his sick mother.',
+      az: 'Kamal dayının kiçik ofisi. Rauf da buradadır. Stolun üstündə bir vərəq var: “Şahid ifadəsi.”\n\nOrada yazılıb: “Murad oğrudur. Bir daha marketə buraxılmasın. Polisə məlumat verilsin.”\n\nKamal dayı deyir: “Otuz ildir bu məhəllədəyəm. Bir dəfə göz yumdum — sonra hamı göz yummağımı gözlədi. Sən düzünü dedin. İndi imzala, iş bitsin.”\n\nRauf yavaşca əlavə edir: “Ad yazılmasa, bu ay itən hər şey mənim boynuma düşəcək.”\n\nSən Muradın götürdüyünü gördün. Amma xəstə anasını da bilirsən.',
+      en: 'Mr Kamal’s tiny office. Rauf is here too. On the desk lies a sheet: “Witness statement.”\n\nIt says: “Murad is a thief. He must never enter the shop again. The police should be informed.”\n\nMr Kamal says: “Thirty years I’ve been in this neighbourhood. I turned a blind eye once — and after that everyone expected me to. You told the truth. Now sign, and we are done.”\n\nRauf adds quietly: “If no name goes down, everything missing this month lands on me.”\n\nYou saw Murad take the things. But you also know about his sick mother.',
     },
     prompt: {
       az: 'Sual soruşur: “oğru” sözü Murad haqqında hər şeyi deyirmi?',
@@ -574,6 +656,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Ədalət yox olarsa, insanların yer üzündə yaşamasının dəyəri qalmaz.',
             en: 'If justice perishes, human life on earth loses its value.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Kant, “Əxlaq metafizikası”, Hüquq təlimi (1797), 6:332',
+            en: 'Kant, The Metaphysics of Morals, Doctrine of Right (1797), 6:332',
           },
           explain: {
             az: 'Sən eyni ölçünü hamıya tətbiq etdin. Bu, ədalətin bir üzüdür: kiminsə acınacaqlı hekayəsi qanunu əyməməlidir.\n\nAmma ədalətin başqa üzü də var: bəzən çox sərt qayda insanı görmür. Kant deyərdi: bir istisna açsan, qayda ölür.',
@@ -604,6 +691,11 @@ export const scenes: Scene[] = [
             az: 'Həqiqət subyektivlikdir.',
             en: 'Truth is subjectivity.',
           },
+          kind: 'quote',
+          source: {
+            az: 'Kierkegaard, “Yekunlaşdırıcı qeyri-elmi qeyd” (1846)',
+            en: 'Kierkegaard, Concluding Unscientific Postscript (1846)',
+          },
           explain: {
             az: 'Sən faktı inkar etmədin, amma hökmü də öz adına yazmadın. Danimarkalı filosof Kierkegaard deyirdi: həqiqət təkcə quru fakt deyil, həm də sənin ona necə yanaşmağındır.\n\nSən öz sözünün sərhədini çəkdin: “gördüyümü deyirəm, amma insan haqqında son sözü mən demirəm.”',
             en: 'You did not deny the fact, but you did not sign the verdict either. The Danish philosopher Kierkegaard said truth is not only a dry fact — it is also how you stand toward it.\n\nYou drew a line around your words: “I say what I saw, but I don’t have the final word on a person.”',
@@ -629,12 +721,12 @@ export const scenes: Scene[] = [
     chapter: { az: 'IV · Aptek rəfi', en: 'IV · The pharmacy shelf' },
     title: { az: 'Eyni qayda, başqa üz', en: 'Same rule, different face' },
     body: {
-      az: 'Bir həftə sonra yenə marketdəsən. Bu dəfə yaşlı bir qadın — Leyla xala — aptek rəfindən insulin götürüb çantasına qoyur. Nəvəsində şəkər xəstəliyi var, pulu çatmır.\n\nRauf onu saxlayır. Kamal dayı sənə baxır: “Keçən həftə nə dedinsə, bu gün də onu de. Qayda qaydadır.”\n\nLeyla xala titrəyir: “Uşaq dərmansız qala bilməz.”',
-      en: 'A week later you are in the shop again. This time an older woman — Leyla — takes insulin from the pharmacy shelf and slips it into her bag. Her grandson has diabetes; she cannot afford it.\n\nRauf stops her. Mr Kamal looks at you: “Whatever you said last week, say it today. A rule is a rule.”\n\nLeyla is trembling: “The boy can’t go without his medicine.”',
+      az: 'Bir həftə sonra yenə marketdəsən. Bu dəfə yaşlı bir qadın — Leyla xala — aptek rəfindən insulin götürüb çantasına qoyur. Otuz il məktəbdə riyaziyyat dərs deyib. Nəvəsi Elvində şəkər xəstəliyi var. Poliklinikadan gələn insulin bu ay gecikib, aptekdəkinə isə təqaüdü çatmır.\n\nRauf onu saxlayır. Kamal dayı sənə baxır: “Keçən həftə nə dedinsə, bu gün də onu de. Qayda qaydadır.”\n\nLeyla xala titrəyir, amma səsi düzdür: “Mən heç vaxt heç nə oğurlamamışam. Uşaq dərmansız qala bilməz.”',
+      en: 'A week later you are in the shop again. This time an older woman — Leyla — takes insulin from the pharmacy shelf and slips it into her bag. She taught maths at the school for thirty years. Her grandson Elvin has diabetes. The insulin from the clinic is late this month, and her pension doesn’t stretch to the pharmacy price.\n\nRauf stops her. Mr Kamal looks at you: “Whatever you said last week, say it today. A rule is a rule.”\n\nLeyla is trembling, but her voice is steady: “I have never stolen anything in my life. The boy can’t go without his medicine.”',
     },
     prompt: {
-      az: 'Sual: qayda eynidir, üz dəyişib. Fəlsəfənin çoxu belə başlayır — eyni sözü ikinci dəfə demək lazım gələndə.',
-      en: 'Sual: the rule is the same, the face has changed. A lot of philosophy starts here — when you must say the same thing a second time.',
+      az: 'Sual: keçən həftəki cavabın bu gün də keçərlidirmi?',
+      en: 'Sual: does last week’s answer still hold today?',
     },
     choices: [
       {
@@ -643,7 +735,7 @@ export const scenes: Scene[] = [
           az: 'Eyni sözü deyirəm. Qayda dərmana görə dəyişməməlidir.',
           en: 'I say the same thing. The rule shouldn’t change because it’s medicine.',
         },
-        next: 'meeting',
+        next: 'bread',
         weights: { kantian: 2, stoic: 1 },
         insight: {
           school: 'kantian',
@@ -651,6 +743,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Qaydanı elə seç ki, istisnasız hamıya aid ola bilsin.',
             en: 'Choose a rule that could apply to everyone, without exception.',
+          },
+          kind: 'summary',
+          source: {
+            az: 'Kant, “Əxlaq metafizikasının əsası” (1785), 4:421',
+            en: 'Kant, Groundwork of the Metaphysics of Morals (1785), 4:421',
           },
           explain: {
             az: 'Sən ardıcıl oldun. Bu, gücdür — həm də sərtlikdir. Kant üçün əxlaq belə işləyir: bu gün dərman, sabah pul, o biri gün “mənim uşağım”.\n\nSən qapını bağladın. Uşaq isə hələ də dərmansızdır. Fəlsəfə rahat yuxu vəd etmir. Yalnız bunu deyir: sən nəyi qoruduğunu bilirsən.',
@@ -672,7 +769,7 @@ export const scenes: Scene[] = [
           az: 'Deyirəm: bu başqa işdir. Uşağın sağlamlığı rəfdəki qaydadan vacibdir. Buraxın onu.',
           en: 'I say: this is different. A child’s health matters more than a shop rule. Let her go.',
         },
-        next: 'meeting',
+        next: 'bread',
         weights: { utilitarian: 2, buddhist: 1 },
         insight: {
           school: 'utilitarian',
@@ -680,6 +777,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Ölçü sənin öz xoşbəxtliyin deyil — işə aid olan hamının xoşbəxtliyidir.',
             en: 'The standard is not the agent’s own happiness, but that of all concerned.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Mill, “Utilitarizm” (1861), 2-ci fəsil',
+            en: 'Mill, Utilitarianism (1861), ch. 2',
           },
           explain: {
             az: 'Sən istisna etdin. Nəticəyə baxdın: bir uşağın sağlamlığı marketin qaydasından ağır gəldi.\n\nKamal dayı deyəcək: “Keçən həftə başqa danışırdın.” Bəlkə haqlıdır. Amma utilitarizm deyir: vəziyyətlər eyni deyilsə, hökm də eyni olmaya bilər.',
@@ -701,7 +803,7 @@ export const scenes: Scene[] = [
           az: 'İnsulinin pulunu özüm ödəyirəm. Nə Leyla xala cəzalansın, nə də qayda pozulsun.',
           en: 'I pay for the insulin myself. Leyla isn’t punished, and the rule isn’t broken.',
         },
-        next: 'meeting',
+        next: 'bread',
         weights: { virtue: 2, stoic: 1 },
         insight: {
           school: 'virtue',
@@ -709,6 +811,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Yaxşılıq bilməkdə yox, etməkdədir.',
             en: 'Goodness lies not in knowing, but in doing.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Aristotel, “Nikomax etikası”, II.2: “fəzilətin nə olduğunu bilmək üçün yox, yaxşı olmaq üçün araşdırırıq”',
+            en: 'Aristotle, Nicomachean Ethics, II.2: “we are inquiring not in order to know what virtue is, but in order to become good”',
           },
           explain: {
             az: 'Sən “ya qayda, ya uşaq” tələsindən çıxmağa çalışdın. Üçüncü yol: özündən ver.\n\nBu həmişə mümkün deyil — bəzən nə pul olur, nə vaxt. Onda yenə ilk iki yola qayıdırsan. Amma imkan olanda belə jest xarakteri göstərir.',
@@ -758,6 +865,11 @@ export const scenes: Scene[] = [
             az: 'Kim mənə qulluq etmək istəyirsə, xəstəyə qulluq etsin.',
             en: 'Whoever would care for me should care for the sick.',
           },
+          kind: 'quote',
+          source: {
+            az: 'Vinaya, Mahavaqqa 8.26',
+            en: 'Vinaya, Mahavagga 8.26',
+          },
           explain: {
             az: 'Sən daha çox ehtiyacı olanın yanına getdin. Mərhəmət çox vaxt belə seçir: kim daha köməksizdir?\n\nRauf bunu haqsızlıq saya bilər. Sən isə ağrının ən güclü olduğu yerə baxdın.',
             en: 'You went to the one in greater need. Compassion often chooses this way: who is most helpless?\n\nRauf may call it unfair. You looked at where the pain was strongest.',
@@ -786,6 +898,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Hər işi elə gör ki, sanki həyatının son işidir.',
             en: 'Do every act of your life as if it were your last.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Mark Avreli, “Özümə düşüncələr”, 2.5',
+            en: 'Marcus Aurelius, Meditations, 2.5',
           },
           explain: {
             az: 'Sən panikaya düşmədin. Muradgilə kömək üçün əlindən gələni etdin, amma özün getmədin.\n\nRoma imperatoru və stoik filosof Mark Avreli hər səhər özünə xatırladırdı: qarşındakı işi sakit və düzgün gör. Sən iki işi böldün. Bu, soyuq görünə bilər. Bəzən isə sadəcə aydın düşüncədir.',
@@ -816,6 +933,11 @@ export const scenes: Scene[] = [
             az: 'Mən üsyan edirəm — deməli, biz varıq.',
             en: 'I rebel — therefore we exist.',
           },
+          kind: 'quote',
+          source: {
+            az: 'Kamyu, “Üsyankar insan” (1951)',
+            en: 'Camus, The Rebel (1951)',
+          },
           explain: {
             az: 'Sən mümkün olmayanı seçdin. Fransız yazıçı və filosof Camus deyərdi: dünya sənə asan seçim vermir, amma sən “onda heç nə etmərəm” demirsən.\n\nBu, uduzmaq ola bilər. Amma uduzanda belə sən “mən buradayam” demiş olursan.',
             en: 'You chose the impossible. The French writer and philosopher Camus would say: the world won’t give you an easy choice, but you refuse to say “then I’ll do nothing.”\n\nYou might lose. But even when you lose, you have said “I am here.”',
@@ -841,12 +963,12 @@ export const scenes: Scene[] = [
     chapter: { az: 'IV · Nənənin evi', en: 'IV · Grandma’s place' },
     title: { az: 'Armudu stəkanda çay', en: 'Tea in a tulip glass' },
     body: {
-      az: 'Nənənin evində həmişə çay dəmlənir. O, heç nə soruşmadan armudu stəkana çay süzür.\n\nSonra deyir: “Əvvəl kənarda qalmaq istədin. Sonra yenə seçmək məcburiyyətində qaldın. Bəziləri deyir: seçməmək də bir seçimdir. Bəziləri deyir: hər yükü öz çiyninə götürmə. İkisi də doğrudur.”\n\nStəkandan buxar qalxır.',
-      en: 'At your grandmother’s, there is always tea brewing. Without a word she pours it into a tulip-shaped glass.\n\nThen she says: “First you wanted to stay out of it. Then you had to choose anyway. Some say: not choosing is also a choice. Others say: don’t carry every weight yourself. Both are true.”\n\nSteam rises from the glass.',
+      az: 'Nənənin evində həmişə çay dəmlənir. O, heç nə soruşmadan armudu stəkana çay süzür, qənd qabını sənə tərəf itələyir.\n\nSən danışırsan: market, iki zəng, gecə. Nənən sözünü kəsmir. Sonra yalnız soruşur: “Marketdə susanda nəyi qoruyurdun — Muradı, yoxsa özünü?”\n\nCavab gözləmədən bir az da soruşur: “Bəs dünən gecə? Sən seçdin, ya seçim səni tapdı?”\n\nStəkandan buxar qalxır.',
+      en: 'At your grandmother’s, there is always tea brewing. Without a word she pours it into a tulip-shaped glass and pushes the sugar bowl towards you.\n\nYou talk: the shop, the two calls, the night. She doesn’t interrupt. Then she only asks: “When you kept quiet in the shop, what were you protecting — Murad, or yourself?”\n\nBefore you can answer, she asks one more: “And last night? Did you choose, or did the choice find you?”\n\nSteam rises from the glass.',
     },
     prompt: {
-      az: 'Nənən soruşur: “Bundan sonra necə yaşayacaqsan?”',
-      en: 'She asks: “So how will you live from now on?”',
+      az: 'Nənən: “Bundan sonra necə yaşamaq istəyirsən? Mənə yox — özünə de.”',
+      en: 'She says: “So how do you want to live from now on? Don’t tell me — tell yourself.”',
     },
     choices: [
       {
@@ -855,7 +977,7 @@ export const scenes: Scene[] = [
           az: 'Növbəti dəfə daha tez qərar verəcəm. Kənarda qalmaq məni rahatlatmadı.',
           en: 'Next time I’ll decide sooner. Staying out of it didn’t give me peace.',
         },
-        next: 'meeting',
+        next: 'stairs',
         weights: { existential: 2, virtue: 1 },
         insight: {
           school: 'existential',
@@ -863,6 +985,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Həyatı geriyə baxaraq anlayırıq, amma irəliyə baxaraq yaşamalıyıq.',
             en: 'Life can only be understood backwards, but it must be lived forwards.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Kierkegaard, gündəliklər (1843)',
+            en: 'Kierkegaard, Journals (1843)',
           },
           explain: {
             az: 'Sən etiraf etdin: “bu mənim işim deyil” cümləsi səni yüngülləşdirmədi. Kierkegaard deyirdi: qərarsızlıq da bir qərardır, sadəcə gizlənmiş qərar.\n\nNövbəti dəfə yenə qorxacaqsan. Amma artıq bilirsən ki, kənarda qalmağın da qiyməti var.',
@@ -874,8 +1001,8 @@ export const scenes: Scene[] = [
           },
         },
         echo: {
-          az: 'Nənən gülümsəyir: “Onda get. Yol səni yüngül aparmayacaq. Amma düz aparacaq.”',
-          en: 'She smiles: “Then go. The road won’t carry you lightly. But it will carry you straight.”',
+          az: 'Nənən gülümsəyir: “Görək. Sabah da belə deyəcəksən?”',
+          en: 'She smiles: “We’ll see. Will you still say that tomorrow?”',
         },
       },
       {
@@ -884,7 +1011,7 @@ export const scenes: Scene[] = [
           az: 'Sərhəd qoyacam. Hər kəsin ağrısını öz üzərimə götürsəm, özüm dağılaram.',
           en: 'I’ll set limits. If I take on everyone’s pain, I’ll fall apart myself.',
         },
-        next: 'meeting',
+        next: 'stairs',
         weights: { stoic: 2, buddhist: 1 },
         insight: {
           school: 'stoic',
@@ -892,6 +1019,11 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Bizi narahat edən hadisələr deyil, onlar haqqında fikirlərimizdir.',
             en: 'Men are disturbed not by things, but by the views they take of them.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Epiktet, “Təlimat” (Enchiridion), 5',
+            en: 'Epictetus, Enchiridion, 5',
           },
           explain: {
             az: 'Sən mərhəməti saxladın, amma özünü “hamını xilas edən qəhrəman” etmədin. Stoiklər buna nəzarət dairəsi deyirdi: sözlərin, əllərin, qərarın. Bütün dünyanın ağrısı yox.\n\nBəziləri bunu soyuqluq sanır. Sən isə bilirsən: sərhəd olmasa, kömək yox, yalnız yorğunluq qalır.',
@@ -903,8 +1035,8 @@ export const scenes: Scene[] = [
           },
         },
         echo: {
-          az: 'Nənən başını yelləyir: “Sərhəd də sədaqətdir. Özünə olan sədaqət.”',
-          en: 'She nods: “A limit is a kind of loyalty too. Loyalty to yourself.”',
+          az: 'Nənən stəkanını yerə qoyur: “Sərhədi kim çəkir — sən, yoxsa yorğunluğun?” Cavab gözləmir, çay süzür.',
+          en: 'She puts her glass down: “And who draws the line — you, or your tiredness?” She doesn’t wait for an answer; she pours more tea.',
         },
       },
       {
@@ -913,7 +1045,7 @@ export const scenes: Scene[] = [
           az: 'Bəzən qayda, bəzən insan. Tək bir formulla yaşamayacam. Bu çətinliyi daşıyacam.',
           en: 'Sometimes the rule, sometimes the person. I won’t live by one formula. I’ll carry that difficulty.',
         },
-        next: 'meeting',
+        next: 'stairs',
         weights: { existential: 1, virtue: 1, buddhist: 1 },
         insight: {
           school: 'existential',
@@ -921,6 +1053,15 @@ export const scenes: Scene[] = [
           quote: {
             az: 'Bütün yaxşı şeylər bir-biri ilə uyğun gəlmir.',
             en: 'Not all good things are compatible.',
+          },
+          kind: 'quote',
+          source: {
+            az: 'İsaya Berlin, “Azadlığın iki anlayışı” (1958)',
+            en: 'Isaiah Berlin, Two Concepts of Liberty (1958)',
+          },
+          tradition: {
+            az: 'Dəyər plüralizmi',
+            en: 'Value pluralism',
           },
           explain: {
             az: 'Bu cavab dəyər plüralizminə yaxındır. İngilis filosofu Isaiah Berlin deyirdi: azadlıq, ədalət, mərhəmət — hamısı dəyərlidir, amma bəzən eyni anda sığmırlar.\n\nBunu uğursuzluq saymamaq da bir fəlsəfədir: dünyanı tək açarla açmağa çalışmamaq.',
@@ -932,12 +1073,14 @@ export const scenes: Scene[] = [
           },
         },
         echo: {
-          az: 'Nənən ikinci stəkanı süzür: “Hər şeyin bir cavabı olsaydı, çaya ehtiyac qalmazdı.”',
-          en: 'She pours a second glass: “If everything had one answer, we wouldn’t need tea.”',
+          az: 'Nənən ikinci stəkanı süzür: “Onda hər dəfə yenidən fikirləşəcəksən. Yorulmayacaqsan?”',
+          en: 'She pours a second glass: “Then you’ll have to think it through again every time. Won’t that wear you out?”',
         },
       },
     ],
   },
 
+  ...aftermath,
+  eve,
   finale,
 ]

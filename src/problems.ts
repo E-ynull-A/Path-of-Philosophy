@@ -82,6 +82,11 @@ export const problemScenes: Scene[] = [
             az: 'Ən çox insan üçün daha az əziyyət.',
             en: 'Less suffering for more people.',
           },
+          kind: 'summary',
+          source: {
+            az: 'Utilitarizmin əsas fikrinin xülasəsi (Bentam, Mill)',
+            en: 'A summary of the core utilitarian idea (Bentham, Mill)',
+          },
           explain: {
             az: 'Sən nəticəyə baxdın. Bu baxışın adı utilitarizmdir: bir iş o qədər yaxşıdır ki, dünyada xoşbəxtliyi artırır, ağrını azaldır. Vaqon problemində “çevirənlər” adətən belə deyir: mən bir nəfəri sevmirəm, sadəcə beşini itirməyə razı deyiləm.\n\nEtiraz da aydındır: o bir nəfəri sən alət etdin. O, relsin üstündə “qurban olmaq üçün” durmamışdı. Fəlsəfə burada dayanır və soruşur: rəqəm bizi qurtarır, yoxsa bizi sərtləşdirir?',
             en: 'You looked at the outcome. That view is called utilitarianism: an act is better when it raises happiness and lowers pain. People who throw the switch usually say: I do not hate the one person. I simply will not accept losing five.\n\nThe objection is clear: you used that one person as a tool. They did not stand there in order to be a sacrifice. Philosophy stops here and asks: does the number save us, or harden us?',
@@ -107,6 +112,11 @@ export const problemScenes: Scene[] = [
             az: 'İnsanı vasitə etmə, məqsəd say.',
             en: 'Treat a person as an end, not as a tool.',
           },
+          kind: 'summary',
+          source: {
+            az: 'Kant, “Əxlaq metafizikasının əsası” (1785), 4:429',
+            en: 'Kant, Groundwork of the Metaphysics of Morals (1785), 4:429',
+          },
           explain: {
             az: 'Sən vəzifəyə baxdın. Kant deyirdi: insan heç vaxt təkcə alət olmamalıdır. Bir nəfəri beş nəfər üçün “sərf etmək” onu əşyaya çevirməkdir. Heç nə etməmək də ölüm gətirir — bunu Kant da bilir. Amma deyir: mənim əlim o ölümü seçməsin.\n\nBu, deontologiya adlanır: nəticədən əvvəl qayda. Vaqon problemində insanlar elə buna görə bölünür. “Düzgün” cavab yoxdur. Sən hansı ağrıya dözə bildiyini gördün.',
             en: 'You looked at duty. Kant said a person must never be only a tool. Spending one life for five turns a someone into a something. Doing nothing also brings death — Kant knows that. He still says: let my hand not choose that death.\n\nThis is called deontology: the rule before the result. That is why the trolley problem splits people. There is no correct answer. You saw which pain you could bear.',
@@ -129,8 +139,13 @@ export const problemScenes: Scene[] = [
           school: 'virtue',
           philosopher: 'Aristotel',
           quote: {
-            az: 'Cəsarət qorxusuzluq deyil. Doğru yerdə durmaqdır.',
-            en: 'Courage is not fearlessness. It is standing in the right place.',
+            az: 'Cəsur insan heç qorxmayan deyil: lazım olan şeydən, lazım olan vaxtda və lazım olan qədər qorxur — və yenə də doğru olanı edir.',
+            en: 'The brave person is not one who feels no fear, but one who fears the right things, at the right time and in the right way — and still does what is right.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Aristotel, “Nikomax etikası”, III.7',
+            en: 'Aristotle, Nicomachean Ethics, III.7',
           },
           explain: {
             az: 'Sən “birini alət et” və “heç nə etmə” tələsindən çıxmaq istədin. Özünü qoydun. Fəzilət əxlaqı belə suallar verir: cəsarətli insan bu anda necə durar? Bu, həmişə ağıllı çıxış deyil. Bəzən sadəcə xarakter jestidir.\n\nVaqon problemində üçüncü yollar da var: özünü qurban vermək, qışqırmaq, başqa rels axtarmaq. Riyaziyyat bunları sevmir. Həyat isə bəzən elə belə çirkli və gözəl olur.',
@@ -167,10 +182,19 @@ export const problemScenes: Scene[] = [
         weights: { stoic: 1, existential: 1 },
         insight: {
           school: 'stoic',
-          philosopher: 'Plutarch / Hobbes',
+          philosopher: 'Hobbs',
           quote: {
-            az: 'Ad və iş qalırsa, şey də qalır.',
-            en: 'If the name and the work remain, the thing remains.',
+            az: 'Eynilik şeyə hansı adla baxdığımızdan asılıdır: “gəmi” işləyən forma kimi davam edirsə, o, eyni gəmidir.',
+            en: 'Identity depends on the name under which we consider a thing: if the “ship” carries on as a working form, it is the same ship.',
+          },
+          kind: 'summary',
+          source: {
+            az: 'Hobbs, “Cisim haqqında” (1655), II.11.7; tapmacanı ilk danışan Plutarxdır (“Teseusun həyatı”, 23)',
+            en: 'Hobbes, De Corpore (1655), II.11.7; the puzzle was first told by Plutarch (Life of Theseus, 23)',
+          },
+          tradition: {
+            az: 'Yeni dövr fəlsəfəsi',
+            en: 'Early modern philosophy',
           },
           explain: {
             az: 'Sən davamlılığı seçdin: gəmi o dur ki, hələ üzür, adamlar hələ “Teseusun gəmisi” deyir. Fəlsəfədə buna bəzən “funksiya və hekayə” deyirlər. Sən də beləsən: saçın, dərin dəyişir, amma səni tanıyanlar səni sənin sayır.\n\nÇətin yer: dülgərin gəmisi də eyni taxtalardır. Bəzən bədən dəyişir, xatirə qalır. Bəzən xatirə dəyişir, bədən qalır. Ona görə bu sual min ildir bağlanmır.',
@@ -192,10 +216,19 @@ export const problemScenes: Scene[] = [
         weights: { kantian: 1, virtue: 1 },
         insight: {
           school: 'virtue',
-          philosopher: 'Plutarch',
+          philosopher: 'Hobbs',
           quote: {
-            az: 'Maddə dəyişəndə şey də dəyişir.',
-            en: 'When the matter changes, the thing changes.',
+            az: 'Eyniliyi maddə ilə ölçsək, köhnə taxtalardan yenidən yığılan gəmi əsl gəmidir.',
+            en: 'If we measure identity by matter, the ship rebuilt from the old planks is the real one.',
+          },
+          kind: 'summary',
+          source: {
+            az: 'Hobbs, “Cisim haqqında” (1655), II.11.7; tapmacanı ilk danışan Plutarxdır (“Teseusun həyatı”, 23)',
+            en: 'Hobbes, De Corpore (1655), II.11.7; the puzzle was first told by Plutarch (Life of Theseus, 23)',
+          },
+          tradition: {
+            az: 'Yeni dövr fəlsəfəsi',
+            en: 'Early modern philosophy',
           },
           explain: {
             az: 'Sən materialı seçdin: bu taxta, bu mismar, bu iz. Nüsxə necə oxşarsa oxşasın, o, o deyil. İnsan üçün bu, belə səslənir: mənim bədənim, mənim izlərim mənəm.\n\nAmma otuz ilin taxtaları da bir-bir dəyişib. “Əsl”i harada kəsdin? Fəlsəfə səndən dəqiq xətt istəyir, həyat isə xətti tez-tez itirir. Ona görə uşağın sualı sadə görünür, içi dərindir.',
@@ -217,10 +250,19 @@ export const problemScenes: Scene[] = [
         weights: { buddhist: 2, existential: 1 },
         insight: {
           school: 'buddhist',
-          philosopher: 'Budda / Heraklit',
+          philosopher: 'Heraklit',
           quote: {
             az: 'Eyni çaya iki dəfə girə bilməzsən.',
             en: 'You cannot step into the same river twice.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Platon “Kratil” dialoqunda (402a) bu fikri Heraklitə aid edir',
+            en: 'Plato attributes the idea to Heraclitus in the Cratylus (402a)',
+          },
+          tradition: {
+            az: 'Qədim yunan fəlsəfəsi',
+            en: 'Ancient Greek philosophy',
           },
           explain: {
             az: 'Sən eyniliyin özünü şübhəyə götürdün. Heraklit deyirdi: hər şey axır. Buddist düşüncə deyir: “mən” deyilən şey də hissələrin toplusudur, sabit taxt deyil.\n\nBu, qorxulu ola bilər. Kiməsə rahatlıq da verir: dəyişmək yox olmaq deyil. Gəmi sualı əslində sən sualıdır. Ona görə məşhurdur.',
@@ -262,6 +304,11 @@ export const problemScenes: Scene[] = [
             az: 'Görən, görməyənə borcludur.',
             en: 'The one who sees owes the ones who do not.',
           },
+          kind: 'summary',
+          source: {
+            az: 'Platon, “Dövlət”, VII kitab, 519c–520d',
+            en: 'Plato, Republic, book VII, 519c–520d',
+          },
           explain: {
             az: 'Platon deyirdi: həqiqəti görən adam mağaraya qayıtmalıdır, çünki bilik şəxsi zinət deyil. Bu, ağır vəzifədir. Mağaradakılar sənə düşmən ola bilər — gözləri odun işığına öyrəşməyib.\n\nBu hekayə təkcə qədim Yunanıstan deyil. Xəbər, adət, qorxu da kölgə ola bilər. Qayıtmaq cəsarətdir. Məcbur etmək isə başqa söhbətdir. Platon bəzən ikisini qarışdırır. Sən bu dəfə qayıtmağı seçdin.',
             en: 'Plato said the one who sees the truth must return to the cave, because knowledge is not private jewellery. That is a heavy duty. The people inside may hate you — their eyes are used to firelight, not the sun.\n\nThe story is not only ancient Greece. News, custom, and fear can be shadows too. Returning is courage. Forcing people is another conversation. Plato sometimes mixes the two. This time you chose to return.',
@@ -282,10 +329,15 @@ export const problemScenes: Scene[] = [
         weights: { existential: 2, stoic: 1 },
         insight: {
           school: 'existential',
-          philosopher: 'Sartre',
+          philosopher: 'Ekzistensial baxış',
           quote: {
-            az: 'Azadlıq başqasının əvəzinə yaşamaq deyil.',
-            en: 'Freedom is not living in another person’s place.',
+            az: 'Başqasını zorla azad etmək olmaz: oyanmaq da onun öz seçimidir.',
+            en: 'No one can be forced into freedom: waking up is their own choice too.',
+          },
+          kind: 'summary',
+          source: {
+            az: 'Oyunun öz xülasəsi — konkret filosofdan sitat deyil',
+            en: 'The game’s own summary — not a quotation from any one philosopher',
           },
           explain: {
             az: 'Sən öz çıxışını seçdin. Ekzistensial baxış deyir: sən başqasını zorla ayılda bilməzsən, çünki ayılmaq da onun azadlığıdır. Stoik də deyərdi: başqasının ruhu sənin ixtiyarında deyil.\n\nEtiraz: bəlkə zənciri sən də bir vaxt kimsə qırıb. Bəlkə borc var. Platon borcu böyük sayırdı. Sən borcu götürmədin. Bu da bir cavabdır — rahat yox, açıq cavab.',
@@ -307,10 +359,15 @@ export const problemScenes: Scene[] = [
         weights: { buddhist: 1, virtue: 2 },
         insight: {
           school: 'virtue',
-          philosopher: 'Aristotel',
+          philosopher: 'Platon',
           quote: {
-            az: 'Tərbiyə zor yox, ölçü istəyir.',
-            en: 'Education wants measure, not force.',
+            az: 'Azad insan heç nəyi məcburiyyətlə öyrənməməlidir: zorla ruha salınan bilik orada qalmır.',
+            en: 'A free person should learn nothing under compulsion: knowledge forced into the soul does not stay there.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Platon, “Dövlət”, VII kitab, 536d–e',
+            en: 'Plato, Republic, book VII, 536d–e',
           },
           explain: {
             az: 'Sən mağara hekayəsini yumşaltdın. Platonun özü də deyirdi ki, gözü bir anda günəşə çevirmək kor edir. Fəzilət burada müəllim jestidir: addım-addım.\n\nBu, həm də mərhəmətdir. Həqiqət var. Amma həqiqəti döyərək vermək onu həqiqət kimi yaşatmaya bilər. Kiçik problem belə böyüyür: nəyi bilmək, necə demək.',
@@ -352,6 +409,15 @@ export const problemScenes: Scene[] = [
             az: 'Adamlar ədalətli görünmək istəyir, ədalətli olmaq yox.',
             en: 'People want to seem just, not to be just.',
           },
+          kind: 'paraphrase',
+          source: {
+            az: 'Platon, “Dövlət”, II kitab, 358e–362c — Glaukonun arqumenti',
+            en: 'Plato, Republic, book II, 358e–362c — Glaucon’s argument',
+          },
+          tradition: {
+            az: 'Glaukonun etirazı',
+            en: 'Glaucon’s challenge',
+          },
           explain: {
             az: 'Sən Glaukonun tərəfini tutdun — Platonun qardaşı belə deyirdi: əxlaq çox vaxt qorxudur. Üzük qorxunu götürəndə insan “əslini” göstərir.\n\nPlaton bununla razılaşmırdı. Deyirdi: ədalət ruhun öz sağlamlığıdır, cəza üçün yox. Amma sual qalır və ona görə məşhurdur. Sən üzüyü mənfəətə çevirdin. Oyun səni qınamır. Yalnız bunu göstərir: şahid olmayanda sən kim qalırsan.',
             en: 'You took Glaucon’s side — Plato’s brother said morals are often fear. When the ring lifts the fear, a person shows what they “really” are.\n\nPlato disagreed. He said justice is the health of the soul, not a trick to avoid punishment. The question remains, and that is why it is famous. You turned the ring into gain. The game does not scold you. It only shows: when there is no witness, who remains?',
@@ -377,6 +443,11 @@ export const problemScenes: Scene[] = [
             az: 'Ədalət gizli qalsa belə, ədalətdir.',
             en: 'Justice is still justice when it stays hidden.',
           },
+          kind: 'summary',
+          source: {
+            az: 'Platon, “Dövlət”, II–IX kitablar: Sokratın Glaukona cavabı',
+            en: 'Plato, Republic, books II–IX: Socrates’ answer to Glaucon',
+          },
           explain: {
             az: 'Sən Platonun cavabına yaxın durdun: düzgün iş ona görə düzgündür ki, səni yaxşı edir, tərifə görə yox. Görünməz yaxşılıq, görünən yaxşılıqdan bəzən daha təmizdir, çünki alqış yoxdur.\n\nTəhlükə: “mən gizli xeyirxaham” də bir növ təkəbbür ola bilər. Yenə də jest aydındır. Üzük səni tanrı etmir. Sənin xarakterini böyüdür.',
             en: 'You stood near Plato’s answer: a right act is right because it makes you better, not because it wins praise. Hidden good is sometimes cleaner than visible good, because there is no applause.\n\nThe danger: “I am a secret saint” can become a kind of pride. The gesture is still clear. The ring does not make you a god. It enlarges your character.',
@@ -399,8 +470,13 @@ export const problemScenes: Scene[] = [
           school: 'stoic',
           philosopher: 'Epiktet',
           quote: {
-            az: 'Sənə aid olmayan gücü götürmə.',
-            en: 'Do not pick up a power that is not yours.',
+            az: 'Yalnız səndən asılı olan sənindir. Özgənin olanı özününkü sansan, əngəllənərsən və kədərlənərsən.',
+            en: 'Only what depends on you is your own. Take what belongs to another for your own, and you will be hindered and grieved.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Epiktet, “Təlimat” (Enchiridion), 1',
+            en: 'Epictetus, Enchiridion, 1',
           },
           explain: {
             az: 'Sən imtahanı götürmədin, imtahanı atdın. Stoik deyərdi: belə bir alət sənin nəzarət dairəni pozur — sən tanrı olursan, sonra insan qalmaq çətinləşir. Kant desəydi: qayda “görünəndə düzgün ol” deyil, “həmişə düzgün ol”dur. Üzük o qaydanı həmişə yoxlayır.\n\nAtmaq qorxaqlıq da sayıla bilər. Sən onu sərhəd saydın. Fəlsəfədə sərhəd də cavabdır.',
@@ -437,10 +513,15 @@ export const problemScenes: Scene[] = [
         weights: { utilitarian: 2 },
         insight: {
           school: 'utilitarian',
-          philosopher: 'Bentham / Nozick',
+          philosopher: 'Bentham',
           quote: {
             az: 'Yaxşı olan, xoş gələn ola bilər.',
             en: 'What is good might simply be what feels good.',
+          },
+          kind: 'summary',
+          source: {
+            az: 'Bentam, “Əxlaq və qanunvericiliyin prinsiplərinə giriş” (1789), 1-ci fəsil',
+            en: 'Bentham, An Introduction to the Principles of Morals and Legislation (1789), ch. 1',
           },
           explain: {
             az: 'Sən hissə baxdın. Köhnə utilitar fikir deyirdi: xoşbəxtlik budur, əziyyətin əksi. Qutu əziyyəti sıfırlayır. Onda niyə yox?\n\nNozick bu maşını məhz ona görə uydurdu ki, çox adam “yox” desin. Deyirdi: biz təkcə hiss istəmirik. Biz iş görmək, kim olmaq, gerçəyə bağlı qalmaq istəyirik. Sən “bəli” dedin. Bu, nadir cavabdır və ciddi cavabdır: bəlkə də həyatın mənası həqiqət yox, əziyyətsizlikdir. Oyun bunu rədd etmir. Yalnız adını qoyur.',
@@ -462,10 +543,19 @@ export const problemScenes: Scene[] = [
         weights: { existential: 2, virtue: 1 },
         insight: {
           school: 'existential',
-          philosopher: 'Nozick / Camus',
+          philosopher: 'Nozik',
           quote: {
-            az: 'Mən yuxunu yox, izimi istəyirəm.',
-            en: 'I want my trace, not a dream.',
+            az: 'Biz yalnız nəyisə etmək hissini yox, onu həqiqətən etməyi istəyirik.',
+            en: 'We want to actually do certain things, and not just have the experience of doing them.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Robert Nozik, “Anarxiya, dövlət və utopiya” (1974), 3-cü fəsil — “təcrübə maşını”',
+            en: 'Robert Nozick, Anarchy, State, and Utopia (1974), ch. 3 — the “experience machine”',
+          },
+          tradition: {
+            az: 'Müasir analitik fəlsəfə',
+            en: 'Contemporary analytic philosophy',
           },
           explain: {
             az: 'Sən Nozick-in gözlədiyi yerə düşdün: insanlar çox vaxt qutunu rədd edir. Çünki həyat yalnız “içimdə nə hiss olunur” deyil. Əlaqədir, riskdir, səhvin düzəlişidir.\n\nCamus desəydi: absurd dünyada belə, daşı özün qaldır. Qutu daşı yox edir. Sən daşı saxladın. Bu, stoik sakitlikdən çox, “mən burada olum” deməkdir.',
@@ -487,10 +577,15 @@ export const problemScenes: Scene[] = [
         weights: { buddhist: 1, virtue: 1, stoic: 1 },
         insight: {
           school: 'buddhist',
-          philosopher: 'Aristotel',
+          philosopher: 'Budda',
           quote: {
-            az: 'Ölçü ifratın düşmənidir.',
-            en: 'Measure is the enemy of excess.',
+            az: 'İki ifratdan — həzzə qapılmaqdan və özünə əzab verməkdən — uzaq dur: orta yol aydınlığa aparır.',
+            en: 'Keep away from the two extremes — indulgence in pleasure and self-torment: the middle way leads to clarity.',
+          },
+          kind: 'paraphrase',
+          source: {
+            az: 'Budda, ilk moizə: “Dhammaçakkappavattana sutta” (Samyutta Nikaya 56.11)',
+            en: 'The Buddha, first discourse: Dhammacakkappavattana Sutta (Saṃyutta Nikāya 56.11)',
           },
           explain: {
             az: 'Sən qızıl orta axtardın: qutu dərman olsun, vətən olmasın. Bu, fəlsəfi cəhətdən “təmiz” cavab deyil, çünki Nozick tam ömür təklif edirdi. Amma həyat belədir: yuxu dərmanı var, yuxu həyatı da var.\n\nSual qalır: bir dəfə girəndən sonra çıxmaq asandır? Maşınlar asılılıq da yaradır. Ona görə “qısa” demək də bir cəsarət, də bir riskdir.',
@@ -532,6 +627,15 @@ export const problemScenes: Scene[] = [
             az: 'Fərq o vaxt ədalətlidir ki, ən zəifə də yardım etsin.',
             en: 'Inequality is only fair when it also helps the least well-off.',
           },
+          kind: 'paraphrase',
+          source: {
+            az: 'Con Rouls, “Ədalət nəzəriyyəsi” (1971), §13 — “fərq prinsipi”',
+            en: 'John Rawls, A Theory of Justice (1971), §13 — the “difference principle”',
+          },
+          tradition: {
+            az: 'Ədalət nəzəriyyəsi',
+            en: 'Theory of justice',
+          },
           explain: {
             az: 'Sən Rolsun ürəyinə yaxın yazdın. O deyirdi: özünü ən pis yerdə təsəvvür et. O yerdə yaşamağa razısan? Rols bərabərliyi tam eynilik saymırdı. Deyirdi, fərq ola bilər, amma kasıb da nəfəs alsın.\n\nBu, mərhəmət kimidir, amma hiss yox, qaydadır. Pərdə ona görə lazımdır ki, “mən varlı olacağam” deyə özünə tərəf çəkməyəsən.',
             en: 'You wrote near Rawls’s heart. He said: imagine yourself in the worst seat. Could you live there? He did not think justice meant everyone identical. He thought difference is allowed, if the poor can still breathe.\n\nThat resembles compassion, but it is a rule, not a mood. The veil exists so you cannot pull the blanket toward yourself by assuming “I will be rich.”',
@@ -552,10 +656,19 @@ export const problemScenes: Scene[] = [
         weights: { existential: 2, kantian: 1 },
         insight: {
           school: 'existential',
-          philosopher: 'Berlin / Nozick',
+          philosopher: 'Nozik',
           quote: {
-            az: 'Məni rahat burax — bu da bir ədalət ola bilər.',
-            en: 'Leave me alone — that can also be a kind of justice.',
+            az: 'Fərdlərin hüquqları var və elə şeylər var ki, heç bir insan və ya qrup onları — hüquqlarını pozmadan — onlara edə bilməz.',
+            en: 'Individuals have rights, and there are things no person or group may do to them (without violating their rights).',
+          },
+          kind: 'quote',
+          source: {
+            az: 'Robert Nozik, “Anarxiya, dövlət və utopiya” (1974), ön söz',
+            en: 'Robert Nozick, Anarchy, State, and Utopia (1974), preface',
+          },
+          tradition: {
+            az: 'Libertarizm (siyasi fəlsəfə)',
+            en: 'Libertarianism (political philosophy)',
           },
           explain: {
             az: 'Sən başqa məktəbə getdin. Berlin “mənfi azadlıq” deyirdi: qapımda durma. Nozick də Rolsə etiraz edirdi: mənim əməyimi başqasına vermək, məni alət etməkdir.\n\nRols deyərdi: pərdənin arxasında sən xəstə də ola bilərsən, onda “qarışma” səni öldürər. Sən riski götürdün. Ədalət haqqında mübahisə elə budur — iki yaxşı söz, bir masa.',
@@ -581,6 +694,11 @@ export const problemScenes: Scene[] = [
           quote: {
             az: 'Ümumi qanun ola bilməyən qaydanı yazma.',
             en: 'Do not write a rule you could not will as a general law.',
+          },
+          kind: 'summary',
+          source: {
+            az: 'Kant, “Əsas”, 4:421; Rouls Kanta yaxın oxunuşu “Ədalət nəzəriyyəsi”, §40-da verir',
+            en: 'Kant, Groundwork 4:421; Rawls gives a Kantian reading in A Theory of Justice, §40',
           },
           explain: {
             az: 'Sən Kantın dilini Rolsun masasına gətirdin: istisna yox. Bu, təmiz görünür. Bəzən də sərt olur, çünki həyat istisna ilə doludur — uşaq, xəstə, fəlakət.\n\nRols bir az yumşaq idi: ən zəifə yardım üçün fərqə icazə. Sən fərqi bağladın. Pərdənin arxasında bu, cəsarətli bərabərlikdir. Pərdə qalxanda isə bəzən ətəksiz qayda olur. İkisini də yadda saxla.',

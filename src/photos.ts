@@ -7,6 +7,10 @@
  * crediting the author — the app does this on the Sources page (linked from
  * the footer on every page), using `page`, `artist` and `license`. Keep it.
  *
+ * Exception: most main-story scene pictures were made for this project with
+ * Google Flow (an image generator) by the project's author; they are marked
+ * `generated: true` and credited as such on the Sources page.
+ *
  * Paths are relative ("photos/…"), which works with the hash router and the
  * relative `base` in vite.config.ts. If a photo cannot load, <Art> and
  * <Medallion> fall back to the hand-drawn SVG / initials automatically.
@@ -21,6 +25,8 @@ export type Photo = {
   artist: string
   license: string
   licenseUrl: string
+  /** Made for this project with an image generator (no Commons page to credit). */
+  generated?: boolean
 }
 
 /** Photos for scenes, problems and the title screen (keys = art names). */
@@ -37,35 +43,39 @@ export const scenePhotos: Record<string, Photo> = {
   },
   morning: {
     src: "photos/scenes/morning.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:Modern_workspace_with_a_laptop,_books,_an_apple,_and_a_small_potted_plant_on_a_bright_desk.jpg",
-    file: "Modern workspace with a laptop, books, an apple, and a small potted plant on a bright desk.jpg",
-    artist: "Shixart1985",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    page: "",
+    file: "morning.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   store: {
     src: "photos/scenes/store.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:DFC_2489_A_brightly_lit_convenience_store_at_night_with_shelves_of_bottled_drinks_and_snacks_a_stack_of_water_bottles_and_a_Home_for_Sale_sign_near_the_entrance_and_a_person_behind_the_counter.jpg",
-    file: "DFC 2489 A brightly lit convenience store at night with shelves of bottled drinks and snacks a stack of water bottles and a Home for Sale sign near the entrance and a person behind the counter.jpg",
-    artist: "PattayaPatrol",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "",
+    file: "store.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   home: {
     src: "photos/scenes/home.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:A_Dingy_Apartment_Kitchen_in_Canada.jpg",
-    file: "A Dingy Apartment Kitchen in Canada.jpg",
-    artist: "Gogerr",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    page: "",
+    file: "home.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   night: {
     src: "photos/scenes/night.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:Empty_shelves_in_the_bread_aisle_-_March_2020_at_Fred_Meyer_in_Federal_Way,_Washington,_USA_(49662769878).jpg",
-    file: "Empty shelves in the bread aisle - March 2020 at Fred Meyer in Federal Way, Washington, USA (49662769878).jpg",
-    artist: "Wonderlane from Seattle, USA",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    page: "",
+    file: "night.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   owner: {
     src: "photos/scenes/owner.jpg",
@@ -77,11 +87,12 @@ export const scenePhotos: Record<string, Photo> = {
   },
   statement: {
     src: "photos/scenes/statement.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg",
-    file: "Legal Contract & Signature - Warm Tones.jpg",
-    artist: "Blogtrepreneur",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+    page: "",
+    file: "statement.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   pharmacy: {
     src: "photos/scenes/pharmacy.jpg",
@@ -93,27 +104,76 @@ export const scenePhotos: Record<string, Photo> = {
   },
   calls: {
     src: "photos/scenes/calls.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:Black_smartphone_in_hand_(Unsplash).jpg",
-    file: "Black smartphone in hand (Unsplash).jpg",
-    artist: "Dennis Cortés cortes",
-    license: "CC0",
-    licenseUrl: "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    page: "",
+    file: "calls.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   tea: {
     src: "photos/scenes/tea.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:Tea_in_Azerbaijani_national_Armudu_glass.jpg",
-    file: "Tea in Azerbaijani national Armudu glass.jpg",
-    artist: "Interfase",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    page: "",
+    file: "tea.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   meeting: {
     src: "photos/scenes/meeting.jpg",
-    page: "https://commons.wikimedia.org/wiki/File:Efremov_-_2026_-_Soviet-style_courtyard_on_Komsomolskaya_street1.jpg",
-    file: "Efremov - 2026 - Soviet-style courtyard on Komsomolskaya street1.jpg",
-    artist: "Юрий Д.К.",
-    license: "CC BY 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+    page: "",
+    file: "meeting.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
+  },
+  // Chapters V–VI of the main story
+  cast: {
+    src: "photos/scenes/cast.jpg",
+    page: "",
+    file: "cast.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
+  },
+  ledger: {
+    src: "photos/scenes/ledger.jpg",
+    page: "",
+    file: "ledger.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
+  },
+  bread: {
+    src: "photos/scenes/bread.jpg",
+    page: "",
+    file: "bread.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
+  },
+  stairs: {
+    src: "photos/scenes/stairs.jpg",
+    page: "",
+    file: "stairs.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
+  },
+  eve: {
+    src: "photos/scenes/eve.jpg",
+    page: "",
+    file: "eve.jpg",
+    artist: "Google Flow",
+    license: "AI-generated",
+    licenseUrl: "",
+    generated: true,
   },
   "p-trolley": {
     src: "photos/scenes/p-trolley.jpg",
@@ -460,10 +520,22 @@ export const personPhotos: Record<string, Photo> = {
 /** CSS object-position per picture, so the important part stays in frame when cropped. */
 export const focus: Record<string, string> = {
   hero: '30% 45%',
-  morning: '50% 85%',
-  tea: '50% 60%',
   'p-cave': '50% 40%',
   'p-pond': '50% 90%',
   'p-sisyphus': '50% 12%',
   god: '50% 50%',
+  // generated story pictures (16:9 originals, shown wider)
+  morning: '50% 60%',
+  store: '50% 45%',
+  home: '50% 55%',
+  statement: '50% 60%',
+  calls: '50% 50%',
+  night: '50% 60%',
+  tea: '50% 45%',
+  cast: '50% 45%',
+  ledger: '50% 65%',
+  bread: '50% 50%',
+  stairs: '50% 45%',
+  eve: '50% 50%',
+  meeting: '50% 55%',
 }

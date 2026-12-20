@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Art } from './art'
-import { god as copy, t } from './copy'
+import { challengesFor } from './challenges'
+import { ch, god as copy, t } from './copy'
 import { args, findArg, findView, intro, spectrum, views, viewsForArg, type GodArg, type GodView, type ViewId } from './godData'
 import { findPhilosopher } from './libraryData'
 import { href } from './router'
 import { Rich } from './Rich'
 import { loadVotes, saveVotes, type Vote } from './storage'
 import type { Lang } from './types'
+import { SaveButton } from './SaveButton'
 
 // ───────────────────────────────────────── icons
 
@@ -263,6 +265,7 @@ export function ViewPage({ view, lang }: { view: GodView; lang: Lang }) {
       <a className="back" href={href.god}>
         {t(lang, copy.back)}
       </a>
+      <SaveButton itemKey={`god-view:${view.id}`} lang={lang} />
       <header className="detail-head">
         <span className="detail-icon">
           <ViewIcon id={view.id} size={40} />
@@ -360,6 +363,7 @@ export function ArgPage({ arg, lang }: { arg: GodArg; lang: Lang }) {
       <a className="back" href={href.god}>
         {t(lang, copy.back)}
       </a>
+      <SaveButton itemKey={`god-arg:${arg.id}`} lang={lang} />
       <header className="detail-head">
         <span className={`detail-icon side-${arg.side}`}>
           <SideMark side={arg.side} />
@@ -425,6 +429,14 @@ export function ArgPage({ arg, lang }: { arg: GodArg; lang: Lang }) {
         <div className="label">{t(lang, copy.think)}</div>
         <p>{t(lang, arg.think)}</p>
       </div>
+
+      {challengesFor('godArgs', arg.id).map((challenge) => (
+        <a key={challenge.id} className="challenge-link" href={href.challenge(challenge.id)}>
+          <span className="label">{t(lang, ch.title)}</span>
+          <strong>{t(lang, challenge.title)}</strong>
+          <span className="muted">{t(lang, challenge.short)}</span>
+        </a>
+      ))}
 
       <div className="vote">
         <span className="label">{t(lang, copy.voteQuestion)}</span>

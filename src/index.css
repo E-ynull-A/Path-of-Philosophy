@@ -218,7 +218,8 @@ button {
   margin-bottom: 8px;
 }
 
-.scene h2 {
+.scene h2,
+.scene > h1 {
   font-family: var(--serif);
   font-size: 2.2rem;
   font-weight: 500;
@@ -272,7 +273,7 @@ button {
   transform: translateY(-1px);
 }
 
-.side h3 {
+.side :is(h2, h3) {
   font-family: var(--serif);
   margin: 0 0 12px;
   font-size: 1.4rem;
@@ -998,7 +999,8 @@ blockquote {
     padding: 22px 18px;
   }
 
-  .scene h2 {
+  .scene h2,
+  .scene > h1 {
     font-size: 1.8rem;
   }
 
@@ -3390,7 +3392,7 @@ blockquote {
   border-top: 1px solid var(--line);
 }
 
-.layout .side h3 {
+.layout .side :is(h2, h3) {
   margin: 0 0 10px;
   font-family: var(--sans);
   font-size: 0.72rem;
@@ -3407,7 +3409,7 @@ blockquote {
   margin-bottom: 10px;
 }
 
-.sual-head h3 {
+.sual-head :is(h2, h3) {
   margin: 0 !important;
 }
 
@@ -3620,7 +3622,7 @@ blockquote {
   grid-template-columns: minmax(0, 1fr) 330px;
 }
 
-.layout .side h3,
+.layout .side :is(h2, h3),
 .journal-toggle {
   font-size: 0.8rem;
 }

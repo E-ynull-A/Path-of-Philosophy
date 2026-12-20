@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { lib } from './copy'
 import { segment, type GlossaryEntry } from './glossary'
@@ -171,23 +171,41 @@ export function GlossaryTerm({
 }
 
 /** Renders text and turns glossary words into explainable terms. */
+/**
+ * Blank lines in the copy separate paragraphs. Render them as a small spacer
+ * (styled in design.css) instead of a full empty line, for a calmer rhythm.
+ * Single line breaks stay as they are.
+ */
+function withParagraphs(text: string, key: number): ReactNode {
+  if (!text.includes('\n\n')) return text
+  const pieces = text.split(/\n{2,}/)
+  return pieces.map((piece, i) => (
+    <Fragment key={`${key}-${i}`}>
+      {i > 0 && <span className="para-break" aria-hidden="true" />}
+      {piece}
+    </Fragment>
+  ))
+}
+
 export function Rich({
   text,
   lang,
   as: Tag = 'p',
   className,
+  style,
 }: {
   text: Text
   lang: Lang
   as?: 'p' | 'span' | 'div'
   className?: string
+  style?: CSSProperties
 }) {
   const parts = segment(text[lang], lang)
   return (
-    <Tag className={className}>
+    <Tag className={className} style={style}>
       {parts.map((part, index) =>
         typeof part === 'string' ? (
-          part
+          withParagraphs(part, index)
         ) : (
           <GlossaryTerm key={index} entry={part.entry} lang={lang}>
             {part.text}

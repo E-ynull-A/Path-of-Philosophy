@@ -1,0 +1,466 @@
+import { ACCESSED, T } from './text'
+import type { Profile } from './types'
+
+export const profile: Profile = {
+  id: 'aristotle',
+  intro: T(
+    'Platonun tələbəsi və Likeyin banisi; məntiqi ilk dəfə sistem halına salan, təbiət, metafizika, etika və siyasət üzrə iki min il davam edən elmi çərçivə yaradan mütəfəkkir.',
+    'Plato’s student and founder of the Lyceum; the first to make logic a system, and the author of a framework for nature, metaphysics, ethics and politics that lasted two thousand years.',
+  ),
+  tradition: T('Klassik yunan fəlsəfəsi · məntiq, metafizika, etika, təbiət elmləri', 'Classical Greek philosophy · logic, metaphysics, ethics, natural science'),
+  overview: [
+    {
+      type: 'p',
+      text: T(
+        'Aristotel (e.ə. 384–322) Makedoniyanın Stagira şəhərində doğulub; buna görə “Stagiralı” adlanır. İyirmi ilə yaxın [[p:plato|Platonun]] Akademiyasında oxuyub, sonra öz məktəbini — Likeyi — qurub. Onun maraq dairəsi qeyri-adi genişdir: məntiq, fizika, biologiya, psixologiya, metafizika, etika, siyasət, ritorika və poetika.',
+        'Aristotle (384–322 BCE) was born in Stagira in Macedonia, hence “the Stagirite”. He studied for about twenty years at [[p:plato|Plato’s]] Academy and then founded his own school, the Lyceum. The range of his interests is extraordinary: logic, physics, biology, psychology, metaphysics, ethics, politics, rhetoric and poetics.',
+      ),
+      cite: ['sep'],
+    },
+    {
+      type: 'p',
+      text: T(
+        'Platondan fərqli olaraq Aristotel həqiqəti ayrıca İdeyalar aləmində deyil, konkret şeylərin özündə axtarır: hər şey maddə və formanın birliyidir, hər şeyin öz təbii məqsədi (*telos*) var. Bu təbiətçi baxış onun etikasına da keçir: yaxşı həyat insan təbiətinin — ağlın — tam reallaşmasıdır.',
+        'Unlike Plato, Aristotle looks for reality not in a separate realm of Forms but in concrete things themselves: everything is a unity of matter and form, and everything has its natural end (*telos*). This naturalism carries into his ethics: the good life is the full realisation of human nature — reason.',
+      ),
+      cite: ['sep', 'ethics-sep'],
+    },
+    {
+      type: 'note',
+      tone: 'context',
+      title: T('Tarixi əhəmiyyəti', 'Historical significance'),
+      text: T(
+        'İslam fəlsəfəsində ona “Birinci müəllim” deyilirdi; [[p:farabi|Fərabi]] “İkinci müəllim” adlandırıldı. Orta əsr Avropasında [[p:aquinas|Tomas Akvinalı]] onun fəlsəfəsini xristian ilahiyyatı ilə birləşdirdi. XX əsrdə isə fəzilət etikasının dirçəlişi onun əxlaq fəlsəfəsini yenidən aktual etdi.',
+        'In Islamic philosophy he was called “the First Teacher”, with [[p:farabi|al-Farabi]] as the second. In medieval Europe [[p:aquinas|Thomas Aquinas]] joined his philosophy with Christian theology. In the 20th century the revival of virtue ethics made his moral philosophy current again.',
+      ),
+      cite: ['farabi-sep', 'aquinas-sep', 'virtue-sep'],
+    },
+  ],
+  biography: [
+    {
+      type: 'timeline',
+      items: [
+        { when: T('e.ə. 384', '384 BCE'), what: T('Stagirada doğulur; atası Nikomax.', 'Born in Stagira; his father was Nicomachus.'), cite: ['sep'] },
+        {
+          when: T('təx. e.ə. 367', 'c. 367 BCE'),
+          what: T('Təxminən 17 yaşında Afinaya gəlir və Platonun Akademiyasına daxil olur.', 'At about seventeen he comes to Athens and joins Plato’s Academy.'),
+          cite: ['sep'],
+        },
+        {
+          when: T('e.ə. 347', '347 BCE'),
+          what: T(
+            'Platonun ölümü; Aristotel Afinanı tərk edir. Təxminən üç il Assosda, iki il Lesbos adasında Teofrastla birlikdə işləyir — burada canlılar üzərində müşahidələr aparır.',
+            'Plato dies; Aristotle leaves Athens. He spends about three years at Assos and two on Lesbos with Theophrastus — where he studies living things.',
+          ),
+          cite: ['sep'],
+        },
+        {
+          when: T('e.ə. 343', '343 BCE'),
+          what: T(
+            'Makedoniya kralı II Filipp onu gənc İsgəndərin müəllimi olmağa dəvət edir (ehtimal ki, iki-üç il).',
+            'Philip II of Macedon invites him to tutor the young Alexander (probably for two or three years).',
+          ),
+          cite: ['sep'],
+        },
+        {
+          when: T('e.ə. 335', '335 BCE'),
+          what: T('Afinaya qayıdır və Likeyi qurur; üzvləri sonralar “peripatetiklər” adlanır.', 'Returns to Athens and founds the Lyceum; its members are later called Peripatetics.'),
+          cite: ['sep'],
+        },
+        {
+          when: T('e.ə. 323–322', '323–322 BCE'),
+          what: T(
+            'İsgəndərin ölümündən sonra Afinada Makedoniya əleyhinə əhval güclənir; Aristotel Xalkidaya köçür və orada vəfat edir.',
+            'After Alexander’s death anti-Macedonian feeling rises in Athens; Aristotle moves to Chalcis and dies there.',
+          ),
+          cite: ['sep'],
+        },
+      ],
+    },
+  ],
+  philosophy: [
+    { type: 'h', title: T('Məntiq: elmin aləti', 'Logic: the tool of science') },
+    {
+      type: 'p',
+      text: T(
+        'Aristotel ilk sistemli məntiqi — sillogistikanı — yaratdı: hansı mühakimə formalarının etibarlı nəticə verdiyini göstərən deduksiya nəzəriyyəsi. Onun məntiq əsərləri sonralar *Orqanon* (“alət”) adı altında toplandı.',
+        'Aristotle created the first systematic logic — syllogistic — a theory of deduction showing which forms of argument are valid. His logical works were later collected as the *Organon* (“tool”).',
+      ),
+      cite: ['sep'],
+    },
+    { type: 'h', title: T('Təbiət: dörd səbəb və məqsəd', 'Nature: four causes and ends') },
+    {
+      type: 'p',
+      text: T(
+        'Bir şeyi izah etmək üçün dörd suala cavab lazımdır: nədən ibarətdir (maddi səbəb), nədir (formal səbəb), nə onu yaradıb (hərəkətverici səbəb) və nə üçündür (məqsəd səbəbi). Dəyişiklik isə qalan bir şeyin (maddənin) yeni forma qazanmasıdır — potensialdan aktuala keçid.',
+        'To explain a thing you must answer four questions: what it is made of (material cause), what it is (formal cause), what brought it about (efficient cause) and what it is for (final cause). Change is something that persists (matter) gaining a new form — a passage from potentiality to actuality.',
+      ),
+      cite: ['sep'],
+    },
+    { type: 'h', title: T('Varlıq: substansiya', 'Being: substance') },
+    {
+      type: 'p',
+      text: T(
+        '“Varlıq” bir çox mənada deyilir, amma hamısı bir mərkəzə — substansiyaya — bağlıdır. Rəng, ölçü, yer kimi digər kateqoriyalar substansiyadan asılı olaraq mövcuddur. *Metafizika* bu “varlıq kimi varlığı” öyrənən elmi araşdırır.',
+        '“Being” is said in many ways, but all of them point to one centre — substance. Other categories, such as colour, size or place, exist in dependence on substance. The *Metaphysics* investigates the science of “being as being”.',
+      ),
+      cite: ['sep'],
+    },
+    { type: 'h', title: T('Etika və siyasət', 'Ethics and politics') },
+    {
+      type: 'p',
+      text: T(
+        'İnsan üçün ən yüksək xeyir *eudaimonia*dır — ömür boyu fəzilətə uyğun ağıllı fəaliyyət. Fəzilətlər vərdişlə qazanılır və iki ifrat arasındakı ortadır; doğru ortanı görmək üçün praktik müdriklik (*phronesis*) lazımdır. İnsan təbiətən “siyasi canlıdır”: yaxşı vərdişlər və yaxşı həyat onları dəstəkləyən icmadan asılıdır.',
+        'The highest human good is *eudaimonia* — a lifelong activity of reason in accordance with virtue. Virtues are acquired by habit and lie in a mean between two extremes; seeing the right mean takes practical wisdom (*phronesis*). Humans are by nature “political animals”: good habits and a good life depend on communities that support them.',
+      ),
+      cite: ['ethics-sep', 'politics-sep'],
+    },
+  ],
+  ideas: [
+    {
+      id: 'four-causes',
+      term: 'τὰ τέτταρα αἴτια',
+      name: T('Dörd səbəb', 'The four causes'),
+      short: T('Hər hansı bir şeyin tam izahı üçün lazım olan dörd növ cavab.', 'The four kinds of answer needed to explain anything fully.'),
+      detail: T(
+        '*Fizika* II.3-də Aristotel maddi, formal, hərəkətverici və məqsəd səbəblərini sayır və iddia edir ki, onlar birlikdə izah üçün həm zəruri, həm də kafidir.',
+        'In *Physics* II.3 Aristotle lists the material, formal, efficient and final causes and argues that together they are necessary and sufficient for explanation.',
+      ),
+      context: T(
+        'Əvvəlki filosoflar çox vaxt bir səbəbə (məsələn, ilkin maddəyə) üstünlük verirdi; Aristotel izahın çoxtərəfli olduğunu göstərir.',
+        'Earlier philosophers often favoured one kind of cause (e.g. a basic stuff); Aristotle shows that explanation has several sides.',
+      ),
+      example: T(
+        'Heykəl: tunc (maddi), insan forması (formal), heykəltəraş (hərəkətverici), bəzək və ya xatirə (məqsəd). — Aristotelin öz nümunəsi.',
+        'A statue: bronze (material), the human shape (formal), the sculptor (efficient), adornment or commemoration (final). — Aristotle’s own example.',
+      ),
+      role: T('Onun bütün təbiət fəlsəfəsinin və biologiyasının izah çərçivəsi.', 'The explanatory frame of all his natural philosophy and biology.'),
+      related: ['hylomorphism'],
+      cite: ['sep', 'barnes'],
+    },
+    {
+      id: 'hylomorphism',
+      term: 'ὕλη + μορφή hyle, morphe',
+      name: T('Maddə və forma (hilomorfizm)', 'Matter and form (hylomorphism)'),
+      short: T('Adi şeylər maddə ilə formanın birliyidir; forma maddəni müəyyən bir şeyə çevirir.', 'Ordinary things are compounds of matter and form; form makes matter into a definite thing.'),
+      detail: T(
+        'Maddə potensial olaraq bir şeydir, forma onu aktual edir. Canlı varlıqda forma ruhdur: *Ruh haqqında*da ruh canlı bədənin forması kimi təyin olunur.',
+        'Matter is potentially some thing; form makes it actually so. In a living being the form is the soul: *On the Soul* defines the soul as the form of a living body.',
+      ),
+      context: T('Platonun ayrıca İdeyalarına alternativ: forma şeylərin içindədir.', 'An alternative to Plato’s separate Forms: form is in things.'),
+      example: T(
+        'Kərpicdən ev: kərpic maddə, planlaşdırılmış quruluş formadır; kərpic yığını hələ ev deyil. (Bu nümunə bu səhifə üçün yazılıb.)',
+        'A brick house: the bricks are matter, the planned structure is form; a heap of bricks is not yet a house. (This example was written for this page.)',
+      ),
+      role: T('Dəyişikliyi və canlılığı izah edən əsas metafizik ideya.', 'The basic metaphysical idea explaining change and life.'),
+      related: ['four-causes', 'substance'],
+      cite: ['sep', 'barnes'],
+    },
+    {
+      id: 'substance',
+      term: 'οὐσία ousia',
+      name: T('Substansiya və kateqoriyalar', 'Substance and the categories'),
+      short: T('Müstəqil mövcud olan əsas varlıq; digər hər şey ondan asılıdır.', 'The basic, independently existing being; everything else depends on it.'),
+      detail: T(
+        '*Kateqoriyalar*da on kateqoriya sayılır: substansiya, kəmiyyət, keyfiyyət, münasibət, yer, zaman, vəziyyət, malik olma, etmək, məruz qalmaq. Substansiya ilkindir: “ağ” yalnız ağ olan bir şeyin (məs. bir insanın) keyfiyyəti kimi mövcuddur.',
+        'The *Categories* lists ten: substance, quantity, quality, relation, place, time, position, having, acting and being acted upon. Substance is primary: “white” exists only as a quality of something white (e.g. a person).',
+      ),
+      context: T(
+        '*Metafizika* VII–IX kitablarında substansiyanın nə olduğu — maddə, forma, yoxsa onların birliyi — dərindən araşdırılır.',
+        '*Metaphysics* VII–IX examine in depth what substance is — matter, form, or their compound.',
+      ),
+      example: T(
+        '“Sokrat oturub” cümləsində Sokrat substansiya, “oturmaq” vəziyyət kateqoriyasıdır. (Bu nümunə bu səhifə üçün yazılıb.)',
+        'In “Socrates is sitting” Socrates is the substance and “sitting” falls under position. (This example was written for this page.)',
+      ),
+      role: T('Onun ontologiyasının mərkəzi.', 'The centre of his ontology.'),
+      related: ['hylomorphism'],
+      cite: ['sep', 'barnes'],
+    },
+    {
+      id: 'eudaimonia',
+      term: 'εὐδαιμονία eudaimonia',
+      name: T('Xoşbəxtlik (yaxşı yaşamaq)', 'Happiness (living well)'),
+      short: T('Bütün ömür boyu fəzilətə uyğun ağıllı fəaliyyət.', 'Rational activity in accordance with virtue over a whole life.'),
+      detail: T(
+        '“Funksiya arqumenti”nə görə yalnız insan ağıllı ruha malikdir; deməli, insan üçün yaxşı yaşamaq ağlı yaxşı işlətməkdir, bu isə fəzilət tələb edir. Xoşbəxtlik bir hiss deyil, fəaliyyətdir; dostlar, sağlamlıq, vasitə kimi xarici xeyirlər də ona təsir edir.',
+        'By the “function argument”, only humans have a rational soul; so living well for a human means using reason well, which requires virtue. Happiness is not a feeling but an activity; external goods such as friends, health and resources also bear on it.',
+      ),
+      context: T(
+        'Yunan etikasının ümumi sualı “ən yaxşı həyat hansıdır?” idi; Aristotelin cavabı sonrakı fəzilət etikasının əsasıdır.',
+        'The common question of Greek ethics was “what is the best life?”; Aristotle’s answer underlies later virtue ethics.',
+      ),
+      example: T(
+        'Uğurlu karyera, amma dostsuz və ədalətsiz həyat — Aristotelə görə tam *eudaimonia* deyil. (Bu nümunə bu səhifə üçün yazılıb.)',
+        'A successful career but a friendless, unjust life — not full *eudaimonia* for Aristotle. (This example was written for this page.)',
+      ),
+      role: T('Etikasının son məqsədi; siyasət də buna xidmət etməlidir.', 'The final aim of his ethics; politics should serve it too.'),
+      related: ['mean', 'phronesis', 'g:eudaimonia'],
+      cite: ['ethics-sep'],
+    },
+    {
+      id: 'mean',
+      term: 'μεσότης mesotes',
+      name: T('Qızıl orta', 'The mean'),
+      short: T('Hər əxlaqi fəzilət iki ifrat arasındakı düzgün vəziyyətdir.', 'Each moral virtue is the right state between two extremes.'),
+      detail: T(
+        'Cəsarət qorxaqlıq ilə dəlisovluq arasındadır. “Orta” riyazi orta deyil, şəraitdən asılıdır — kimə, nə vaxt, nə qədər. Aristotel özü bunu qərar alqoritmi kimi təqdim etmir.',
+        'Courage lies between cowardice and rashness. The “mean” is not an arithmetic middle but depends on circumstances — towards whom, when, how much. Aristotle does not present it as a decision procedure.',
+      ),
+      context: T('Fəzilətlər uşaqlıqdan vərdişlə formalaşır: ədalətli işlər görərək ədalətli oluruq.', 'Virtues are formed by habit from childhood: we become just by doing just acts.'),
+      example: T(
+        'Səhvini dostuna demək: susmaq qorxaqlıq, alçaldaraq demək kobudluq, yerində və yumşaq demək fəzilətdir. (Bu nümunə bu səhifə üçün yazılıb.)',
+        'Telling a friend of a mistake: silence is cowardice, humiliating them is harshness, saying it at the right time and gently is virtue. (This example was written for this page.)',
+      ),
+      role: T('Xasiyyət fəzilətlərinin quruluşu.', 'The structure of the virtues of character.'),
+      related: ['phronesis', 'g:golden-mean'],
+      cite: ['ethics-sep'],
+    },
+    {
+      id: 'phronesis',
+      term: 'φρόνησις phronesis',
+      name: T('Praktik müdriklik', 'Practical wisdom'),
+      short: T('Konkret vəziyyətdə nəyin lazım olduğunu görmək bacarığı.', 'The ability to see what a particular situation requires.'),
+      detail: T(
+        'Praktik müdriklik ümumi qaydalara endirilə bilməz; o, düzgün məqsəd qoymağa və ona aparan yolu görməyə kömək edir və yalnız xasiyyət fəziləti ilə birlikdə tamdır.',
+        'Practical wisdom cannot be reduced to general rules; it helps set the right goals and see the way to them, and it is complete only together with virtue of character.',
+      ),
+      context: T(
+        'Sokratın “fəzilət bilikdir” tezisinə Aristotelin cavabının bir hissəsi: bilik lazımdır, amma tərbiyə olunmuş hisslərsiz kifayət deyil.',
+        'Part of Aristotle’s answer to Socrates’ “virtue is knowledge”: knowledge is needed, but not enough without trained feelings.',
+      ),
+      example: T(
+        'Təcrübəli həkimin eyni dərmanı bir xəstəyə verib, digərinə verməməsi. (Bu nümunə bu səhifə üçün yazılıb.)',
+        'An experienced doctor giving a drug to one patient and withholding it from another. (This example was written for this page.)',
+      ),
+      role: T('Bütün xasiyyət fəzilətlərini birləşdirən intellektual fəzilət.', 'The intellectual virtue that unites the virtues of character.'),
+      related: ['mean', 'eudaimonia'],
+      cite: ['ethics-sep'],
+    },
+  ],
+  works: [
+    {
+      title: T('Orqanon (Kateqoriyalar, Analitikalar və s.)', 'Organon (Categories, Analytics, etc.)'),
+      kind: 'lectures',
+      subject: T('Məntiq', 'Logic'),
+      about: T('Sillogistika və elmi sübut nəzəriyyəsi; sonrakı məntiq tarixinin əsası.', 'Syllogistic and the theory of scientific demonstration; the basis of later logic.'),
+      status: T('“Orqanon” adı və bu qruplaşdırma sonrakı redaktorlara aiddir.', 'The name “Organon” and the grouping come from later editors.'),
+      cite: ['sep'],
+    },
+    {
+      title: T('Fizika', 'Physics'),
+      original: 'Φυσικὴ ἀκρόασις',
+      kind: 'lectures',
+      subject: T('Təbiət, dəyişiklik, səbəblər, zaman', 'Nature, change, causes, time'),
+      about: T('Dörd səbəb nəzəriyyəsi II kitabdadır.', 'The four causes are set out in Book II.'),
+      cite: ['sep'],
+    },
+    {
+      title: T('Metafizika', 'Metaphysics'),
+      original: 'Τὰ μετὰ τὰ φυσικά',
+      kind: 'lectures',
+      subject: T('Varlıq kimi varlıq, substansiya, ilk hərəkətverici', 'Being as being, substance, the prime mover'),
+      about: T('Substansiyanın nə olduğuna dair dərin araşdırma (VII–IX kitablar).', 'A deep inquiry into what substance is (Books VII–IX).'),
+      status: T('Ad Aristotelin özünə deyil, sonrakı tərtibçilərə aiddir (“fizikadan sonrakılar”).', 'The title is not Aristotle’s but later compilers’ (“after the physics”).'),
+      cite: ['sep'],
+    },
+    {
+      title: T('Ruh haqqında', 'On the Soul'),
+      original: 'Περὶ ψυχῆς',
+      kind: 'lectures',
+      subject: T('Canlılıq, qavrayış, düşüncə', 'Life, perception, thought'),
+      about: T('Ruh canlı bədənin forması kimi.', 'The soul as the form of the living body.'),
+      cite: ['sep'],
+    },
+    {
+      title: T('Nikomax etikası', 'Nicomachean Ethics'),
+      original: 'Ἠθικὰ Νικομάχεια',
+      kind: 'lectures',
+      subject: T('Xoşbəxtlik, fəzilət, dostluq', 'Happiness, virtue, friendship'),
+      about: T('Fəzilət etikasının klassik mətni; *Evdem etikası* ilə yanaşı.', 'The classic text of virtue ethics; alongside the *Eudemian Ethics*.'),
+      cite: ['ethics-sep'],
+    },
+    {
+      title: T('Siyasət', 'Politics'),
+      original: 'Πολιτικά',
+      kind: 'lectures',
+      subject: T('Şəhər, konstitusiyalar, vətəndaşlıq', 'The city, constitutions, citizenship'),
+      about: T('Müxtəlif dövlət quruluşlarının müqayisəli təhlili.', 'A comparative study of constitutions.'),
+      cite: ['sep'],
+    },
+  ],
+  worksNote: T(
+    'Aristotelin təxminən 200 əsər yazdığı, 31-nin qaldığı güman edilir. Qalanlar dərs qeydləri, qaralamalar və tədqiqat materiallarına bənzəyir; geniş oxucu üçün yazdığı cilalanmış (“ekzoterik”) əsərlər, o cümlədən dialoqları, itib.',
+    'Aristotle may have written some 200 works, of which about 31 survive. The survivors read like lecture notes, drafts and research records; his polished (“exoteric”) works for a wider audience, including his dialogues, are lost.',
+  ),
+  relations: [
+    {
+      kind: 'teacher',
+      person: 'plato',
+      why: T(
+        'Akademiyada iyirmi ilə yaxın müəllimi; Aristotel onun İdeyalar nəzəriyyəsini tənqid edərək öz metafizikasını qurdu.',
+        'His teacher for about twenty years at the Academy; Aristotle built his own metaphysics by criticising Plato’s theory of Forms.',
+      ),
+      cite: ['sep'],
+    },
+    {
+      kind: 'student',
+      name: T('İsgəndər (Makedoniyalı)', 'Alexander (of Macedon)'),
+      why: T(
+        'Ehtimal ki, iki-üç il Aristotelin tələbəsi olub; bu təhsilin İsgəndərə təsiri dəqiq bilinmir.',
+        'Probably his pupil for two or three years; how this education affected Alexander is not known.',
+      ),
+      cite: ['sep'],
+    },
+    { kind: 'student', name: T('Teofrast', 'Theophrastus'), why: T('Lesbosda birgə çalışdığı yoldaşı və Likeydə varisi.', 'His colleague on Lesbos and successor at the Lyceum.'), cite: ['sep'] },
+    {
+      kind: 'influenced',
+      person: 'farabi',
+      why: T('Ərəb dilli fəlsəfədə “ikinci müəllim” adlandırıldı — “birinci” Aristotel idi.', 'Called the “second master” in Arabic philosophy — the first being Aristotle.'),
+      cite: ['farabi-sep'],
+    },
+    {
+      kind: 'influenced',
+      person: 'avicenna',
+      why: T(
+        'İbn Sinanın “Şəfa” əsəri Aristotel korpusunun quruluşunu izləyən böyük fəlsəfi ensiklopediyadır.',
+        'Avicenna’s *The Cure* is a great philosophical summa following the structure of the Aristotelian corpus.',
+      ),
+      cite: ['avicenna-iep'],
+    },
+    {
+      kind: 'influenced',
+      person: 'aquinas',
+      why: T('Tomas Akvinalı Aristotel fəlsəfəsini xristian ilahiyyatı ilə sistemli şəkildə birləşdirdi.', 'Thomas Aquinas systematically joined Aristotle’s philosophy with Christian theology.'),
+      cite: ['aquinas-sep'],
+    },
+  ],
+  critiques: [
+    {
+      title: T('Erkən müasir elm: məqsəd səbəbinin rədd edilməsi', 'Early modern science: rejecting final causes'),
+      objection: T(
+        'XVII əsr təbiət elmi təbiəti məqsədlərlə deyil, hərəkətdə olan maddə ilə izah etməyə başladı; [[p:descartes|Dekartın]] fizikasına cisimləri məqsədlərinə yönəldən Aristotel “substansial formaları” lazım deyildi.',
+        'Seventeenth-century science began to explain nature by matter in motion rather than by purposes; [[p:descartes|Descartes]]’ physics needed no Aristotelian substantial forms directing bodies towards their ends.',
+      ),
+      cite: ['descartes-sep'],
+    },
+    {
+      title: T('Təbii köləlik və qadınlar', 'Natural slavery and women'),
+      objection: T(
+        '*Siyasət*də Aristotel bəzi insanların “təbiətən kölə” olduğunu və qadınların ağlının kişilərinkindən fərqli “hakim olmayan” xarakter daşıdığını iddia edir. Müasir oxucular bunu onun etikasının ən zəif yeri sayır.',
+        'In the *Politics* Aristotle claims that some people are “slaves by nature” and that women’s reason lacks authority. Modern readers regard this as the weakest point of his ethics.',
+      ),
+      reply: T(
+        'Rəğbətli müasir şərhçilər çox vaxt iddia edir ki, Aristotel burada öz prinsiplərini səhv tətbiq edib; bəziləri isə arqumentlərin o qədər zəif olduğunu qeyd edir ki, onları istehza kimi oxuyur (bu oxunuş məcburi deyil).',
+        'Sympathetic modern commentators often argue that Aristotle misapplied his own principles here; some find the arguments so weak that they read them as ironic (a reading that is not required).',
+      ),
+      cite: ['politics-sep'],
+    },
+    {
+      title: T('Fəzilət etikası: tənqiddən dirçəlişə', 'Virtue ethics: from criticism to revival'),
+      objection: T(
+        'Erkən müasir və müasir etikada qayda və nəticə əsaslı nəzəriyyələr (Kant, utilitarizm) üstünlük qazandı; “qızıl orta” konkret qərar üçün qeyri-müəyyən sayıldı.',
+        'In early modern and modern ethics rule- and outcome-based theories (Kant, utilitarianism) prevailed; the “mean” was seen as too vague for concrete decisions.',
+      ),
+      reply: T(
+        '1950-ci illərin sonundan — G. E. M. Anscombe-un 1958-ci il “Müasir əxlaq fəlsəfəsi” məqaləsindən başlayaraq — fəzilət etikası yenidən güclü yanaşma kimi ortaya çıxdı; onun Qərb qaynaqları Platon və Aristoteldir.',
+        'From the late 1950s — heralded by G. E. M. Anscombe’s 1958 article “Modern Moral Philosophy” — virtue ethics re-emerged as a major approach; its Western founders are Plato and Aristotle.',
+      ),
+      cite: ['virtue-sep', 'ethics-sep'],
+    },
+  ],
+  sources: [
+    {
+      id: 'barnes',
+      kind: 'primary',
+      form: 'translation',
+      author: 'Jonathan Barnes (ed.)',
+      title: 'The Complete Works of Aristotle: The Revised Oxford Translation',
+      container: 'Princeton University Press',
+      date: '1984',
+      locator: T('Bekker səhifələri ilə', 'cited by Bekker pages'),
+    },
+    {
+      id: 'sep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Christopher Shields',
+      title: 'Aristotle',
+      container: 'Stanford Encyclopedia of Philosophy',
+      date: '2008, rev. 2020',
+      url: 'https://plato.stanford.edu/entries/aristotle/',
+      accessed: ACCESSED,
+    },
+    {
+      id: 'ethics-sep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Richard Kraut',
+      title: 'Aristotle’s Ethics',
+      container: 'Stanford Encyclopedia of Philosophy',
+      url: 'https://plato.stanford.edu/entries/aristotle-ethics/',
+      accessed: ACCESSED,
+    },
+    {
+      id: 'politics-sep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Fred D. Miller, Jr.',
+      title: 'Aristotle’s Political Theory',
+      container: 'Stanford Encyclopedia of Philosophy',
+      url: 'https://plato.stanford.edu/entries/aristotle-politics/',
+      accessed: ACCESSED,
+    },
+    {
+      id: 'virtue-sep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Rosalind Hursthouse, Glen Pettigrove',
+      title: 'Virtue Ethics',
+      container: 'Stanford Encyclopedia of Philosophy',
+      url: 'https://plato.stanford.edu/entries/ethics-virtue/',
+      accessed: ACCESSED,
+    },
+    {
+      id: 'farabi-sep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Thérèse-Anne Druart',
+      title: 'al-Farabi',
+      container: 'Stanford Encyclopedia of Philosophy',
+      url: 'https://plato.stanford.edu/entries/al-farabi/',
+      accessed: ACCESSED,
+    },
+    {
+      id: 'avicenna-iep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Sajjad H. Rizvi',
+      title: 'Avicenna (Ibn Sina)',
+      container: 'Internet Encyclopedia of Philosophy',
+      url: 'https://iep.utm.edu/avicenna/',
+      accessed: ACCESSED,
+    },
+    {
+      id: 'aquinas-sep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Robert Pasnau',
+      title: 'Thomas Aquinas',
+      container: 'Stanford Encyclopedia of Philosophy',
+      url: 'https://plato.stanford.edu/entries/aquinas/',
+      accessed: ACCESSED,
+    },
+    {
+      id: 'descartes-sep',
+      kind: 'secondary',
+      form: 'encyclopedia',
+      author: 'Gary Hatfield',
+      title: 'René Descartes',
+      container: 'Stanford Encyclopedia of Philosophy',
+      url: 'https://plato.stanford.edu/entries/descartes/',
+      accessed: ACCESSED,
+    },
+  ],
+  gaps: T('Aristotelin biologiyası, ritorikası və poetikası burada ayrıca bölmə kimi işlənməyib.', 'Aristotle’s biology, rhetoric and poetics are not treated as separate sections here.'),
+}

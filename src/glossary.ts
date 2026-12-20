@@ -18,6 +18,14 @@ export type GlossaryEntry = {
   notFollowedBy?: string
 }
 
+/**
+ * Whether the Learn › Glossary tab shows this entry as a concept: people (who have their own pages)
+ * are left out, and so are case-sensitive name entries — except dāna and Zen, which are ideas.
+ */
+export function isConcept(entry: GlossaryEntry, people: ReadonlySet<string>): boolean {
+  return !(entry.caseSensitive && !['dana', 'zen'].includes(entry.id)) && !people.has(entry.id)
+}
+
 export const glossary: GlossaryEntry[] = [
   // ── ideas ──
   {
@@ -303,6 +311,60 @@ export const glossary: GlossaryEntry[] = [
     },
     stems: { az: ['Evtifron'], en: ['Euthyphro'] },
     caseSensitive: true,
+  },
+  {
+    id: 'free-will',
+    term: { az: 'Azad iradə', en: 'Free will' },
+    def: {
+      az: 'Seçimlərimizə həqiqətən nəzarət etmək və onlara görə məsuliyyət daşımaq qabiliyyəti. Əsas sual: hər şeyin səbəbi varsa, bu qabiliyyət mümkündürmü?',
+      en: 'The ability to really control our choices and be responsible for them. The central question: if everything has a cause, is that ability possible?',
+    },
+    stems: { az: ['azad iradə'], en: ['free will'] },
+  },
+  {
+    id: 'determinism',
+    term: { az: 'Determinizm', en: 'Determinism' },
+    def: {
+      az: 'Hər hadisənin — insan seçimləri də daxil — əvvəlki hadisələr və təbiət qanunları ilə tam müəyyən olunduğu fikri.',
+      en: 'The view that every event — human choices included — is fully fixed by earlier events and the laws of nature.',
+    },
+    stems: { az: ['determinizm'], en: ['determinism'] },
+  },
+  {
+    id: 'compatibilism',
+    term: { az: 'Kompatibilizm', en: 'Compatibilism' },
+    def: {
+      az: 'Azad iradənin determinizmlə uyuşduğu fikri: azad olmaq səbəbsiz olmaq deyil, öz istəyinlə, məcburiyyətsiz hərəkət etməkdir. Hyum, müasir dövrdə Frankfurt və Dennet.',
+      en: 'The view that free will fits with determinism: being free is not being uncaused but acting from your own will, without coercion. Hume; in our time Frankfurt and Dennett.',
+    },
+    stems: { az: ['kompatibilizm', 'kompatibilist'], en: ['compatibilis'] },
+  },
+  {
+    id: 'double-effect',
+    term: { az: 'İkili təsir prinsipi', en: 'Doctrine of double effect' },
+    def: {
+      az: 'Həm yaxşı, həm pis nəticəsi olan hərəkət pis nəticə məqsəd və ya vasitə kimi istənmirsə və yaxşı nəticə ona mütənasibdirsə, icazəli ola bilər. Kökü Foma Akvinalıdadır.',
+      en: 'An act with a good and a bad effect may be permitted if the bad effect is intended neither as an end nor as a means, and the good is proportionate to it. Its roots are in Thomas Aquinas.',
+    },
+    stems: { az: ['ikili təsir'], en: ['double effect'] },
+  },
+  {
+    id: 'anatta',
+    term: { az: 'Anatta (mənsizlik)', en: 'Anattā (no-self)' },
+    def: {
+      az: 'Buddizmin əsas təlimlərindən: insanda dəyişməyən, ayrıca bir “mən” yoxdur — yalnız daim dəyişən bədən və zehin prosesləri var.',
+      en: 'A core Buddhist teaching: there is no unchanging, separate “self” in a person — only constantly changing bodily and mental processes.',
+    },
+    stems: { az: ['anatta', 'mənsizlik'], en: ['anattā', 'anatta', 'no-self'] },
+  },
+  {
+    id: 'eudaimonia',
+    term: { az: 'Evdaimoniya', en: 'Eudaimonia' },
+    def: {
+      az: 'Aristotelin “xoşbəxtlik” sözü: bir hiss yox, bütün həyat boyu fəzilətlə yaxşı yaşamaq, insan kimi çiçəklənmək.',
+      en: 'Aristotle’s word usually translated “happiness”: not a feeling but living well, with virtue, over a whole life — flourishing as a human being.',
+    },
+    stems: { az: ['evdaimoniya'], en: ['eudaimonia'] },
   },
 
   // ── people ──

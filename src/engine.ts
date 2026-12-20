@@ -71,19 +71,54 @@ export function undo(state: GameState): GameState {
   return { ...previous, history }
 }
 
-function pickedChoices(state: GameState | undefined): Set<string> {
+export function pickedChoices(state: Pick<GameState, 'journal'> | undefined): Set<string> {
   return new Set(state?.journal.map((entry) => entry.choiceId) ?? [])
 }
 
-/** Adds the scene's memory lines (if the player earned them) in front of the body. */
-function withMemory(scene: Scene, state: GameState | undefined): Scene {
-  if (!scene.memory?.length) return scene
+/** Does a memory-style condition hold for the choices picked so far? */
+export function holds(
+  line: { when: string[]; also?: string[]; unless?: string[] },
+  picked: Set<string>,
+): boolean {
+  if (!line.when.some((id) => picked.has(id))) return false
+  if (line.also && !line.also.some((id) => picked.has(id))) return false
+  if (line.unless?.some((id) => picked.has(id))) return false
+  return true
+}
+
+/** Is this choice on offer, given what was picked earlier? */
+export function offered(choice: Choice, picked: Set<string>): boolean {
+  if (choice.when && !choice.when.some((id) => picked.has(id))) return false
+  if (choice.unless?.some((id) => picked.has(id))) return false
+  return true
+}
+
+/**
+ * The scene as this player meets it: the memory lines they earned (kept apart
+ * from the body in `recall`, so the page can show them as remembered), and
+ * only the choices their road makes possible.
+ * Without a state (looking a scene up by id), every choice is kept.
+ */
+function personalise(scene: Scene, state: GameState | undefined): Scene {
+  if (!state) return scene
   const picked = pickedChoices(state)
-  const lines = scene.memory.filter((line) => line.when.some((id) => picked.has(id)))
-  if (lines.length === 0) return scene
-  const join = (lang: keyof Text) =>
-    [...lines.map((line) => line.text[lang]), scene.body[lang]].join('\n\n')
-  return { ...scene, body: { az: join('az'), en: join('en') } }
+  const choices = scene.choices.some((choice) => choice.when || choice.unless)
+    ? scene.choices.filter((choice) => offered(choice, picked))
+    : scene.choices
+  const lines = (scene.memory ?? []).filter((line) => holds(line, picked))
+  if (lines.length === 0) return choices === scene.choices ? scene : { ...scene, choices }
+  const recall = {
+    before: lines.filter((line) => line.at !== 'end').map((line) => line.text),
+    after: lines.filter((line) => line.at === 'end').map((line) => line.text),
+  }
+  return { ...scene, choices, recall }
+}
+
+/** Scene text with the remembered lines in place — for plain-text uses (copying, tests). */
+export function fullText(scene: Scene, lang: keyof Text): string {
+  const before = scene.recall?.before ?? []
+  const after = scene.recall?.after ?? []
+  return [...before.map((line) => line[lang]), scene.body[lang], ...after.map((line) => line[lang])].join('\n\n')
 }
 
 function problemsHub(state: GameState | undefined): Scene {
@@ -142,7 +177,7 @@ const catalog: Scene[] = [...scenes, ...problemScenes]
 export function getScene(id: string, state?: GameState): Scene | undefined {
   if (id === 'problems-hub') return problemsHub(state)
   const scene = catalog.find((item) => item.id === id)
-  return scene ? withMemory(scene, state) : undefined
+  return scene ? personalise(scene, state) : undefined
 }
 
 export function applyChoice(state: GameState, choiceId: string): GameState {
@@ -208,7 +243,8 @@ export function dismissInsight(state: GameState): GameState {
   }
 }
 
-const rivals: [School, School][] = [
+/** Pairs of schools that often answer the same situation differently. */
+export const rivals: [School, School][] = [
   ['kantian', 'utilitarian'],
   ['stoic', 'existential'],
   ['virtue', 'utilitarian'],
