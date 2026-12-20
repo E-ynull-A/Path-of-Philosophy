@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers: serves the built static site (npm run build -> dist/) at
+  // https://path-of-philosophy.<account>.workers.dev. No server code.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "path-of-philosophy",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
