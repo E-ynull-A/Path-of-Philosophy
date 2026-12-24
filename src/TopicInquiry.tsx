@@ -8,7 +8,7 @@ import { inquiryFor, sectionsOf } from './inquiry'
 import type { ArgumentEntry, Block, Chapter, ConceptEntry, ExperimentEntry, Inquiry, Moment, ObjectionEntry, OpenDebate, PositionEntry, SectionId, Source, StudyEntry, ThinkerEntry } from './inquiry/types'
 import { Medallion } from './Library'
 import { findPhilosopher } from './libraryData'
-import { personPhotos } from './photos'
+import { personPhotos, scenePhotos } from './photos'
 import { NOTE_MAX, withDraftNote, withNote, withReading } from './progress'
 import { useProgressStore } from './progressContext'
 import { findQuestion, type Question } from './questionData'
@@ -1085,7 +1085,7 @@ function Thinkers() {
 
 // ───────────────────────────────────────── G. thought experiments — interactive
 
-function ExperimentView({ ex }: { ex: ExperimentEntry }) {
+function ExperimentView({ ex, n }: { ex: ExperimentEntry; n: number }) {
   const { lang, question, solved } = useCtx()
   const store = useProgressStore()
   const [choice, setChoice] = useState<string | null>(null)
@@ -1098,91 +1098,117 @@ function ExperimentView({ ex }: { ex: ExperimentEntry }) {
   const picked = ex.options.find((o) => o.id === choice)
   const others = ex.options.filter((o) => o.id !== choice && filled(o.analysis, lang))
   const canReveal = !!choice || draft.trim().length > 0
+  // the app's own scene picture, where the experiment has an interactive scene
+  const photo = ex.scene ? scenePhotos[ex.scene] : undefined
+  const reveal = (
+    <button type="button" className="iq-btn ghost" disabled={!canReveal} aria-expanded={shown} onClick={() => setShown(true)}>
+      {t(lang, iq.reveal)}
+    </button>
+  )
   return (
     <article id={`iq-exp-${ex.id}`} className="iq-exp" data-iq-target={`exp-${ex.id}`}>
-      <h3 className="iq-h3">{t(lang, ex.title)}</h3>
-      {(filled(ex.origin, lang) || ex.author) && (
-        <p className="iq-kicker">
-          {ex.author && <>{t(lang, ex.author)} · </>}
-          {t(lang, ex.origin)}
-        </p>
-      )}
-      <div className="iq-scenario">
-        {ex.scenario.map((p, i) => (
-          <p key={i}>
-            <Inline text={p} />
-          </p>
-        ))}
+      <div className={`iq-exp-art${photo ? ' has-photo' : ''}`} aria-hidden="true">
+        {photo ? <img src={photo.src} alt="" loading="lazy" decoding="async" /> : <Icon name="spark" />}
+        <span className="iq-exp-n">{String(n).padStart(2, '0')}</span>
       </div>
-      {!!ex.assumptions?.length && (
-        <div className="iq-assume">
-          <p className="iq-label">{t(lang, iq.assumptions)}</p>
-          <ul className="iq-list">
-            {ex.assumptions.map((a, i) => (
-              <li key={i}>
-                <Inline text={a} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <fieldset className="iq-answer">
-        <legend>
-          <span className="iq-label">{t(lang, iq.question)}</span> {t(lang, ex.question)}
-        </legend>
-        {ex.options.map((o) => (
-          <label key={o.id} className={`iq-option${choice === o.id ? ' on' : ''}`}>
-            <input type="radio" name={name} value={o.id} checked={choice === o.id} onChange={() => setChoice(o.id)} />
-            <span>
-              <Inline text={o.label} />
-            </span>
-          </label>
-        ))}
-        {store && (
-          <div className="iq-write">
-            <label className="iq-small" htmlFor={`${name}-text`}>
-              {t(lang, iq.writeOwn)}
-            </label>
-            <textarea
-              id={`${name}-text`}
-              rows={3}
-              maxLength={NOTE_MAX}
-              value={draft}
-              placeholder={t(lang, iq.writePlaceholder)}
-              onChange={(e) => {
-                setSaved(false)
-                store.setProgress((p) => withDraftNote(p, draftKey, e.target.value))
-              }}
-            />
-            <div className="iq-write-actions">
-              <button
-                type="button"
-                className="iq-btn ghost"
-                disabled={!draft.trim()}
-                onClick={() => {
-                  store.setProgress((p) => withNote(p, { id: `n${Date.now().toString(36)}`, prompt, text: draft.trim(), createdAt: Date.now() }, draftKey))
-                  setSaved(true)
-                }}
-              >
-                {t(lang, iq.saveNote)}
-              </button>
-              <span className="iq-small" role="status">
-                {saved && (
-                  <>
-                    {t(lang, iq.noteSaved)}{' '}
-                    <a className="iq-link" href={href.journal}>
-                      {t(lang, iq.openJournal)}
-                    </a>
-                  </>
-                )}
-              </span>
-            </div>
-          </div>
+      <div className="iq-exp-body">
+        <h3 className="iq-exp-title">
+          <Icon name="scroll" />
+          {t(lang, ex.title)}
+        </h3>
+        {(filled(ex.origin, lang) || ex.author) && (
+          <p className="iq-kicker">
+            {ex.author && <>{t(lang, ex.author)} · </>}
+            {t(lang, ex.origin)}
+          </p>
         )}
-      </fieldset>
-      <button type="button" className="iq-btn" disabled={!canReveal} aria-expanded={shown} onClick={() => setShown(true)}>
-        {t(lang, iq.reveal)}
-      </button>
+        <div className="iq-scenario">
+          {ex.scenario.map((p, i) => (
+            <p key={i}>
+              <Inline text={p} />
+            </p>
+          ))}
+        </div>
+        <p className="iq-exp-q">
+          <span className="iq-exp-q-mark" aria-hidden="true">
+            ?
+          </span>
+          <span>
+            <strong>{t(lang, iq.question)}:</strong> {t(lang, ex.question)}
+          </span>
+        </p>
+        <div className={`iq-exp-grid${ex.assumptions?.length ? '' : ' solo'}`}>
+          {!!ex.assumptions?.length && (
+            <div className="iq-assume iq-exp-assume">
+              <p className="iq-label">
+                <Icon name="layers" />
+                {t(lang, iq.assumptions)}
+              </p>
+              <ul className="iq-list">
+                {ex.assumptions.map((a, i) => (
+                  <li key={i}>
+                    <Inline text={a} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <fieldset className="iq-answer">
+            <legend className="sr-only">{t(lang, ex.question)}</legend>
+            {ex.options.map((o) => (
+              <label key={o.id} className={`iq-option${choice === o.id ? ' on' : ''}`}>
+                <input type="radio" name={name} value={o.id} checked={choice === o.id} onChange={() => setChoice(o.id)} />
+                <span>
+                  <Inline text={o.label} />
+                </span>
+              </label>
+            ))}
+            {store ? (
+              <div className="iq-write">
+                <label className="iq-small" htmlFor={`${name}-text`}>
+                  {t(lang, iq.writeOwn)}
+                </label>
+                <textarea
+                  id={`${name}-text`}
+                  rows={3}
+                  maxLength={NOTE_MAX}
+                  value={draft}
+                  placeholder={t(lang, iq.writePlaceholder)}
+                  onChange={(e) => {
+                    setSaved(false)
+                    store.setProgress((p) => withDraftNote(p, draftKey, e.target.value))
+                  }}
+                />
+                <div className="iq-write-actions">
+                  <button
+                    type="button"
+                    className="iq-btn"
+                    disabled={!draft.trim()}
+                    onClick={() => {
+                      store.setProgress((p) => withNote(p, { id: `n${Date.now().toString(36)}`, prompt, text: draft.trim(), createdAt: Date.now() }, draftKey))
+                      setSaved(true)
+                    }}
+                  >
+                    {t(lang, iq.saveNote)}
+                  </button>
+                  {reveal}
+                  <span className="iq-small" role="status">
+                    {saved && (
+                      <>
+                        {t(lang, iq.noteSaved)}{' '}
+                        <a className="iq-link" href={href.journal}>
+                          {t(lang, iq.openJournal)}
+                        </a>
+                      </>
+                    )}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              reveal
+            )}
+          </fieldset>
+        </div>
       {shown && (
         <div className="iq-analysis" aria-live="polite">
           {picked && filled(picked.analysis, lang) && (
@@ -1240,6 +1266,7 @@ function ExperimentView({ ex }: { ex: ExperimentEntry }) {
           {solved.includes(ex.scene) && <span className="iq-done"> ✓ {t(lang, qs.seen)}</span>}
         </p>
       )}
+      </div>
     </article>
   )
 }
@@ -1248,9 +1275,11 @@ function Experiments() {
   const { inquiry } = useCtx()
   return (
     <Section id="experiments">
-      {(inquiry.experiments ?? []).map((ex) => (
-        <ExperimentView key={ex.id} ex={ex} />
-      ))}
+      <div className="iq-exps">
+        {(inquiry.experiments ?? []).map((ex, i) => (
+          <ExperimentView key={ex.id} ex={ex} n={i + 1} />
+        ))}
+      </div>
     </Section>
   )
 }
