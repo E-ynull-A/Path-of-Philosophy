@@ -3,7 +3,6 @@ import { flushSync } from 'react-dom'
 import { absolute } from './assetUrl'
 import { findChallenge } from './challenges'
 import { god, iq, pf, qs, t } from './copy'
-import { domainVisuals } from './domainVisuals'
 import { glossary } from './glossary'
 import { inquiryFor, sectionsOf } from './inquiry'
 import type { ArgumentEntry, Block, Chapter, ConceptEntry, ExperimentEntry, Inquiry, Moment, ObjectionEntry, OpenDebate, PositionEntry, SectionId, Source, StudyEntry, ThinkerEntry } from './inquiry/types'
@@ -1551,13 +1550,13 @@ function ShareButton({ lang }: { lang: Lang }) {
   )
 }
 
+const HERO = { lg: 'photos/bg/topic-lg.webp', sm: 'photos/bg/topic-sm.webp', pos: '58% 55%' }
+
 function Hero({ crumbs, part, parts }: { crumbs: ReactNode; part: number; parts: number }) {
   const { inquiry, question, lang } = useCtx()
   const group = groupOf(question.id)
-  const pic = group ? domainVisuals[group.icon] : undefined
-  const style = pic
-    ? ({ '--iq-img': `url("${absolute(pic.src)}")`, '--iq-img-sm': `url("${absolute(pic.srcSm)}")`, '--iq-pos': pic.pos } as CSSProperties)
-    : undefined
+  // every topic article opens on the same picture: a library giving onto arches and the Acropolis
+  const style = { '--iq-img': `url("${absolute(HERO.lg)}")`, '--iq-img-sm': `url("${absolute(HERO.sm)}")`, '--iq-pos': HERO.pos } as CSSProperties
   return (
     <header className="iq-hero" style={style}>
       <div className="iq-hero-top">

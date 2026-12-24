@@ -26745,3 +26745,21 @@ html {
     height: 36px;
   }
 }
+
+/* topic hero: the picture stays clear on the right, the text side stays dark enough to read */
+.iq-hero {
+  background:
+    linear-gradient(90deg, rgba(8, 13, 10, 0.96) 0%, rgba(8, 13, 10, 0.86) 30%, rgba(8, 13, 10, 0.4) 56%, rgba(8, 13, 10, 0.06) 80%),
+    linear-gradient(0deg, rgba(8, 13, 10, 0.6) 0%, rgba(8, 13, 10, 0) 40%),
+    var(--iq-img) var(--iq-pos, 58% 55%) / cover no-repeat,
+    #0b110e;
+}
+
+@media (max-width: 760px) {
+  .iq-hero {
+    background:
+      linear-gradient(180deg, rgba(8, 13, 10, 0.35) 0%, rgba(8, 13, 10, 0.9) 46%, rgba(8, 13, 10, 0.98) 100%),
+      var(--iq-img-sm) 55% 40% / cover no-repeat,
+      #0b110e;
+  }
+}
