@@ -1,10 +1,11 @@
 import { createContext, use, useContext, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { absolute } from './assetUrl'
 import { findChallenge } from './challenges'
 import { god, iq, pf, qs, t } from './copy'
 import { domainVisuals } from './domainVisuals'
 import { glossary } from './glossary'
-import { GROUPS, inquiryFor, sectionsOf } from './inquiry'
+import { inquiryFor, sectionsOf } from './inquiry'
 import type { ArgumentEntry, Block, Chapter, ConceptEntry, ExperimentEntry, Inquiry, Moment, ObjectionEntry, OpenDebate, PositionEntry, SectionId, Source, StudyEntry, ThinkerEntry } from './inquiry/types'
 import { Medallion } from './Library'
 import { findPhilosopher } from './libraryData'
@@ -25,16 +26,26 @@ import type { Lang, Text } from './types'
  * sections it has material for.
  */
 
-type Ctx = { inquiry: Inquiry; question: Question; lang: Lang; numbers: Map<string, number>; solved: string[] }
+type Ctx = { inquiry: Inquiry; question: Question; lang: Lang; numbers: Map<string, number>; solved: string[]; order: SectionId[] }
 const InquiryCtx = createContext<Ctx | null>(null)
 const useCtx = () => useContext(InquiryCtx)!
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
+/**
+ * The article shows one part (section) at a time; the others stay in the page, hidden,
+ * so every link into them still works: this opens the part that holds an element.
+ */
+let openPartOf: ((el: HTMLElement) => void) | null = null
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV']
+const roman = (n: number) => ROMAN[n - 1] ?? String(n)
+
 /** Scroll to an element of this page and move focus there, without changing the route. */
 function jump(id: string) {
   const el = document.getElementById(id)
   if (!el) return
+  openPartOf?.(el)
   el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' })
   const focusable = el.matches('h2, h3, li, article, section') ? el : el.querySelector<HTMLElement>('h2, h3')
   if (focusable) {
@@ -232,7 +243,8 @@ const BANDS: Partial<Record<SectionId, string>> = {
 
 /** One section of the article, with its own visual treatment. */
 function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const { lang } = useCtx()
+  const { lang, order } = useCtx()
+  const n = order.indexOf(id) + 1
   const lede = iq.ledes[id]
   const band = BANDS[id]
   return (
@@ -244,6 +256,12 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
       style={band ? ({ '--iq-band': `url("${absolute(band)}")` } as CSSProperties) : undefined}
     >
       <header className="iq-sec-head">
+        {n > 0 && (
+          <p className="iq-sec-kicker">
+            <span>{t(lang, iq.part).replace('{n}', roman(n))}</span>
+            <span className="iq-sec-kicker-rule" aria-hidden="true" />
+          </p>
+        )}
         <h2 id={`iq-${id}-h`}>
           {t(lang, iq.sections[id])}
           <span className="iq-sec-orn" aria-hidden="true" />
@@ -306,8 +324,6 @@ function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'targ
     </svg>
   )
 }
-
-const GROUP_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = { debate: 'scales', people: 'columns', more: 'scroll' }
 
 // ───────────────────────────────────────── B. history — interactive timeline
 
@@ -1252,7 +1268,6 @@ const domIdOf = (target: string) => `iq-${target}`
 
 function TopicMap({ targets, active, lang }: { targets: Target[]; active: string; lang: Lang }) {
   const [open, setOpen] = useState(false)
-  const groups = GROUPS.map((g) => ({ ...g, items: targets.filter((x) => g.sections.includes(x.id as SectionId)) })).filter((g) => g.items.length)
   const activeSection = targets.find((x) => x.id === active || x.sub?.some((s) => s.id === active))?.id
   const go = (id: string) => {
     setOpen(false)
@@ -1270,34 +1285,29 @@ function TopicMap({ targets, active, lang }: { targets: Target[]; active: string
           <Icon name="book" />
           {t(lang, iq.map)}
         </p>
-        {groups.map((g) => (
-          <div key={g.id} className="iq-map-group">
-            <p className="iq-map-group-title">
-              {GROUP_ICONS[g.id] && <Icon name={GROUP_ICONS[g.id]} />}
-              {t(lang, iq.groups[g.id])}
-            </p>
-            <ul>
-              {g.items.map((item) => (
-                <li key={item.id}>
-                  <button type="button" className={`iq-map-link${activeSection === item.id ? ' on' : ''}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => go(item.id)}>
-                    {t(lang, item.label)}
-                  </button>
-                  {item.sub && activeSection === item.id && (
-                    <ul className="iq-map-sub">
-                      {item.sub.map((s) => (
-                        <li key={s.id}>
-                          <button type="button" className={`iq-map-link sub${active === s.id ? ' on' : ''}`} aria-current={active === s.id ? 'location' : undefined} onClick={() => go(s.id)}>
-                            {t(lang, s.label)}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <ol className="iq-map-parts">
+          {targets.map((item, i) => (
+            <li key={item.id}>
+              <button type="button" className={`iq-map-link part${activeSection === item.id ? ' on' : ''}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => go(item.id)}>
+                <span className="iq-map-n" aria-hidden="true">
+                  {roman(i + 1)}
+                </span>
+                <span>{t(lang, item.label)}</span>
+              </button>
+              {item.sub && activeSection === item.id && (
+                <ul className="iq-map-sub">
+                  {item.sub.map((s) => (
+                    <li key={s.id}>
+                      <button type="button" className={`iq-map-link sub${active === s.id ? ' on' : ''}`} aria-current={active === s.id ? 'location' : undefined} onClick={() => go(s.id)}>
+                        {t(lang, s.label)}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </nav>
   )
@@ -1472,7 +1482,7 @@ function ShareButton({ lang }: { lang: Lang }) {
   )
 }
 
-function Hero({ crumbs }: { crumbs: ReactNode }) {
+function Hero({ crumbs, part, parts }: { crumbs: ReactNode; part: number; parts: number }) {
   const { inquiry, question, lang } = useCtx()
   const group = groupOf(question.id)
   const pic = group ? domainVisuals[group.icon] : undefined
@@ -1495,6 +1505,18 @@ function Hero({ crumbs }: { crumbs: ReactNode }) {
         <p className="iq-intro">
           <Inline text={inquiry.intro} />
         </p>
+        {parts > 1 && (
+          <div className="iq-place">
+            <Icon name="book" />
+            <span className="iq-place-label">{t(lang, iq.place)}</span>
+            <span className="iq-place-bar" aria-hidden="true">
+              <span style={{ width: `${(part / parts) * 100}%` }} />
+            </span>
+            <span className="iq-place-n">
+              {part} / {parts}
+            </span>
+          </div>
+        )}
       </div>
     </header>
   )
@@ -1539,16 +1561,31 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
   const store = useProgressStore()
   const sections = sectionsOf(inquiry)
   const targets = targetsOf(inquiry, sections)
-  const ids = targets.flatMap((x) => [x.id, ...(x.sub?.map((s) => s.id) ?? [])])
-  const active = useActive(ids)
-  const activeSection = (targets.find((x) => x.id === active || x.sub?.some((s) => s.id === active))?.id ?? 'overview') as SectionId
+  // open at the part the reader last reached (a place, not a score)
+  const [part, setPart] = useState(() => Math.max(0, sections.indexOf(store?.progress.reading?.[`topic:${question.id}`] as SectionId)))
+  const current = targets[part] ?? targets[0]
+  const active = useActive(current ? [current.id, ...(current.sub?.map((s) => s.id) ?? [])] : [])
+  const activeSection = (current?.id ?? 'overview') as SectionId
+  useEffect(() => {
+    openPartOf = (el) => {
+      const host = el.closest<HTMLElement>('[data-iq-part]')
+      if (host?.hidden) flushSync(() => setPart(Number(host.dataset.iqPart)))
+    }
+    return () => {
+      openPartOf = null
+    }
+  }, [])
+  const goPart = (i: number) => {
+    const id = sections[i]
+    if (id) jump(`iq-${id}`)
+  }
   // numbered in the order the bibliography shows them: primary, secondary, further reading
   const ordered = [...inquiry.sources.filter((s) => s.kind === 'primary' && !s.further), ...inquiry.sources.filter((s) => s.kind === 'secondary' && !s.further), ...inquiry.sources.filter((s) => s.further)]
   const numbers = new Map(ordered.map((s, i) => [s.id, i + 1]))
   const setProgress = store?.setProgress
   // remember where the reader is, so “continue reading” can return here (a place, not a score)
   useEffect(() => {
-    if (setProgress && activeSection !== 'overview') setProgress((p) => withReading(p, `topic:${question.id}`, activeSection))
+    if (setProgress) setProgress((p) => withReading(p, `topic:${question.id}`, activeSection))
   }, [activeSection, question.id, setProgress])
   const view: Record<SectionId, () => ReactNode> = {
     overview: () => <Overview />,
@@ -1564,21 +1601,52 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
     sources: () => <Sources />,
   }
   return (
-    <InquiryCtx value={{ inquiry, question, lang, numbers, solved }}>
+    <InquiryCtx value={{ inquiry, question, lang, numbers, solved, order: sections }}>
       <article className={`iq${inquiry.researched ? ' researched' : ''}`}>
-        <Hero crumbs={crumbs} />
+        <Hero crumbs={crumbs} part={part + 1} parts={sections.length} />
         <div className="iq-layout">
           <TopicMap targets={targets} active={active} lang={lang} />
           <div className="iq-main">
-            {!inquiry.researched && inquiry.gaps && (
+            {!inquiry.researched && inquiry.gaps && part === 0 && (
               <aside className="iq-note caution iq-gaps">
                 <p className="iq-note-title">{t(lang, iq.gaps)}</p>
                 <p>{t(lang, inquiry.gaps)}</p>
               </aside>
             )}
-            {sections.map((id) => (
-              <div key={id}>{view[id]()}</div>
+            {sections.map((id, i) => (
+              <div key={id} data-iq-part={i} hidden={i !== part}>
+                {view[id]()}
+              </div>
             ))}
+            {sections.length > 1 && (
+              <nav className="iq-pager" aria-label={t(lang, iq.pager)}>
+                {part > 0 ? (
+                  <button type="button" className="iq-pager-btn prev" onClick={() => goPart(part - 1)}>
+                    <span className="iq-pager-dir">
+                      <span aria-hidden="true">← </span>
+                      {t(lang, iq.prevPart)}
+                    </span>
+                    <span className="iq-pager-name">{t(lang, iq.sections[sections[part - 1]])}</span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <span className="iq-pager-n">
+                  {roman(part + 1)} / {roman(sections.length)}
+                </span>
+                {part < sections.length - 1 ? (
+                  <button type="button" className="iq-pager-btn next" onClick={() => goPart(part + 1)}>
+                    <span className="iq-pager-dir">
+                      {t(lang, iq.nextPart)}
+                      <span aria-hidden="true"> →</span>
+                    </span>
+                    <span className="iq-pager-name">{t(lang, iq.sections[sections[part + 1]])}</span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+              </nav>
+            )}
           </div>
           <Panel activeSection={activeSection} />
         </div>

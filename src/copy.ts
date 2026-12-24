@@ -507,6 +507,11 @@ export const iq = {
   people: { az: 'Əlaqəli filosoflar', en: 'Related philosophers' },
   reading: { az: 'Seçilmiş oxu', en: 'Selected reading' },
   allSources: { az: 'Bütün mənbələr', en: 'All sources' },
+  part: { az: '{n} bölmə', en: 'Part {n}' },
+  place: { az: 'Oxuduğun yer', en: 'Where you are' },
+  prevPart: { az: 'Əvvəlki bölmə', en: 'Previous part' },
+  nextPart: { az: 'Növbəti bölmə', en: 'Next part' },
+  pager: { az: 'Bölmələr arasında keçid', en: 'Move between parts' },
   context: { az: 'Oxu konteksti', en: 'Reading context' },
   contexts: {
     overview: { az: 'Əvvəlcə sualın dəqiq nəyi soruşduğunu ayırd et: hansı anlayışlar mübahisəlidir, hansı fərziyyələr çox vaxt deyilmədən qəbul olunur, və hansı hissə empirik, hansı hissə konseptual sualdır?', en: 'First make out exactly what the question asks: which concepts are disputed, which assumptions are usually made without saying, and which part is empirical, which conceptual?' },

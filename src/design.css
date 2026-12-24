@@ -26240,3 +26240,309 @@ button.dc-trail-mark:hover {
 .scene.reader .scene-title:focus {
   outline: none;
 }
+
+/* ── Phones: real-device behaviour and the narrowest screens ───────────────────────────── */
+
+/* iOS enlarges text in landscape and Android may "boost" it; keep the sizes we set */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* iOS Safari zooms the whole page when a field under 16px gets focus, and stays zoomed */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* phones with a large text or display-size setting report 320–420 css px */
+@media (max-width: 420px) {
+  /* compare pages: the picker wraps instead of running off the screen */
+  .cmp-add {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .cmp-add select {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* thought experiments: one card per row, so titles and teasers are not cut */
+  .ex-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* argument / position pages: the badge sits above the title, giving it the full width */
+  .detail .detail-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  /* home: "Your journey" and its label share a line only when they fit */
+  .dash-card-top {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  /* challenge list: a smaller medallion leaves room for the question */
+  .ch-stage {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .ch-row-art {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-width: 380px) {
+  /* philosophers: the five periods fit on one line */
+  .atlas-controls .atlas-periods button {
+    padding: 0 5px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ── Topic page: one part at a time ─────────────────────────────────────────────────────── */
+
+/* the visible part never draws the divider that separated stacked parts */
+.iq-main > div[data-iq-part] > .iq-sec {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* "I BÖLMƏ ───" above the part's title */
+.iq-sec-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.iq-sec-kicker-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(214, 173, 102, 0.55), rgba(214, 173, 102, 0.1));
+}
+
+/* the map: a numbered list of the parts */
+.iq-map-parts {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.iq-map-link.part {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: baseline;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  text-align: left;
+}
+
+.iq-map-n {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.iq-map-link.part.on {
+  border-left: 0;
+  background: linear-gradient(90deg, rgba(150, 112, 52, 0.62), rgba(120, 88, 40, 0.45));
+  box-shadow: inset 0 0 0 1px rgba(232, 199, 126, 0.35);
+  color: #fbf0d6;
+}
+
+.iq-map-link.part.on .iq-map-n {
+  color: #f3d793;
+}
+
+.iq-map-parts .iq-map-sub {
+  margin: 4px 0 8px 30px !important;
+}
+
+/* where the reader is, in the hero */
+.iq-place {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 440px;
+  margin-top: 18px;
+  color: #d9ccb0;
+  font-size: 0.9rem;
+}
+
+.iq-place .iq-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--gold);
+}
+
+.iq-place-label {
+  flex: none;
+}
+
+.iq-place-bar {
+  flex: 1;
+  min-width: 60px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.iq-place-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f2d18b, #c99a4f);
+  transition: width 0.3s ease;
+}
+
+.iq-place-n {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: #f2e6cc;
+}
+
+/* previous / next part */
+.iq-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px solid var(--iq-line);
+}
+
+.iq-pager-btn {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1px solid rgba(214, 173, 102, 0.3);
+  border-radius: 14px;
+  background: rgba(18, 26, 21, 0.7);
+  color: #efe3c8;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.iq-pager-btn.next {
+  justify-self: end;
+  text-align: right;
+}
+
+.iq-pager-btn:hover {
+  border-color: rgba(232, 199, 126, 0.65);
+  background: rgba(26, 36, 30, 0.9);
+}
+
+.iq-pager-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.iq-pager-dir {
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.iq-pager-name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.iq-pager-n {
+  color: var(--iq-dim);
+  font-family: var(--serif);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 560px) {
+  .iq-pager {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .iq-pager-n {
+    display: none;
+  }
+
+  .iq-pager-btn {
+    padding: 12px 14px;
+  }
+
+  .iq-pager-name {
+    font-size: 1.05rem;
+  }
+
+  .iq-place {
+    max-width: none;
+  }
+}
+
+/* phones: diagrams switch to a stacked layout drawn for the narrow page, so nothing scrolls sideways */
+@media (max-width: 560px) {
+  .sp-diagram {
+    overflow-x: visible;
+  }
+
+  .sp-diagram .dg {
+    min-width: 0;
+    padding: 6px;
+  }
+}
+
+/* focus mode only moves the sidebar aside; phones have no sidebar, so the button would do nothing */
+@media (max-width: 900px) {
+  .focus-btn {
+    display: none;
+  }
+
+  /* topic parts: land below the sticky top bar and the collapsed topic map */
+  .iq-main > div[data-iq-part] > .iq-sec {
+    scroll-margin-top: 168px;
+  }
+}
+
+.iq-pager-dir {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .iq-pager {
+    margin-top: 20px;
+  }
+
+  .iq-pager-dir {
+    letter-spacing: 0.1em;
+  }
+}

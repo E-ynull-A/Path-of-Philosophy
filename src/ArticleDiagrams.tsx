@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useSyncExternalStore, type ReactNode } from 'react'
 import type { DiagramName } from './articles/types'
 import type { Lang, Text } from './types'
 
@@ -280,7 +280,229 @@ const diagrams: Record<DiagramName, (props: { lang: Lang }) => ReactNode> = {
   'god-arguments': GodArguments,
 }
 
+// ───────────────────────── phone layouts: the same words, stacked to fit a narrow page
+
+function StoicPartsN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  return (
+    <Frame w={340} h={410} title={L('Stoik fəlsəfənin üç hissəsi: yumurta bənzətməsi', 'The three parts of Stoic philosophy: the egg image')}>
+      <ellipse cx={170} cy={125} rx={120} ry={105} className="dg-shell" />
+      <ellipse cx={170} cy={133} rx={86} ry={74} className="dg-white" />
+      <ellipse cx={170} cy={141} rx={46} ry={42} className="dg-yolk" />
+      <Label x={170} y={141} text={L('Fizika', 'Physics')} weight={700} />
+      <Label x={170} y={80} text={L('Etika', 'Ethics')} weight={700} />
+      <Label x={170} y={38} text={L('Məntiq', 'Logic')} weight={700} />
+      <Label x={20} y={268} anchor="start" max={44} text={L('Məntiq — qoruyan qabıq: düzgün düşünmə və bilik', 'Logic — the protecting shell: sound reasoning and knowledge')} />
+      <Label x={20} y={320} anchor="start" max={44} text={L('Etika — fəzilət və təbiətlə ahəngdə yaşamaq', 'Ethics — virtue and living in agreement with nature')} />
+      <Label x={20} y={372} anchor="start" max={44} text={L('Fizika — ən dərin qat: kosmos, logos, tale', 'Physics — the innermost part: cosmos, logos, fate')} />
+    </Frame>
+  )
+}
+
+function UtilityN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  const ys = [76, 158, 240, 322]
+  return (
+    <Frame w={340} h={470} title={L('Klassik utilitarizmin əsas addımları', 'The basic steps of classical utilitarianism')}>
+      <Label x={170} y={32} max={44} size={12} className="dg-sub" text={L('Meyar, qərar alqoritmi deyil: Bentham, Mill və Sidgwick prinsipi doğruluq meyarı sayırdılar', 'A criterion, not a recipe: Bentham, Mill and Sidgwick treated the principle as a criterion of rightness')} />
+      <Box x={20} y={ys[0]} w={300} h={64} title={L('Mümkün hərəkətlər', 'Possible actions')} sub={L('A, B, C…', 'A, B, C…')} />
+      <Box x={20} y={ys[1]} w={300} h={64} title={L('Hər kəs üçün nəticələr', 'Consequences for everyone')} sub={L('hamı bərabər sayılır', 'everyone counts equally')} />
+      <Box x={20} y={ys[2]} w={300} h={64} title={L('Xalis rifah', 'Net welfare')} sub={L('həzz − ağrı (Bentham)', 'pleasure − pain (Bentham)')} />
+      <Box x={20} y={ys[3]} w={300} h={64} title={L('Ən yaxşısını seç', 'Choose the best')} strong />
+      {ys.slice(0, 3).map((y) => (
+        <Arrow key={y} x1={170} y1={y + 65} x2={170} y2={y + 80} />
+      ))}
+      <Label x={170} y={425} max={44} size={12} className="dg-sub" text={L('Benthamın ölçüləri: intensivlik, müddət, əminlik, yaxınlıq, məhsuldarlıq, saflıq, əhatə', 'Bentham’s dimensions: intensity, duration, certainty, proximity, fecundity, purity, extent')} />
+    </Frame>
+  )
+}
+
+function KantFormulasN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  return (
+    <Frame w={340} h={460} title={L('Kateqorik imperativin formulları', 'Formulations of the categorical imperative')}>
+      <Box x={60} y={10} w={220} h={70} title={L('Kateqorik imperativ', 'Categorical imperative')} sub={L('şərtsiz əmr', 'an unconditional command')} strong />
+      <line x1={12} y1={45} x2={58} y2={45} className="dg-line thin" />
+      <line x1={12} y1={45} x2={12} y2={412} className="dg-line thin" />
+      {[100, 190, 280, 370].map((y) => (
+        <line key={y} x1={12} y1={y + 38} x2={24} y2={y + 38} className="dg-line thin" />
+      ))}
+      <Box x={24} y={100} w={306} h={76} title={L('Universal qanun', 'Universal law')} sub={L('maksimini ümumi qanun kimi istəyə bilərsənmi?', 'could you will your maxim as a universal law?')} />
+      <Box x={24} y={190} w={306} h={76} title={L('İnsanlıq', 'Humanity')} sub={L('insanı heç vaxt sadəcə vasitə kimi işlətmə', 'never treat humanity merely as a means')} />
+      <Box x={24} y={280} w={306} h={76} title={L('Muxtariyyət', 'Autonomy')} sub={L('ümumi qanunun qanunvericisi kimi hərəkət et', 'act as a legislator of universal law')} />
+      <Box x={24} y={370} w={306} h={76} title={L('Məqsədlər səltənəti', 'Kingdom of ends')} sub={L('hər ağıllı iradə ideal birliyin üzvüdür', 'each rational will a member of an ideal community')} />
+    </Frame>
+  )
+}
+
+function ExistenceN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  return (
+    <Frame w={340} h={400} title={L('Varlıq mahiyyətdən əvvəl gəlir', 'Existence precedes essence')}>
+      <Box x={30} y={10} w={280} h={70} title={L('Varlıq', 'Existence')} sub={L('əvvəlcə varsan', 'first you exist')} />
+      <Arrow x1={170} y1={82} x2={170} y2={104} />
+      <Box x={30} y={107} w={280} h={100} title={L('Seçimlər', 'Choices')} sub={L('faktiklik (verilənlər) daxilində transsendensiya (aşma)', 'transcendence (going beyond) within facticity (the given)')} strong />
+      <Arrow x1={170} y1={209} x2={170} y2={231} />
+      <Box x={30} y={234} w={280} h={76} title={L('“Mahiyyət”', '“Essence”')} sub={L('kim olduğun — hazır deyil, qurulur', 'who you are — not given, made')} />
+      <Label x={170} y={355} max={44} size={12} className="dg-sub" text={L('Azadlıq → məsuliyyət və narahatlıq; azadlığı və ya faktikliyi inkar etmək — “pis niyyət”', 'Freedom → responsibility and anxiety; denying freedom or facticity is “bad faith”')} />
+    </Frame>
+  )
+}
+
+function MeanN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  return (
+    <Frame w={340} h={250} title={L('Orta yol: fəzilət iki ifrat arasında', 'The mean: virtue between two extremes')}>
+      <line x1={20} y1={90} x2={320} y2={90} className="dg-line" />
+      <circle cx={52} cy={90} r={7} className="dg-dot" />
+      <circle cx={170} cy={90} r={11} className="dg-dot strong" />
+      <circle cx={288} cy={90} r={7} className="dg-dot" />
+      <Label x={52} y={52} max={12} size={12} text={L('Çatışmazlıq', 'Deficiency')} weight={600} />
+      <Label x={52} y={126} max={12} size={12} text={L('qorxaqlıq', 'cowardice')} />
+      <Label x={170} y={52} max={12} size={12.5} text={L('Fəzilət (orta)', 'Virtue (the mean)')} weight={700} />
+      <Label x={170} y={128} max={12} size={12.5} text={L('cəsarət', 'courage')} weight={600} />
+      <Label x={288} y={52} max={12} size={12} text={L('Artıqlıq', 'Excess')} weight={600} />
+      <Label x={288} y={130} max={10} size={12} text={L('hədsiz cəsarət', 'rashness')} />
+      <Label x={170} y={205} max={44} size={12} className="dg-sub" text={L('Orta riyazi orta deyil, “bizə nisbətən” orta-dır və onu praktik müdriklik (phronesis) tapır', 'The mean is not an arithmetic midpoint but a mean “relative to us”, found by practical wisdom (phronesis)')} />
+    </Frame>
+  )
+}
+
+function FourTruthsN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  const path = [
+    L('doğru baxış', 'right view'),
+    L('doğru niyyət', 'right resolve'),
+    L('doğru söz', 'right speech'),
+    L('doğru əməl', 'right action'),
+    L('doğru dolanışıq', 'right livelihood'),
+    L('doğru səy', 'right effort'),
+    L('doğru diqqət', 'right mindfulness'),
+    L('doğru cəmlənmə', 'right concentration'),
+  ]
+  const ys = [10, 80, 150, 220]
+  const cy = 400
+  return (
+    <Frame w={340} h={520} title={L('Dörd nəcib həqiqət və səkkizqat yol', 'The four noble truths and the eightfold path')}>
+      <Box x={20} y={ys[0]} w={300} h={54} title={L('1. Əziyyət var', '1. There is suffering')} sub="dukkha" />
+      <Box x={20} y={ys[1]} w={300} h={54} title={L('2. Onun mənşəyi', '2. Its origin')} sub={L('istək, yapışma', 'craving, clinging')} />
+      <Box x={20} y={ys[2]} w={300} h={54} title={L('3. Sona çatması', '3. Its cessation')} sub="nirvana" />
+      <Box x={20} y={ys[3]} w={300} h={54} title={L('4. Yol', '4. The path')} sub={L('orta yol', 'the middle way')} strong />
+      {ys.slice(0, 3).map((y) => (
+        <Arrow key={y} x1={170} y1={y + 55} x2={170} y2={y + 68} />
+      ))}
+      <line x1={170} y1={275} x2={170} y2={cy - 70} className="dg-line thin" strokeDasharray="3 4" />
+      <circle cx={170} cy={cy} r={64} className="dg-wheel" />
+      <circle cx={170} cy={cy} r={11} className="dg-dot strong" />
+      {path.map((label, i) => {
+        const a = (i / 8) * Math.PI * 2 - Math.PI / 2
+        const x = 170 + Math.cos(a) * 64
+        const y = cy + Math.sin(a) * 64
+        const lx = 170 + Math.cos(a) * 86
+        const ly = cy + Math.sin(a) * 84
+        return (
+          <g key={i}>
+            <line x1={170} y1={cy} x2={x} y2={y} className="dg-line thin" />
+            <Label x={lx} y={ly} text={label} max={11} size={11} anchor={Math.abs(Math.cos(a)) < 0.2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end'} />
+          </g>
+        )
+      })}
+    </Frame>
+  )
+}
+
+function ReasonExperienceN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  return (
+    <Frame w={340} h={410} title={L('Rasionalizm və empirizm', 'Rationalism and empiricism')}>
+      <Box x={20} y={10} w={300} h={84} title={L('Rasionalizm', 'Rationalism')} sub={L('bəzi biliklər intuisiya və deduksiya ilə, ya da fitri olaraq əldə edilir', 'some knowledge comes by intuition and deduction, or is innate')} />
+      <Label x={170} y={110} max={44} size={11.5} className="dg-sub" text={L('Dekart, Spinoza, Leybnis', 'Descartes, Spinoza, Leibniz')} />
+      <Label x={170} y={140} max={44} size={12} className="dg-sub" text={L('eyni sahə üzrə toqquşurlar', 'they clash only over the same subject area')} />
+      <line x1={40} y1={124} x2={300} y2={124} className="dg-line thin" strokeDasharray="4 4" />
+      <Box x={20} y={158} w={300} h={76} title={L('Empirizm', 'Empiricism')} sub={L('bilik və anlayışların yeganə mənbəyi təcrübədir', 'experience is the only source of knowledge and concepts')} />
+      <Label x={170} y={250} max={44} size={11.5} className="dg-sub" text={L('Lokk, Yum, Rid', 'Locke, Hume, Reid')} />
+      <Box x={20} y={276} w={300} h={110} title={L('Yumun “çəngəli”', 'Hume’s “fork”')} sub={L('ideyalar arası münasibətlər (riyaziyyat) ↔ fakt məsələləri (təcrübə)', 'relations of ideas (mathematics) ↔ matters of fact (experience)')} strong />
+    </Frame>
+  )
+}
+
+function VeilN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  return (
+    <Frame w={340} h={400} title={L('İlkin vəziyyət və cəhalət pərdəsi', 'The original position and the veil of ignorance')}>
+      <Box x={20} y={10} w={300} h={96} title={L('Pərdənin arxasında bilinmir', 'Unknown behind the veil')} sub={L('sinif, var-dövlət, irq, cins, istedad, öz həyat məqsədi', 'class, wealth, race, gender, talents, one’s own idea of the good')} />
+      <rect x={20} y={118} width={300} height={12} rx={4} className="dg-veil" />
+      <Arrow x1={170} y1={132} x2={170} y2={156} />
+      <Box x={20} y={160} w={300} h={56} title={L('1. Bərabər əsas azadlıqlar', '1. Equal basic liberties')} />
+      <Box x={20} y={226} w={300} h={56} title={L('2a. Ədalətli imkan bərabərliyi', '2a. Fair equality of opportunity')} />
+      <Box x={20} y={292} w={300} h={96} title={L('2b. Fərq prinsipi: bərabərsizlik ən az imkanlıya ən çox fayda verməlidir', '2b. Difference principle: inequalities must benefit the least advantaged most')} strong max={34} />
+    </Frame>
+  )
+}
+
+function TransmissionN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  return (
+    <Frame w={340} h={410} title={L('Yunan fəlsəfəsinin ərəb dilində davamı və ötürülməsi', 'Greek philosophy continued in Arabic and passed on')}>
+      <Box x={40} y={10} w={260} h={64} title={L('Aristotel, Platon', 'Aristotle, Plato')} sub={L('yunan mətnləri', 'Greek texts')} />
+      <Arrow x1={170} y1={76} x2={170} y2={94} />
+      <Box x={40} y={97} w={260} h={64} title={L('Fərabi', 'al-Farabi')} sub={L('“ikinci müəllim”, Bağdad', '“second master”, Baghdad')} />
+      <Arrow x1={170} y1={163} x2={170} y2={181} />
+      <Box x={40} y={184} w={260} h={64} title={L('İbn Sina', 'Ibn Sina')} sub={L('Buxara — İsfahan — Həmədan', 'Bukhara — Isfahan — Hamadan')} strong />
+      <Arrow x1={150} y1={250} x2={62} y2={290} />
+      <Arrow x1={170} y1={250} x2={170} y2={290} />
+      <Arrow x1={190} y1={250} x2={278} y2={290} />
+      <Box x={8} y={294} w={104} h={104} title={L('Bəhmənyar', 'Bahmanyar')} sub={L('tələbəsi; Kitab ət-Təhsil', 'student; Kitab al-Tahsil')} />
+      <Box x={118} y={294} w={104} h={104} title={L('Tusi', 'al-Tusi')} sub={L('əl-İşarat şərhi', 'commentary on al-Isharat')} />
+      <Box x={228} y={294} w={104} h={104} title={L('Latın Qərbi', 'The Latin West')} sub={L('XII əsrdən tərcümələr', 'translations from the 12th c.')} />
+    </Frame>
+  )
+}
+
+function GodArgumentsN({ lang }: { lang: Lang }) {
+  const L = (az: string, en: string) => tr(lang, { az, en })
+  const args = [80, 148, 216]
+  return (
+    <Frame w={340} h={500} title={L('Din fəlsəfəsində əsas mübahisə xəritəsi', 'A map of the main debates in philosophy of religion')}>
+      <Box x={80} y={10} w={180} h={50} title={L('Tanrı varmı?', 'Does God exist?')} strong />
+      <line x1={80} y1={35} x2={12} y2={35} className="dg-line thin" />
+      <line x1={12} y1={35} x2={12} y2={args[2] + 30} className="dg-line thin" />
+      {args.map((y) => (
+        <line key={y} x1={12} y1={y + 30} x2={24} y2={y + 30} className="dg-line thin" />
+      ))}
+      <Box x={24} y={args[0]} w={306} h={60} title={L('Ontoloji', 'Ontological')} sub={L('Anselm, Dekart, Leybnis', 'Anselm, Descartes, Leibniz')} />
+      <Box x={24} y={args[1]} w={306} h={60} title={L('Kosmoloji', 'Cosmological')} sub={L('İbn Sina, Qəzali, Akvinalı Foma', 'Ibn Sina, al-Ghazali, Aquinas')} />
+      <Box x={24} y={args[2]} w={306} h={60} title={L('Teleoloji', 'Teleological')} sub={L('nizam və dizayn', 'order and design')} />
+      <Box x={10} y={300} w={320} h={60} title={L('Şər problemi', 'Problem of evil')} sub={L('məntiqi və sübut əsaslı formalar', 'logical and evidential forms')} />
+      <Box x={10} y={368} w={320} h={60} title={L('İman və ağıl', 'Faith and reason')} sub={L('fideizm, “islah olunmuş” epistemologiya', 'fideism, reformed epistemology')} />
+      <Box x={10} y={436} w={320} h={60} title={L('Paskalın mərcı', 'Pascal’s wager')} sub={L('sübut yox, qərar arqumenti', 'a decision argument, not a proof')} />
+    </Frame>
+  )
+}
+
+const narrowDiagrams: Record<DiagramName, (props: { lang: Lang }) => ReactNode> = {
+  'stoic-parts': StoicPartsN,
+  utility: UtilityN,
+  'kant-formulas': KantFormulasN,
+  existence: ExistenceN,
+  mean: MeanN,
+  'four-truths': FourTruthsN,
+  'reason-experience': ReasonExperienceN,
+  veil: VeilN,
+  transmission: TransmissionN,
+  'god-arguments': GodArgumentsN,
+}
+
+const NARROW = '(max-width: 560px)'
+const subscribeNarrow = (cb: () => void) => {
+  const mq = window.matchMedia?.(NARROW)
+  mq?.addEventListener('change', cb)
+  return () => mq?.removeEventListener('change', cb)
+}
+const isNarrow = () => !!window.matchMedia?.(NARROW).matches
+
 export function Diagram({ name, lang }: { name: DiagramName; lang: Lang }) {
-  const D = diagrams[name]
+  const narrow = useSyncExternalStore(subscribeNarrow, isNarrow, () => false)
+  const D = (narrow ? narrowDiagrams : diagrams)[name]
   return <D lang={lang} />
 }
