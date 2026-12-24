@@ -38,6 +38,38 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(pre
  */
 let openPartOf: ((el: HTMLElement) => void) | null = null
 
+/** Whether the map and the research panel are open: a per-browser layout preference. */
+type SideUi = { map: boolean; panel: boolean }
+const SIDE_KEY = 'path-of-philosophy:iq-sides'
+function readSides(): SideUi {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SIDE_KEY) ?? '{}') as Partial<SideUi>
+    return { map: raw.map !== false, panel: raw.panel === true }
+  } catch {
+    return { map: true, panel: false }
+  }
+}
+function saveSides(ui: SideUi) {
+  try {
+    localStorage.setItem(SIDE_KEY, JSON.stringify(ui))
+  } catch {
+    /* private mode: the choice lasts for this page only */
+  }
+}
+
+/** A small chevron button that folds a side column away or back. */
+function SideToggle({ open, side, label, onClick }: { open: boolean; side: 'left' | 'right'; label: string; onClick: () => void }) {
+  // the chevron points the way the column will move
+  const left = side === 'left' ? open : !open
+  return (
+    <button type="button" className="iq-side-toggle" aria-expanded={open} aria-label={label} title={label} onClick={onClick}>
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path d={left ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6'} />
+      </svg>
+    </button>
+  )
+}
+
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV']
 const roman = (n: number) => ROMAN[n - 1] ?? String(n)
 
@@ -1266,7 +1298,7 @@ function targetsOf(inquiry: Inquiry, sections: SectionId[]): Target[] {
 
 const domIdOf = (target: string) => `iq-${target}`
 
-function TopicMap({ targets, active, lang }: { targets: Target[]; active: string; lang: Lang }) {
+function TopicMap({ targets, active, lang, mini, onToggle }: { targets: Target[]; active: string; lang: Lang; mini: boolean; onToggle: () => void }) {
   const [open, setOpen] = useState(false)
   const activeSection = targets.find((x) => x.id === active || x.sub?.some((s) => s.id === active))?.id
   const go = (id: string) => {
@@ -1281,20 +1313,29 @@ function TopicMap({ targets, active, lang }: { targets: Target[]; active: string
         <span aria-hidden="true">{open ? '▴' : '▾'}</span>
       </button>
       <div className="iq-map-body">
-        <p className="iq-map-title">
-          <Icon name="book" />
-          {t(lang, iq.map)}
-        </p>
+        <div className="iq-map-head">
+          <p className="iq-map-title">
+            <Icon name="book" />
+            <span className="iq-map-title-text">{t(lang, iq.map)}</span>
+          </p>
+          <SideToggle open={!mini} side="left" label={t(lang, mini ? iq.mapShow : iq.mapHide)} onClick={onToggle} />
+        </div>
         <ol className="iq-map-parts">
           {targets.map((item, i) => (
             <li key={item.id}>
-              <button type="button" className={`iq-map-link part${activeSection === item.id ? ' on' : ''}`} aria-current={activeSection === item.id ? 'location' : undefined} onClick={() => go(item.id)}>
+              <button
+                type="button"
+                className={`iq-map-link part${activeSection === item.id ? ' on' : ''}`}
+                aria-current={activeSection === item.id ? 'location' : undefined}
+                title={mini ? t(lang, item.label) : undefined}
+                onClick={() => go(item.id)}
+              >
                 <span className="iq-map-n" aria-hidden="true">
                   {roman(i + 1)}
                 </span>
-                <span>{t(lang, item.label)}</span>
+                <span className="iq-map-label">{t(lang, item.label)}</span>
               </button>
-              {item.sub && activeSection === item.id && (
+              {item.sub && activeSection === item.id && !mini && (
                 <ul className="iq-map-sub">
                   {item.sub.map((s) => (
                     <li key={s.id}>
@@ -1313,7 +1354,7 @@ function TopicMap({ targets, active, lang }: { targets: Target[]; active: string
   )
 }
 
-function Panel({ activeSection }: { activeSection: SectionId }) {
+function Panel({ activeSection, mini, onToggle }: { activeSection: SectionId; mini: boolean; onToggle: () => void }) {
   const { inquiry, question, lang, numbers } = useCtx()
   const concepts = (inquiry.concepts ?? []).slice(0, 6)
   const people = [...new Set((inquiry.thinkers ?? []).map((th) => th.person).filter((p): p is string => !!p))]
@@ -1324,8 +1365,36 @@ function Panel({ activeSection }: { activeSection: SectionId }) {
   const related = question.related.map((id) => findQuestion(id)).filter((q) => q !== undefined)
   const challenge = question.challenge ? findChallenge(question.challenge) : undefined
   const context = iq.contexts[activeSection]
+  if (mini) {
+    // folded: one small icon per box; any of them opens the panel
+    const boxes: [Parameters<typeof Icon>[0]['name'], Text, boolean][] = [
+      ['book', iq.summary, true],
+      ['target', iq.context, !!context],
+      ['layers', iq.keyConcepts, concepts.length > 0],
+      ['people', iq.people, people.length > 0],
+      ['quill', iq.reading, reading.length > 0],
+      ['link', iq.related, related.length > 0],
+      ['spark', iq.challenge, !!challenge],
+    ]
+    return (
+      <aside className="iq-panel mini" aria-label={t(lang, iq.panel)}>
+        <SideToggle open={false} side="right" label={t(lang, iq.panelShow)} onClick={onToggle} />
+        {boxes
+          .filter(([, , shown]) => shown)
+          .map(([icon, label]) => (
+            <button key={icon} type="button" className="iq-panel-icon" aria-label={`${t(lang, iq.panelShow)}: ${t(lang, label)}`} title={t(lang, label)} onClick={onToggle}>
+              <Icon name={icon} />
+            </button>
+          ))}
+      </aside>
+    )
+  }
   return (
     <aside className="iq-panel" aria-label={t(lang, iq.panel)}>
+      <div className="iq-panel-head">
+        <span>{t(lang, iq.panel)}</span>
+        <SideToggle open side="right" label={t(lang, iq.panelHide)} onClick={onToggle} />
+      </div>
       <section className="iq-box">
         <h2 className="iq-box-title">
           <Icon name="book" />
@@ -1563,6 +1632,13 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
   const targets = targetsOf(inquiry, sections)
   // open at the part the reader last reached (a place, not a score)
   const [part, setPart] = useState(() => Math.max(0, sections.indexOf(store?.progress.reading?.[`topic:${question.id}`] as SectionId)))
+  const [sides, setSides] = useState(readSides)
+  const toggleSide = (key: keyof SideUi) =>
+    setSides((ui) => {
+      const next = { ...ui, [key]: !ui[key] }
+      saveSides(next)
+      return next
+    })
   const current = targets[part] ?? targets[0]
   const active = useActive(current ? [current.id, ...(current.sub?.map((s) => s.id) ?? [])] : [])
   const activeSection = (current?.id ?? 'overview') as SectionId
@@ -1604,8 +1680,8 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
     <InquiryCtx value={{ inquiry, question, lang, numbers, solved, order: sections }}>
       <article className={`iq${inquiry.researched ? ' researched' : ''}`}>
         <Hero crumbs={crumbs} part={part + 1} parts={sections.length} />
-        <div className="iq-layout">
-          <TopicMap targets={targets} active={active} lang={lang} />
+        <div className={`iq-layout${sides.map ? '' : ' map-min'}${sides.panel ? '' : ' panel-min'}`}>
+          <TopicMap targets={targets} active={active} lang={lang} mini={!sides.map} onToggle={() => toggleSide('map')} />
           <div className="iq-main">
             {!inquiry.researched && inquiry.gaps && part === 0 && (
               <aside className="iq-note caution iq-gaps">
@@ -1648,7 +1724,7 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
               </nav>
             )}
           </div>
-          <Panel activeSection={activeSection} />
+          <Panel activeSection={activeSection} mini={!sides.panel} onToggle={() => toggleSide('panel')} />
         </div>
       </article>
     </InquiryCtx>

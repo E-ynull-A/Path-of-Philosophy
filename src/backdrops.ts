@@ -30,6 +30,7 @@ export type BackdropKey =
   | 'god'
   | 'timeline'
   | 'glossary'
+  | 'topic'
   | 'sina-story'
   | 'sina-experiments'
 
@@ -59,6 +60,8 @@ const pictures: Record<BackdropKey, Picture> = {
   god: { pos: '78% 45%', posSm: '70% 45%', glow: '74% 28%' },
   timeline: { pos: '55% 50%', posSm: '50% 50%', glow: '95% 22%' },
   glossary: { pos: '50% 55%', posSm: '50% 55%', glow: '72% 20%', bright: true },
+  // a library opening onto arches and the Acropolis at sunset (the topic article pages)
+  topic: { pos: '62% 40%', posSm: '55% 40%', glow: '80% 28%' },
 }
 
 export type BackdropSpec = Picture & { key: BackdropKey; treatment: Treatment; lg: string; sm: string }
@@ -110,7 +113,7 @@ export function backdropFor(route: Route): BackdropSpec | null {
     case 'learn':
       switch (route.tab) {
         case 'god':
-          return spec('god', 'band')
+          return spec('topic', 'band') // the God question is a topic article page too
         case 'reasoning':
           return spec('reasoning', 'band')
         case 'glossary':
@@ -121,6 +124,9 @@ export function backdropFor(route: Route): BackdropSpec | null {
         case 'schools':
           // the schools front page: a wide ancient landscape (the reference design), not the library
           return spec('questions', 'band')
+        case 'topics':
+          // one topic's article page gets the library-and-arches picture; the topics list keeps the Learn one
+          return spec(route.focus ? 'topic' : 'learn', 'band')
         default:
           return spec('learn', 'band')
       }
