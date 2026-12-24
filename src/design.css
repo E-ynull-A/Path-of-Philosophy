@@ -28072,3 +28072,78 @@ html {
     display: none;
   }
 }
+
+/* frame: a fixed picture around the page; clear at the left and right edges, dark behind the text */
+.bd-frame {
+  position: fixed;
+  inset: 0;
+  height: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.bd-frame .backdrop-img {
+  background-image: var(--bd-lg);
+  background-position: 50% 60%;
+  opacity: 0.95;
+  animation-name: bd-fade;
+}
+
+.bd-frame::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--bd-veil), 0.2) 0%,
+      rgba(var(--bd-veil), 0.5) 12%,
+      rgba(var(--bd-veil), 0.9) 24%,
+      rgba(var(--bd-veil), 0.95) 50%,
+      rgba(var(--bd-veil), 0.9) 76%,
+      rgba(var(--bd-veil), 0.5) 88%,
+      rgba(var(--bd-veil), 0.2) 100%
+    ),
+    linear-gradient(180deg, rgba(var(--bd-veil), 0.5) 0%, rgba(var(--bd-veil), 0) 16%, rgba(var(--bd-veil), 0) 78%, rgba(var(--bd-veil), 0.65) 100%);
+}
+
+.bd-frame::before {
+  background:
+    radial-gradient(18% 30% at 12% 74%, rgba(240, 190, 110, 0.16), transparent 70%),
+    radial-gradient(22% 36% at 88% 34%, rgba(240, 190, 110, 0.12), transparent 70%);
+}
+
+/* phones have no room at the sides: the picture stays very dim behind everything */
+@media (max-width: 900px) {
+  .bd-frame .backdrop-img {
+    background-image: var(--bd-sm);
+    background-position: var(--bd-pos-sm);
+    opacity: 0.3;
+  }
+
+  .bd-frame::after {
+    background: linear-gradient(180deg, rgba(var(--bd-veil), 0.6) 0%, rgba(var(--bd-veil), 0.4) 30%, rgba(var(--bd-veil), 0.75) 100%);
+  }
+}
+
+/* wide screens: the topic article keeps a reading width, so the picture shows at both sides */
+@media (min-width: 1400px) {
+  .iq {
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 901px) {
+  .bd-frame::after {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(var(--bd-veil), 0.15) 0%,
+        rgba(var(--bd-veil), 0.3) 18%,
+        rgba(var(--bd-veil), 0.86) 30%,
+        rgba(var(--bd-veil), 0.93) 50%,
+        rgba(var(--bd-veil), 0.86) 70%,
+        rgba(var(--bd-veil), 0.3) 84%,
+        rgba(var(--bd-veil), 0.15) 100%
+      ),
+      linear-gradient(180deg, rgba(var(--bd-veil), 0.5) 0%, rgba(var(--bd-veil), 0) 16%, rgba(var(--bd-veil), 0) 78%, rgba(var(--bd-veil), 0.65) 100%);
+  }
+}

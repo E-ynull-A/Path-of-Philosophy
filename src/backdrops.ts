@@ -11,6 +11,8 @@ import type { Route } from './router'
  *            pages, whose parchment surfaces stay in front
  *   ambient  a very dim, fixed picture behind the whole screen, for the story
  *            and the thought experiments, where the scenes carry their own images
+ *   frame    the whole screen, fixed: the picture shows at the left and right
+ *            edges and goes dark behind the text column (topic articles)
  *
  * The pictures are decorative (CSS backgrounds, hidden from assistive tech).
  * Each has a desktop file (<key>-lg.webp, full picture) and a phone file
@@ -34,7 +36,7 @@ export type BackdropKey =
   | 'sina-story'
   | 'sina-experiments'
 
-export type Treatment = 'band' | 'quiet' | 'ambient'
+export type Treatment = 'band' | 'quiet' | 'ambient' | 'frame'
 
 type Picture = {
   /** background-position on wide screens (the subject stays in view) */
@@ -113,7 +115,7 @@ export function backdropFor(route: Route): BackdropSpec | null {
     case 'learn':
       switch (route.tab) {
         case 'god':
-          return spec('topic', 'band') // the God question is a topic article page too
+          return spec('topic', 'frame') // the God question is a topic article page too
         case 'reasoning':
           return spec('reasoning', 'band')
         case 'glossary':
@@ -126,7 +128,7 @@ export function backdropFor(route: Route): BackdropSpec | null {
           return spec('questions', 'band')
         case 'topics':
           // one topic's article page gets the library-and-arches picture; the topics list keeps the Learn one
-          return spec(route.focus ? 'topic' : 'learn', 'band')
+          return route.focus ? spec('topic', 'frame') : spec('learn', 'band')
         default:
           return spec('learn', 'band')
       }
