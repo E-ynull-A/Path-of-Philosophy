@@ -19,6 +19,8 @@ import { href, type Route } from './router'
 import { scenes } from './story'
 import type { Lang, School } from './types'
 import { TopicPage, TopicsIndex } from './Topics'
+import { topicArtCredits } from './topicArt'
+import { absolute } from './assetUrl'
 
 // The reasoning lessons are loaded on demand (only needed in Learn → Reasoning).
 const ReasoningRoute = lazy(() => import('./Reasoning'))
@@ -232,6 +234,17 @@ function CreditsTab({ lang }: { lang: Lang }) {
             <CreditRow key={person.id} photo={personPhotos[person.id]} label={t(lang, person.name)} lang={lang} />
           ))}
       </ul>
+      <h3>{t(lang, lib.creditsTopics)}</h3>
+      {([['provided', lib.creditsProvidedMany], ['rendered', lib.creditsRendered]] as const).map(([kind, note]) => (
+        <figure key={kind} className="credit-strip">
+          <figcaption className="muted small">{t(lang, note)}</figcaption>
+          <div>
+            {topicArtCredits[kind].map((src) => (
+              <img key={src} src={absolute(src)} alt="" loading="lazy" decoding="async" />
+            ))}
+          </div>
+        </figure>
+      ))}
       <p className="muted small">{t(lang, lib.creditsDrawings)}</p>
     </div>
   )

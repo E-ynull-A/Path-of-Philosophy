@@ -5,7 +5,6 @@ import { findChallenge } from './challenges'
 import { gl, god, iq, pf, qs, t } from './copy'
 import { glossary } from './glossary'
 import { glossEntries } from './glossaryEntries'
-import { domainVisuals } from './domainVisuals'
 import { inquiryFor, sectionsOf } from './inquiry'
 import type { ArgumentEntry, Block, Chapter, ConceptEntry, ExperimentEntry, Inquiry, Moment, ObjectionEntry, OpenDebate, PositionEntry, SectionId, Source, StudyEntry, ThinkerEntry } from './inquiry/types'
 import { Medallion } from './Library'
@@ -18,6 +17,7 @@ import { Term } from './Rich'
 import { href } from './router'
 import { SaveButton } from './SaveButton'
 import { loadVotes } from './storage'
+import { artOf } from './topicArt'
 import { groupOf } from './topicsData'
 import type { Lang, Text } from './types'
 
@@ -41,6 +41,17 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(pre
 let openPartOf: ((el: HTMLElement) => void) | null = null
 /** The overview shows one chapter at a time, in the same way. */
 let openChapterOf: ((el: HTMLElement) => void) | null = null
+
+/** The timeline and the arguments show one entry at a time; these put a given entry on show. */
+const pickers: Partial<Record<SectionId, (id: string) => void>> = {}
+function usePicker(section: SectionId, pick: (id: string) => void) {
+  useEffect(() => {
+    pickers[section] = (id) => flushSync(() => pick(id))
+    return () => {
+      delete pickers[section]
+    }
+  }, [section, pick])
+}
 
 /** Whether the map and the research panel are open: a per-browser layout preference. */
 type SideUi = { map: boolean; panel: boolean }
@@ -267,30 +278,37 @@ function Blocks({ blocks }: { blocks: Block[] }) {
 
 const filled = (text: Text | undefined, lang: Lang) => !!text && t(lang, text).trim().length > 0
 
-/** Low-contrast strips behind some section headings — cut from existing project backgrounds (960×260, ~6–50 KB). */
-const BANDS: Partial<Record<SectionId, string>> = {
-  history: 'images/inquiry-bands/questions.webp',
-  arguments: 'images/inquiry-bands/glossary.webp',
-  debates: 'images/inquiry-bands/journey.webp',
-  thinkers: 'images/inquiry-bands/timeline.webp',
-  experiments: 'images/inquiry-bands/experiments.webp',
-  science: 'images/inquiry-bands/learn.webp',
-  sources: 'images/inquiry-bands/play.webp',
+const ART = (name: string) => `images/topic-art/${name}.webp`
+
+/** The picture at the right end of each section heading (see topicArt.ts for its origin). */
+const BANDS: Record<SectionId, string> = {
+  overview: ART('band-overview'),
+  history: ART('band-history'),
+  positions: ART('band-concepts'),
+  arguments: ART('band-arguments'),
+  objections: ART('band-objections'),
+  debates: ART('band-concepts'),
+  thinkers: ART('hero-statue'),
+  experiments: ART('band-experiments'),
+  science: ART('band-arguments'),
+  concepts: ART('band-concepts'),
+  sources: ART('band-overview'),
 }
 
 /** One section of the article, with its own visual treatment. */
 function Section({ id, children }: { id: SectionId; children: ReactNode }) {
-  const { lang, order } = useCtx()
+  const { lang, order, question } = useCtx()
   const n = order.indexOf(id) + 1
   const lede = iq.ledes[id]
-  const band = BANDS[id]
+  // never the picture the hero above is already showing
+  const band = BANDS[id] === heroOf(question.id) ? (id === 'overview' || id === 'sources' ? BANDS.positions : BANDS.overview) : BANDS[id]
   return (
     <section
       id={`iq-${id}`}
       className={`iq-sec iq-sec-${id}`}
       data-iq-target={id}
       aria-labelledby={`iq-${id}-h`}
-      style={band ? ({ '--iq-band': `url("${absolute(band)}")` } as CSSProperties) : undefined}
+      style={{ '--iq-band': `url("${absolute(band)}")` } as CSSProperties}
     >
       <header className="iq-sec-head">
         {n > 0 && (
@@ -329,7 +347,7 @@ function teaserOf(chapter: Chapter, lang: Lang): string {
   return ''
 }
 
-const OV_PICTURE = 'images/philosophical-domains/04-bilik-ve-heqiqet.webp'
+const OV_PICTURE = 'images/topic-art/globe-books.webp'
 
 function Overview() {
   const { inquiry, lang } = useCtx()
@@ -404,7 +422,7 @@ function ChapterTitle({ chapter, n }: { chapter: Chapter; n: number }) {
 }
 
 /** Small engraved icons for the topic map and the reading companion. */
-function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'target' | 'layers' | 'people' | 'quill' | 'link' | 'spark' | 'bolt' | 'shield' | 'dots' }) {
+function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'target' | 'layers' | 'people' | 'quill' | 'link' | 'spark' | 'bolt' | 'shield' | 'dots' | 'globe' }) {
   const paths: Record<string, string[]> = {
     book: ['M12 6.5C9.6 5 6.6 4.8 3.5 5.6v13c3.1-.8 6.1-.6 8.5.9 2.4-1.5 5.4-1.7 8.5-.9v-13c-3.1-.8-6.1-.6-8.5.9zM12 6.5v13'],
     scales: ['M12 4v15.5M7.5 20h9M5 7.5h14', 'M5 7.5L2.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7zM19 7.5L16.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7z'],
@@ -418,6 +436,7 @@ function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'targ
     spark: ['M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z'],
     bolt: ['M13.5 3L6 13.5h5.5L10 21l8-11h-5.5z'],
     shield: ['M12 3.5l7 2.6v5.4c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6.1z', 'M8.8 12.2l2.2 2.2 4.2-4.4'],
+    globe: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M3.5 12h17M12 3.5c5 4.7 5 12.3 0 17M12 3.5c-5 4.7-5 12.3 0 17'],
     dots: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M8 12h.01M12 12h.01M16 12h.01'],
   }
   return (
@@ -447,6 +466,7 @@ function History() {
   const index = Math.max(0, items.findIndex((m) => m.id === current))
   const moment: Moment | undefined = items[index]
   const axis = useRef<HTMLOListElement>(null)
+  usePicker('history', setCurrent)
   if (!moment) return null
   // the periods the timeline actually reaches, in order
   const eras = [...new Map(items.map((m) => [t('en', eraOf(m.year)), eraOf(m.year)])).entries()]
@@ -570,7 +590,8 @@ function People({ ids }: { ids?: string[] }) {
 }
 
 function PositionView({ position }: { position: PositionEntry }) {
-  const { lang } = useCtx()
+  const { lang, question } = useCtx()
+  const art = artOf(question.id, 'positions', position.id)
   const [open, setOpen] = useState(false)
   const bodyId = useId()
   const name = t(lang, position.name)
@@ -578,8 +599,8 @@ function PositionView({ position }: { position: PositionEntry }) {
   return (
     <article id={`iq-pos-${position.id}`} className={`iq-pos${open ? ' open' : ''}`} data-iq-target={`pos-${position.id}`}>
       <div className="iq-pos-row">
-        <span className="iq-pos-medal" aria-hidden="true">
-          {name.trim().charAt(0).toLocaleUpperCase(lang === 'az' ? 'az' : 'en')}
+        <span className={art ? 'iq-pos-art' : 'iq-pos-medal'} aria-hidden="true">
+          {art ? <img src={absolute(art)} alt="" loading="lazy" decoding="async" /> : name.trim().charAt(0).toLocaleUpperCase(lang === 'az' ? 'az' : 'en')}
         </span>
         <div className="iq-pos-head">
           <h3 className="iq-pos-name">{name}</h3>
@@ -753,6 +774,7 @@ function ArgumentMap({ arg }: { arg: ArgumentEntry }) {
 /** Lines between two rows of the map, only for real "follows from" links. */
 function Connectors({ upper, lower, arg }: { upper: string[]; lower: string[]; arg: ArgumentEntry }) {
   const lines: { x1: number; x2: number }[] = []
+  const wraps = upper.length > 2
   // rows of more than two steps wrap onto two columns; then one joining line stands for the links,
   // and each step's "follows from" names them exactly
   if (upper.length > 2 || lower.length > 2) lines.push({ x1: 50, x2: 50 })
@@ -763,6 +785,12 @@ function Connectors({ upper, lower, arg }: { upper: string[]; lower: string[]; a
       if (i >= 0) lines.push({ x1: ((i + 0.5) / upper.length) * 100, x2: ((j + 0.5) / lower.length) * 100 })
     }
   })
+  if (wraps)
+    return (
+      <span className="iq-amap-join" aria-hidden="true">
+        <i />
+      </span>
+    )
   return (
     <svg className="iq-amap-links" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
       {lines.map((l, k) => (
@@ -879,6 +907,7 @@ function Arguments() {
   const [votes] = useState(() => (list.some((a) => a.voteId) ? loadVotes() : {}))
   const arg = list.find((a) => a.id === current) ?? list[0]
   const selectId = useId()
+  usePicker('arguments', setCurrent)
   if (!arg) return null
   const i = list.findIndex((a) => a.id === arg.id)
   const move = (dir: number) => setCurrent(list[(i + dir + list.length) % list.length].id)
@@ -926,7 +955,8 @@ function Arguments() {
 const STEP_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = { claim: 'book', objection: 'bolt', response: 'shield', counter: 'scales', open: 'dots' }
 
 function ObjectionView({ o, n }: { o: ObjectionEntry; n: number }) {
-  const { lang } = useCtx()
+  const { lang, question } = useCtx()
+  const art = artOf(question.id, 'objections', o.id)
   return (
     <article id={`iq-obj-${o.id}`} className="iq-obj" data-iq-target={`obj-${o.id}`}>
       <div className="iq-obj-side">
@@ -950,6 +980,7 @@ function ObjectionView({ o, n }: { o: ObjectionEntry; n: number }) {
             </dd>
           </div>
         </dl>
+        {art && <img className="iq-obj-art" src={absolute(art)} alt="" loading="lazy" decoding="async" />}
       </div>
       <div className="iq-obj-main">
         <ol className="iq-chain">
@@ -1000,7 +1031,7 @@ function Objections() {
 function DebateView({ d }: { d: OpenDebate }) {
   const { lang } = useCtx()
   return (
-    <article className="iq-debate">
+    <article id={`iq-debate-${d.id}`} className="iq-debate">
       <h3 className="iq-h3">{t(lang, d.title)}</h3>
       <p>
         <span className="iq-label">{t(lang, iq.disagreement)}</span> <Inline text={d.disagreement} />
@@ -1100,8 +1131,9 @@ function ExperimentView({ ex, n }: { ex: ExperimentEntry; n: number }) {
   const picked = ex.options.find((o) => o.id === choice)
   const others = ex.options.filter((o) => o.id !== choice && filled(o.analysis, lang))
   const canReveal = !!choice || draft.trim().length > 0
-  // the app's own scene picture, where the experiment has an interactive scene
-  const photo = ex.scene ? scenePhotos[ex.scene] : undefined
+  // its own picture, or that of the app's interactive scene with the same experiment
+  const own = artOf(question.id, 'experiments', ex.id)
+  const photo = own ? absolute(own) : ex.scene ? scenePhotos[ex.scene]?.src : undefined
   const reveal = (
     <button type="button" className="iq-btn ghost" disabled={!canReveal} aria-expanded={shown} onClick={() => setShown(true)}>
       {t(lang, iq.reveal)}
@@ -1110,7 +1142,7 @@ function ExperimentView({ ex, n }: { ex: ExperimentEntry; n: number }) {
   return (
     <article id={`iq-exp-${ex.id}`} className="iq-exp" data-iq-target={`exp-${ex.id}`}>
       <div className={`iq-exp-art${photo ? ' has-photo' : ''}`} aria-hidden="true">
-        {photo ? <img src={photo.src} alt="" loading="lazy" decoding="async" /> : <Icon name="spark" />}
+        {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : <Icon name="spark" />}
         <span className="iq-exp-n">{String(n).padStart(2, '0')}</span>
       </div>
       <div className="iq-exp-body">
@@ -1367,33 +1399,6 @@ function conceptText(c: ConceptEntry, lang: Lang) {
   return { entry, term: c.term ? t(lang, c.term) : entry ? t(lang, entry.term) : c.id, def: c.def ? t(lang, c.def) : entry ? t(lang, entry.def) : '' }
 }
 
-const DOMAIN_PIC = (name: string) => `images/philosophical-domains/${name}-sm.webp`
-/** The project's own pictures, matched to a concept's field (glossary category). */
-const CATEGORY_PIC: Record<string, string> = {
-  religion: DOMAIN_PIC('01-varliq-ve-tanri'),
-  ancient: DOMAIN_PIC('01-varliq-ve-tanri'),
-  ethics: DOMAIN_PIC('03-exlaq-ve-edalet'),
-  metaphysics: DOMAIN_PIC('04-bilik-ve-heqiqet'),
-  method: DOMAIN_PIC('04-bilik-ve-heqiqet'),
-  self: DOMAIN_PIC('05-insan-ve-suur'),
-  existentialism: DOMAIN_PIC('06-heyat-ve-mena'),
-  eastern: DOMAIN_PIC('06-heyat-ve-mena'),
-}
-/** further pictures in the same style, so that cards side by side do not repeat one */
-const SPARE_PICS = [
-  DOMAIN_PIC('01-varliq-ve-tanri'),
-  DOMAIN_PIC('02-azadliq-ve-mesuliyyet'),
-  DOMAIN_PIC('03-exlaq-ve-edalet'),
-  DOMAIN_PIC('04-bilik-ve-heqiqet'),
-  DOMAIN_PIC('05-insan-ve-suur'),
-  DOMAIN_PIC('06-heyat-ve-mena'),
-  'images/logic-reasoning/01-argument-or-idea.webp',
-  'images/logic-reasoning/02-premise-and-conclusion.webp',
-  'images/logic-reasoning/03-validity-and-truth.webp',
-  'images/logic-reasoning/04-hidden-premises.webp',
-  'images/logic-reasoning/05-counterexamples.webp',
-  'images/logic-reasoning/06-objection-and-response.webp',
-]
 const CATEGORY_ICON: Record<string, Parameters<typeof Icon>[0]['name']> = {
   religion: 'columns',
   ancient: 'columns',
@@ -1407,17 +1412,11 @@ const CATEGORY_ICON: Record<string, Parameters<typeof Icon>[0]['name']> = {
 
 function Concepts() {
   const { inquiry, question, lang } = useCtx()
-  const group = groupOf(question.id)
-  const topicPic = group ? domainVisuals[group.icon]?.srcSm : undefined
-  const used = new Set<string>()
-  const cards = (inquiry.concepts ?? []).map((c) => {
-    const category = glossEntries[c.glossary ?? c.id]?.category
-    const portrait = personPhotos[c.glossary ?? ''] ?? personPhotos[c.id]
-    const wanted = [portrait?.src, category ? CATEGORY_PIC[category] : undefined, topicPic].filter((x): x is string => !!x)
-    const pic = wanted.find((x) => !used.has(x)) ?? SPARE_PICS.find((x) => !used.has(x)) ?? wanted[0] ?? SPARE_PICS[0]
-    used.add(pic)
-    return { c, category, pic }
-  })
+  const cards = (inquiry.concepts ?? []).map((c) => ({
+    c,
+    category: glossEntries[c.glossary ?? c.id]?.category,
+    pic: artOf(question.id, 'concepts', c.id) ?? (personPhotos[c.glossary ?? ''] ?? personPhotos[c.id])?.src,
+  }))
   return (
     <Section id="concepts">
       <ul className="iq-concept-cards">
@@ -1425,8 +1424,8 @@ function Concepts() {
           const { entry, term, def } = conceptText(c, lang)
           return (
             <li key={c.id} id={`iq-concept-${c.id}`} className="iq-concept-card">
-              <span className="iq-cc-img" aria-hidden="true">
-                <img src={absolute(pic)} alt="" loading="lazy" decoding="async" />
+              <span className={`iq-cc-img${pic?.startsWith('photos/people/') ? ' portrait' : ''}`} aria-hidden="true">
+                {pic ? <img src={absolute(pic)} alt="" loading="lazy" decoding="async" /> : <Icon name={(category && CATEGORY_ICON[category]) || 'book'} />}
               </span>
               <div className="iq-cc-body">
                 <h3 className="iq-cc-title">
@@ -1454,13 +1453,55 @@ function Concepts() {
   )
 }
 
+type Use = { section: SectionId; id: string; label: string }
+
+/** Every entry of the article that cites a source, in reading order — read from the text itself. */
+function usesOf(inquiry: Inquiry, lang: Lang, id: string): Use[] {
+  const cites = (value: unknown): boolean =>
+    Array.isArray(value) ? value.some(cites) : !!value && typeof value === 'object' && Object.entries(value).some(([k, v]) => (k === 'cite' && Array.isArray(v) ? v.includes(id) : cites(v)))
+  const from = <E,>(section: SectionId, list: E[] | undefined, key: (e: E) => string, label: (e: E) => Text): Use[] => (list ?? []).filter(cites).map((e) => ({ section, id: key(e), label: t(lang, label(e)) }))
+  const thinker = (th: ThinkerEntry): Text => (th.person ? findPhilosopher(th.person)?.name : undefined) ?? th.name ?? th.stance
+  return [
+    ...from('overview', inquiry.overview, (e) => `overview-${e.id}`, (e) => e.title),
+    ...from('history', inquiry.history, (e) => e.id, (e) => e.title),
+    ...from('positions', inquiry.positions, (e) => `pos-${e.id}`, (e) => e.name),
+    ...from('arguments', inquiry.arguments, (e) => e.id, (e) => e.title),
+    ...from('objections', inquiry.objections, (e) => `obj-${e.id}`, (e) => e.title),
+    ...from('debates', inquiry.debates, (e) => `debate-${e.id}`, (e) => e.title),
+    ...from('thinkers', inquiry.thinkers, () => 'thinkers', thinker),
+    ...from('experiments', inquiry.experiments, (e) => `exp-${e.id}`, (e) => e.title),
+    ...from('science', inquiry.science, (e) => `study-${e.id}`, (e) => e.title),
+  ]
+}
+
+function jumpToUse(u: Use) {
+  const pick = pickers[u.section]
+  if (pick) {
+    pick(u.id)
+    jump(u.section === 'arguments' ? `iq-arg-${u.id}` : `iq-${u.section}`)
+  } else jump(`iq-${u.id}`)
+}
+
 function SourceEntry({ s, n }: { s: Source; n: number }) {
-  const { lang } = useCtx()
+  const { inquiry, lang, order } = useCtx()
+  const [open, setOpen] = useState(false)
+  const [copied, setCopied] = useState<'' | 'yes' | 'no'>('')
+  const uses = open ? usesOf(inquiry, lang, s.id) : []
+  const sections = order.filter((id) => uses.some((u) => u.section === id))
+  const plain = `${s.author}, ${s.title}${s.container ? `, ${s.container}` : ''}${s.date ? ` (${s.date})` : ''}${s.locator ? ` — ${t(lang, s.locator)}` : ''}${s.url ? `. ${s.url}` : ''}`
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(plain)
+      setCopied('yes')
+    } catch {
+      setCopied('no')
+    }
+  }
   return (
-    <li id={`iq-src-${s.id}`} className="iq-src" tabIndex={-1}>
-      <span className="iq-src-n">{n}</span>
-      <div>
-        <p className="iq-src-form">{t(lang, pf.forms[s.form])}</p>
+    <li id={`iq-src-${s.id}`} className={`iq-src${open ? ' open' : ''}`} tabIndex={-1}>
+      <span className="iq-src-n">{String(n).padStart(2, '0')}</span>
+      <p className="iq-src-form">{t(lang, pf.forms[s.form])}</p>
+      <div className="iq-src-body">
         <p className="iq-src-main">
           {s.author}, <cite>{s.title}</cite>
           {s.container && <>, {s.container}</>}
@@ -1469,28 +1510,71 @@ function SourceEntry({ s, n }: { s: Source; n: number }) {
         </p>
         {s.note && (
           <p className="iq-src-note">
-            <span className="iq-label">{t(lang, iq.why)}</span> {t(lang, s.note)}
+            <span className="iq-src-why">{t(lang, iq.why)}:</span> {t(lang, s.note)}
           </p>
         )}
-        <p className="iq-small">
-          {s.url && (
-            <a className="iq-link" href={s.url} target="_blank" rel="noopener noreferrer">
-              {s.url.replace(/^https?:\/\//, '')}
-            </a>
-          )}
-          {s.accessed && <> · {t(lang, pf.accessed(s.accessed))}</>}
-        </p>
+        {(s.url || s.accessed) && (
+          <p className="iq-src-web">
+            {s.url && (
+              <a className="iq-link" href={s.url} target="_blank" rel="noopener noreferrer">
+                {s.url.replace(/^https?:\/\//, '')}
+              </a>
+            )}
+            {s.accessed && (
+              <span>
+                <span aria-hidden="true"> • </span>
+                {t(lang, pf.accessed(s.accessed))}
+              </span>
+            )}
+          </p>
+        )}
       </div>
+      <button type="button" className="iq-src-more" aria-expanded={open} aria-controls={`iq-src-${s.id}-d`} aria-label={`${t(lang, open ? iq.srcLess : iq.srcMore)}: ${s.title}`} onClick={() => setOpen(!open)}>
+        {t(lang, open ? iq.srcLess : iq.srcMore)}
+        <span aria-hidden="true">{open ? '↑' : '→'}</span>
+      </button>
+      {open && (
+        <div id={`iq-src-${s.id}-d`} className="iq-src-detail">
+          <p className="iq-src-used">{t(lang, uses.length ? iq.srcUsed : iq.srcUnused)}</p>
+          {sections.map((id) => (
+            <div key={id} className="iq-src-row">
+              <span className="iq-src-where">{t(lang, iq.sections[id])}</span>
+              <span className="iq-src-links">
+                {uses
+                  .filter((u) => u.section === id)
+                  .map((u, i) => (
+                    <button key={i} type="button" onClick={() => jumpToUse(u)}>
+                      {u.label}
+                    </button>
+                  ))}
+              </span>
+            </div>
+          ))}
+          <div className="iq-src-acts">
+            <button type="button" className="iq-src-act" onClick={copy}>
+              {t(lang, iq.srcCopy)}
+            </button>
+            {s.url && (
+              <a className="iq-src-act" href={s.url} target="_blank" rel="noopener noreferrer">
+                {t(lang, iq.srcOpen)} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <span className="iq-small" role="status">
+              {copied === 'yes' ? t(lang, iq.srcCopied) : copied === 'no' ? t(lang, iq.copyFailed) : ''}
+            </span>
+          </div>
+        </div>
+      )}
     </li>
   )
 }
 
 function Sources() {
   const { inquiry, lang, numbers } = useCtx()
-  const groups: { title: Text; items: Source[] }[] = [
-    { title: pf.primary, items: inquiry.sources.filter((s) => s.kind === 'primary' && !s.further) },
-    { title: pf.secondary, items: inquiry.sources.filter((s) => s.kind === 'secondary' && !s.further) },
-    { title: iq.further, items: inquiry.sources.filter((s) => s.further) },
+  const groups: { title: Text; lede: Text; icon: Parameters<typeof Icon>[0]['name']; items: Source[] }[] = [
+    { title: iq.srcTitles.primary, lede: iq.srcLedes.primary, icon: 'book', items: inquiry.sources.filter((s) => s.kind === 'primary' && !s.further) },
+    { title: iq.srcTitles.secondary, lede: iq.srcLedes.secondary, icon: 'globe', items: inquiry.sources.filter((s) => s.kind === 'secondary' && !s.further) },
+    { title: iq.further, lede: iq.srcLedes.further, icon: 'layers', items: inquiry.sources.filter((s) => s.further) },
   ]
   return (
     <Section id="sources">
@@ -1498,7 +1582,11 @@ function Sources() {
         .filter((g) => g.items.length)
         .map((g) => (
           <div key={t('en', g.title)} className="iq-src-group">
-            <h3 className="iq-h3">{t(lang, g.title)}</h3>
+            <header className="iq-src-head">
+              <Icon name={g.icon} />
+              <h3>{t(lang, g.title)}</h3>
+              <p>{t(lang, g.lede)}</p>
+            </header>
             <ol className="iq-srcs">
               {g.items.map((s) => (
                 <SourceEntry key={s.id} s={s} n={numbers.get(s.id) ?? 0} />
@@ -1791,15 +1879,23 @@ function ShareButton({ lang }: { lang: Lang }) {
   )
 }
 
-const HERO = { lg: 'photos/bg/topic-lg.webp', sm: 'photos/bg/topic-sm.webp', pos: '58% 55%' }
+/** The picture each topic opens on. */
+const HEROES: Record<string, string> = {
+  ethics: 'hero-statue',
+  god: 'hero-god',
+  self: 'band-experiments',
+  freedom: 'band-history',
+  knowledge: 'band-arguments',
+  justice: 'band-overview',
+  meaning: 'band-objections',
+}
+const heroOf = (topic: string) => ART(HEROES[topic] ?? 'hero-statue')
 
 function Hero({ crumbs, part, parts, hasOverview }: { crumbs: ReactNode; part: number; parts: number; hasOverview: boolean }) {
   const { inquiry, question, lang } = useCtx()
   const group = groupOf(question.id)
-  // every topic article opens on the same picture: a library giving onto arches and the Acropolis
-  const style = { '--iq-img': `url("${absolute(HERO.lg)}")`, '--iq-img-sm': `url("${absolute(HERO.sm)}")`, '--iq-pos': HERO.pos } as CSSProperties
   return (
-    <header className="iq-hero" style={style}>
+    <header className="iq-hero" style={{ '--iq-img': `url("${absolute(heroOf(question.id))}")` } as CSSProperties}>
       <div className="iq-hero-top">
         {crumbs}
         <div className="iq-actions">
@@ -1904,10 +2000,10 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
               <nav className="iq-pager" aria-label={t(lang, iq.pager)}>
                 {part > 0 ? (
                   <button type="button" className="iq-pager-btn prev" onClick={() => goPart(part - 1)}>
-                    <span className="iq-pager-dir">
-                      <span aria-hidden="true">← </span>
-                      {t(lang, iq.prevPart)}
+                    <span className="iq-pager-arrow" aria-hidden="true">
+                      ←
                     </span>
+                    <span className="iq-pager-dir">{t(lang, iq.prevPart)}</span>
                     <span className="iq-pager-name">{t(lang, iq.sections[sections[part - 1]])}</span>
                   </button>
                 ) : (
@@ -1925,14 +2021,20 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
                 </span>
                 {part < sections.length - 1 ? (
                   <button type="button" className="iq-pager-btn next" onClick={() => goPart(part + 1)}>
-                    <span className="iq-pager-dir">
-                      {t(lang, iq.nextPart)}
-                      <span aria-hidden="true"> →</span>
+                    <span className="iq-pager-arrow" aria-hidden="true">
+                      →
                     </span>
+                    <span className="iq-pager-dir">{t(lang, iq.nextPart)}</span>
                     <span className="iq-pager-name">{t(lang, iq.sections[sections[part + 1]])}</span>
                   </button>
                 ) : (
-                  <span />
+                  <span className="iq-pager-btn next end">
+                    <span className="iq-pager-arrow" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span className="iq-pager-dir">{t(lang, iq.lastPart)}</span>
+                    <span className="iq-pager-name">{t(lang, iq.noMoreParts)}</span>
+                  </span>
                 )}
               </nav>
             )}
