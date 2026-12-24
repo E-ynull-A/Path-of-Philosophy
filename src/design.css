@@ -4754,7 +4754,6 @@ summary:focus-visible {
   }
 }
 
-
 /* ═══════════════ 26. Reasoning practice (one question at a time) ═══════════════ */
 
 .lesson-meta .lesson-new {
@@ -13244,8 +13243,6 @@ body.no-scroll {
   font-weight: 500;
 }
 
-
-
 /* Learn navigation on phones: one control, the three groups inside */
 .lt-mobile {
   display: none;
@@ -15196,7 +15193,6 @@ a.atlas-open:hover {
   background: linear-gradient(90deg, rgba(9, 14, 11, 0.96) 35%, rgba(9, 14, 11, 0.72)), var(--iq-band) right center / cover no-repeat, #0b110e;
 }
 
-
 .iq-h3 {
   margin: 0 0 10px;
   font-family: var(--serif);
@@ -15552,16 +15548,6 @@ a.atlas-open:hover {
 .iq-unc {
   color: var(--iq-dim);
   font-style: italic;
-}
-
-.iq-tl-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-  padding-top: 12px;
-  border-top: 1px solid var(--iq-line-2);
 }
 
 /* ── C. positions */
@@ -19416,8 +19402,6 @@ a.atlas-open:hover {
   max-width: 54ch;
 }
 
-
-
 .ex-wall {
   list-style: none;
   margin: 0;
@@ -20165,7 +20149,6 @@ a.atlas-open:hover {
     grid-row: 1 / span 2;
     white-space: nowrap;
   }
-
 
   .ex-wall {
     gap: 12px;
@@ -23406,14 +23389,6 @@ button.dc-trail-mark:hover {
   line-height: 1.7;
 }
 
-
-
-
-
-
-
-
-
 .dc-verdicts {
   margin: 0 0 22px;
   padding: 0;
@@ -23693,14 +23668,6 @@ button.dc-trail-mark:hover {
   font-size: 0.9rem;
   color: #4a3f2e;
 }
-
-
-
-
-
-
-
-
 
 /* the philosophers' replies — a small archive of perspectives, opened like a folio */
 .dc-arch {
@@ -24471,7 +24438,6 @@ button.dc-trail-mark:hover {
     display: none;
   }
 
-
   .dc-footer-ornament {
     display: none;
   }
@@ -24851,7 +24817,6 @@ button.dc-trail-mark:hover {
     align-self: center;
   }
 
-
 }
 
 /* ── phone: a single column, the pictures as atmosphere ── */
@@ -24949,7 +24914,6 @@ button.dc-trail-mark:hover {
     width: 16px;
     height: 16px;
   }
-
 
   .dc-ms-parchment {
     transform: none;
@@ -26890,45 +26854,6 @@ html {
   border-top: 0;
 }
 
-/* the pager: where you are, and a dot for every part */
-.iq-pager-mid {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-}
-
-.iq-dots {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  max-width: 220px;
-}
-
-.iq-dot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border: 1px solid rgba(214, 173, 102, 0.6);
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  transition: background-color 0.18s ease, transform 0.18s ease;
-}
-
-.iq-dot:hover {
-  transform: scale(1.25);
-}
-
-.iq-dot.on {
-  border-color: #f0ce8c;
-  background: #f0ce8c;
-}
-
-.iq-dot:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
-}
 
 @media (max-width: 900px) {
   .iq-ch-panel {
@@ -26977,12 +26902,6 @@ html {
   .iq-ch-panel {
     padding: 18px 16px 20px;
     background: rgba(11, 16, 13, 0.95);
-  }
-}
-
-@media (max-width: 560px) {
-  .iq-pager-mid {
-    display: none;
   }
 }
 
@@ -27414,7 +27333,6 @@ html {
 }
 
 .iq-era:focus-visible,
-.iq-tl-step:focus-visible,
 .iq-round:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
@@ -27508,36 +27426,6 @@ html {
   line-height: 1.5;
 }
 
-.iq-tl .iq-tl-nav {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  margin-top: 18px;
-  padding-top: 0;
-  border-top: 0;
-}
-
-.iq-tl-step {
-  justify-self: start;
-  padding: 12px 22px;
-  border: 1px solid rgba(232, 199, 126, 0.5);
-  border-radius: 14px;
-  background: rgba(10, 14, 12, 0.6);
-  color: #f0e1c0;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.iq-tl-step.next {
-  justify-self: end;
-}
-
-.iq-tl-step:hover {
-  border-color: #f0ce8c;
-  background: rgba(214, 173, 102, 0.12);
-}
-
 @media (max-width: 760px) {
   .iq-eras {
     grid-auto-flow: row;
@@ -27557,13 +27445,6 @@ html {
     margin-bottom: 14px;
   }
 
-  .iq-tl .iq-tl-nav .iq-pager-mid {
-    display: none;
-  }
-
-  .iq-tl .iq-tl-nav {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 /* ── Topic arguments: a chooser, then one argument laid out as a worksheet ────────────── */
@@ -29222,12 +29103,148 @@ html {
     white-space: normal;
   }
 
-  .iq-tl .iq-tl-step {
-    flex: 0 1 auto;
-    min-width: 0;
-    padding-right: 10px;
-    padding-left: 10px;
-    font-size: 0.85rem;
-    white-space: normal;
+}
+
+/* ── One moment at a time: compact steps in the corner of its card ────────────────────── */
+.iq-tl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.iq-tl-top .iq-tl-crumb {
+  min-width: 0;
+  margin: 0 !important;
+}
+
+.iq-tl-top .iq-arg-steps {
+  flex: none;
+  gap: 10px;
+}
+
+.iq-tl-top .iq-round {
+  width: 36px;
+  height: 36px;
+}
+
+.iq-round[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ── Previous / next part: one slim bar that closes the article ───────────────────────── */
+.iq-main > .iq-pager {
+  gap: 0;
+  margin-top: 32px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(214, 173, 102, 0.3);
+  border-radius: 16px;
+  background: rgba(10, 15, 12, 0.92);
+}
+
+.iq-main > .iq-pager .iq-pager-btn,
+.iq-main > .iq-pager .iq-pager-btn.next {
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  justify-self: stretch;
+  align-content: center;
+  gap: 1px 16px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.iq-main > .iq-pager button.iq-pager-btn:hover {
+  background: linear-gradient(90deg, rgba(214, 173, 102, 0.16), rgba(214, 173, 102, 0));
+}
+
+.iq-main > .iq-pager button.iq-pager-btn.next:hover {
+  background: linear-gradient(270deg, rgba(214, 173, 102, 0.16), rgba(214, 173, 102, 0));
+}
+
+.iq-main > .iq-pager .iq-pager-btn:focus-visible {
+  outline-offset: -4px;
+  border-radius: 14px;
+}
+
+.iq-main > .iq-pager .iq-pager-arrow {
+  transition: transform 0.18s ease;
+}
+
+.iq-main > .iq-pager button.prev:hover .iq-pager-arrow {
+  transform: translateX(-4px);
+}
+
+.iq-main > .iq-pager button.next:hover .iq-pager-arrow {
+  transform: translateX(4px);
+}
+
+.iq-main > .iq-pager .iq-pager-dir {
+  color: var(--iq-dim);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.iq-main > .iq-pager .iq-pager-name {
+  color: #f4e8cd;
+  font-size: 1.3rem;
+}
+
+.iq-main > .iq-pager .end .iq-pager-name {
+  color: var(--iq-dim);
+}
+
+.iq-main > .iq-pager > .iq-pager-n {
+  padding: 6px 26px;
+  border: solid rgba(214, 173, 102, 0.22);
+  border-width: 0 1px;
+}
+
+@media (max-width: 560px) {
+  .iq-main > .iq-pager .iq-pager-btn,
+  .iq-main > .iq-pager .iq-pager-btn.next {
+    padding: 12px 14px;
+    column-gap: 10px;
+  }
+
+  .iq-main > .iq-pager .iq-pager-btn.next {
+    border-left: 1px solid rgba(214, 173, 102, 0.22);
+  }
+
+  .iq-main > .iq-pager .iq-pager-name {
+    font-size: 1.08rem;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .iq-tl-top {
+    align-items: flex-start;
+  }
+
+  .iq-tl-top .iq-arg-steps {
+    width: auto;
+    margin: 0;
+  }
+
+  /* beside the portrait there is room for the steps, so the date keeps its full line */
+  .iq-tl .iq-tl-detail.has-photo {
+    position: relative;
+  }
+
+  .has-photo .iq-tl-top .iq-arg-steps {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+  }
+
+  .iq-tl-top .iq-round {
+    width: 42px;
+    height: 42px;
   }
 }

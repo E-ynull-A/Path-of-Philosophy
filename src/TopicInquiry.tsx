@@ -525,10 +525,26 @@ function History() {
             </figure>
           )}
           <div className="iq-tl-body">
-            <p className="iq-tl-crumb">
-              {t(lang, moment.when)} <span aria-hidden="true">›</span> {t(lang, eraOf(moment.year))}
-              {moment.uncertain && <span className="iq-unc"> · {t(lang, iq.uncertain)}</span>}
-            </p>
+            <div className="iq-tl-top">
+              <p className="iq-tl-crumb">
+                {t(lang, moment.when)} <span aria-hidden="true">›</span> {t(lang, eraOf(moment.year))}
+                {moment.uncertain && <span className="iq-unc"> · {t(lang, iq.uncertain)}</span>}
+              </p>
+              {items.length > 1 && (
+                <div className="iq-arg-steps">
+                  {/* time does not wrap round: nothing before the first moment or after the last */}
+                  <button type="button" className="iq-round" aria-label={t(lang, iq.prev)} title={t(lang, iq.prev)} aria-disabled={index === 0} onClick={() => index > 0 && setCurrent(items[index - 1].id)}>
+                    <span aria-hidden="true">‹</span>
+                  </button>
+                  <span className="iq-pager-n">
+                    {index + 1} / {items.length}
+                  </span>
+                  <button type="button" className="iq-round" aria-label={t(lang, iq.next)} title={t(lang, iq.next)} aria-disabled={index === items.length - 1} onClick={() => index < items.length - 1 && setCurrent(items[index + 1].id)}>
+                    <span aria-hidden="true">›</span>
+                  </button>
+                </div>
+              )}
+            </div>
             <h3 className="iq-tl-h">{t(lang, moment.title)}</h3>
             <p className="iq-tl-short">
               <Inline text={moment.short} />
@@ -542,26 +558,6 @@ function History() {
               </p>
             )}
           </div>
-        </div>
-        <div className="iq-tl-nav">
-          <button type="button" className="iq-tl-step" onClick={() => choose(index - 1)}>
-            <span aria-hidden="true">← </span>
-            {t(lang, iq.prev)}
-          </button>
-          <span className="iq-pager-mid">
-            <span className="iq-pager-n">
-              {index + 1} / {items.length}
-            </span>
-            <span className="iq-dots">
-              {items.map((m, i) => (
-                <button key={m.id} type="button" className={`iq-dot${i === index ? ' on' : ''}`} aria-label={`${t(lang, m.when)} — ${t(lang, m.title)}`} title={t(lang, m.title)} aria-current={i === index ? 'step' : undefined} onClick={() => choose(i)} />
-              ))}
-            </span>
-          </span>
-          <button type="button" className="iq-tl-step next" onClick={() => choose(index + 1)}>
-            {t(lang, iq.next)}
-            <span aria-hidden="true"> →</span>
-          </button>
         </div>
       </div>
     </Section>
@@ -2009,15 +2005,8 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
                 ) : (
                   <span />
                 )}
-                <span className="iq-pager-mid">
-                  <span className="iq-pager-n">
-                    {part + 1} / {sections.length}
-                  </span>
-                  <span className="iq-dots">
-                    {sections.map((id, i) => (
-                      <button key={id} type="button" className={`iq-dot${i === part ? ' on' : ''}`} aria-label={t(lang, iq.sections[id])} title={t(lang, iq.sections[id])} aria-current={i === part ? 'step' : undefined} onClick={() => goPart(i)} />
-                    ))}
-                  </span>
+                <span className="iq-pager-n">
+                  {part + 1} / {sections.length}
                 </span>
                 {part < sections.length - 1 ? (
                   <button type="button" className="iq-pager-btn next" onClick={() => goPart(part + 1)}>
