@@ -36,6 +36,8 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(pre
  * so every link into them still works: this opens the part that holds an element.
  */
 let openPartOf: ((el: HTMLElement) => void) | null = null
+/** The overview shows one chapter at a time, in the same way. */
+let openChapterOf: ((el: HTMLElement) => void) | null = null
 
 /** Whether the map and the research panel are open: a per-browser layout preference. */
 type SideUi = { map: boolean; panel: boolean }
@@ -77,6 +79,7 @@ function jump(id: string) {
   const el = document.getElementById(id)
   if (!el) return
   openPartOf?.(el)
+  openChapterOf?.(el)
   el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' })
   const focusable = el.matches('h2, h3, li, article, section') ? el : el.querySelector<HTMLElement>('h2, h3')
   if (focusable) {
@@ -306,16 +309,82 @@ function Section({ id, children }: { id: SectionId; children: ReactNode }) {
 
 // ───────────────────────────────────────── A. overview — editorial reading
 
+const CHAPTER_ICONS = ['scales', 'book', 'scroll', 'columns', 'target', 'layers'] as const
+
+/** Inline markup as plain words: [[p:id|label]] → label, *x* → x. */
+const plainText = (text: string) => text.replace(/\[\[[a-z]:[^|\]]+\|([^\]]+)\]\]/g, '$1').replace(/\*([^*]+)\*/g, '$1')
+
+/** The opening words of a chapter's own text, for its card (nothing written for the card). */
+function teaserOf(chapter: Chapter, lang: Lang): string {
+  for (const b of chapter.blocks) {
+    const raw = b.type === 'p' ? t(lang, b.text) : b.type === 'table' ? t(lang, b.caption) : b.type === 'list' ? t(lang, b.items[0] ?? { az: '', en: '' }) : b.type === 'note' ? t(lang, b.text) : ''
+    if (raw) {
+      const text = plainText(raw)
+      return text.length > 150 ? `${text.slice(0, text.lastIndexOf(' ', 150))}…` : text
+    }
+  }
+  return ''
+}
+
+const OV_PICTURE = 'images/philosophical-domains/04-bilik-ve-heqiqet.webp'
+
 function Overview() {
-  const { inquiry } = useCtx()
+  const { inquiry, lang } = useCtx()
+  const chapters = inquiry.overview
+  const [open, setOpen] = useState(0)
+  useEffect(() => {
+    openChapterOf = (el) => {
+      const host = el.closest<HTMLElement>('[data-iq-chapter]')
+      if (host?.hidden) flushSync(() => setOpen(Number(host.dataset.iqChapter)))
+    }
+    return () => {
+      openChapterOf = null
+    }
+  }, [])
+  const choose = (i: number) => {
+    setOpen(i)
+    requestAnimationFrame(() => {
+      document.getElementById('iq-ch-panel')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' })
+      // the map follows the chapter now shown
+      window.dispatchEvent(new Event('scroll'))
+    })
+  }
   return (
     <Section id="overview">
-      {inquiry.overview.map((chapter: Chapter, index) => (
-        <div key={chapter.id} id={`iq-overview-${chapter.id}`} className="iq-chapter" data-iq-target={`overview-${chapter.id}`}>
-          <ChapterTitle chapter={chapter} n={index + 1} />
-          <Blocks blocks={chapter.blocks} />
-        </div>
-      ))}
+      <p className="iq-ov-intro">
+        <Inline text={inquiry.intro} />
+      </p>
+      {chapters.length > 1 && (
+        <ol className="iq-ch-cards" data-n={chapters.length}>
+          {chapters.map((c, i) => (
+            <li key={c.id}>
+              <button type="button" className={`iq-ch-card${i === open ? ' on' : ''}`} aria-pressed={i === open} aria-controls={`iq-overview-${c.id}`} onClick={() => choose(i)}>
+                <span className="iq-ch-top">
+                  <span className="iq-num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="iq-ch-icon" aria-hidden="true">
+                    <Icon name={CHAPTER_ICONS[i % CHAPTER_ICONS.length]} />
+                  </span>
+                </span>
+                <strong className="iq-ch-title">{t(lang, c.title)}</strong>
+                <span className="iq-ch-teaser">{teaserOf(c, lang)}</span>
+                <span className="iq-ch-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+      <div id="iq-ch-panel" className="iq-ch-panel" style={{ '--iq-ch-img': `url("${absolute(OV_PICTURE)}")` } as CSSProperties}>
+        {chapters.map((chapter: Chapter, index) => (
+          <div key={chapter.id} id={`iq-overview-${chapter.id}`} className="iq-chapter" data-iq-target={`overview-${chapter.id}`} data-iq-chapter={index} hidden={index !== open}>
+            <ChapterTitle chapter={chapter} n={index + 1} />
+            <Blocks blocks={chapter.blocks} />
+          </div>
+        ))}
+      </div>
     </Section>
   )
 }
@@ -478,59 +547,67 @@ function People({ ids }: { ids?: string[] }) {
 function PositionView({ position }: { position: PositionEntry }) {
   const { lang } = useCtx()
   const [open, setOpen] = useState(false)
-  const detailId = useId()
+  const bodyId = useId()
+  const name = t(lang, position.name)
+  const hasBody = filled(position.intro, lang) || !!position.assumptions?.length || !!position.people?.length || !!position.page || !!position.detail?.length || !!position.academic?.length
   return (
     <article id={`iq-pos-${position.id}`} className={`iq-pos${open ? ' open' : ''}`} data-iq-target={`pos-${position.id}`}>
-      <h3 className="iq-h3">{t(lang, position.name)}</h3>
-      <p className="iq-thesis">
-        <span className="iq-label">{t(lang, iq.thesis)}</span>
-        <Inline text={position.thesis} /> <Cites ids={position.cite} />
-      </p>
-      {filled(position.intro, lang) && (
-        <p>
-          <Inline text={position.intro} />
-        </p>
-      )}
-      {!!position.assumptions?.length && (
-        <div className="iq-assume">
-          <p className="iq-label">{t(lang, iq.assumptions)}</p>
-          <ul className="iq-list">
-            {position.assumptions.map((a, i) => (
-              <li key={i}>
-                <Inline text={a} />
-              </li>
-            ))}
-          </ul>
+      <div className="iq-pos-row">
+        <span className="iq-pos-medal" aria-hidden="true">
+          {name.trim().charAt(0).toLocaleUpperCase(lang === 'az' ? 'az' : 'en')}
+        </span>
+        <div className="iq-pos-head">
+          <h3 className="iq-pos-name">{name}</h3>
+          <p className="iq-pos-thesis">
+            <Inline text={position.thesis} /> <Cites ids={position.cite} />
+          </p>
         </div>
-      )}
-      <People ids={position.people} />
-      {position.page && (
-        <p className="iq-small">
-          <a className="iq-link iq-page-link" href={position.page}>
-            {t(lang, iq.fullPage)} →
-          </a>
-        </p>
-      )}
-      {!!position.detail?.length && (
-        <>
-          <button type="button" className="iq-btn" aria-expanded={open} aria-controls={detailId} onClick={() => setOpen((v) => !v)}>
-            {t(lang, open ? iq.closeDetail : iq.openDetail)} <span aria-hidden="true">{open ? '↑' : '↓'}</span>
+        {hasBody && (
+          <button type="button" className="iq-pos-more" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((v) => !v)}>
+            {t(lang, open ? iq.closeDetail : iq.openDetail)} <span aria-hidden="true">{open ? '↑' : '→'}</span>
           </button>
-          <div id={detailId} className="iq-pos-detail" hidden={!open}>
-            {position.detail.map((c) => (
-              <div key={c.id} className="iq-pos-chapter">
-                <h4 className="iq-h4">{t(lang, c.title)}</h4>
-                <Blocks blocks={c.blocks} />
-              </div>
-            ))}
-            {!!position.academic?.length && (
-              <details className="iq-academic">
-                <summary>{t(lang, iq.academic)}</summary>
-                <Blocks blocks={position.academic} />
-              </details>
-            )}
-          </div>
-        </>
+        )}
+      </div>
+      {hasBody && (
+        <div id={bodyId} className="iq-pos-body" hidden={!open}>
+          {filled(position.intro, lang) && (
+            <p>
+              <Inline text={position.intro} />
+            </p>
+          )}
+          {!!position.assumptions?.length && (
+            <div className="iq-assume">
+              <p className="iq-label">{t(lang, iq.assumptions)}</p>
+              <ul className="iq-list">
+                {position.assumptions.map((a, i) => (
+                  <li key={i}>
+                    <Inline text={a} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <People ids={position.people} />
+          {position.detail?.map((c) => (
+            <div key={c.id} className="iq-pos-chapter">
+              <h4 className="iq-h4">{t(lang, c.title)}</h4>
+              <Blocks blocks={c.blocks} />
+            </div>
+          ))}
+          {!!position.academic?.length && (
+            <details className="iq-academic">
+              <summary>{t(lang, iq.academic)}</summary>
+              <Blocks blocks={position.academic} />
+            </details>
+          )}
+          {position.page && (
+            <p className="iq-small">
+              <a className="iq-link iq-page-link" href={position.page}>
+                {t(lang, iq.fullPage)} →
+              </a>
+            </p>
+          )}
+        </div>
       )}
     </article>
   )
@@ -1552,7 +1629,7 @@ function ShareButton({ lang }: { lang: Lang }) {
 
 const HERO = { lg: 'photos/bg/topic-lg.webp', sm: 'photos/bg/topic-sm.webp', pos: '58% 55%' }
 
-function Hero({ crumbs, part, parts }: { crumbs: ReactNode; part: number; parts: number }) {
+function Hero({ crumbs, part, parts, hasOverview }: { crumbs: ReactNode; part: number; parts: number; hasOverview: boolean }) {
   const { inquiry, question, lang } = useCtx()
   const group = groupOf(question.id)
   // every topic article opens on the same picture: a library giving onto arches and the Acropolis
@@ -1570,9 +1647,11 @@ function Hero({ crumbs, part, parts }: { crumbs: ReactNode; part: number; parts:
         {group && <p className="iq-domain">{t(lang, group.title)}</p>}
         <h1>{t(lang, question.title)}</h1>
         <p className="iq-sub">{t(lang, question.short)}</p>
-        <p className="iq-intro">
-          <Inline text={inquiry.intro} />
-        </p>
+        {!hasOverview && (
+          <p className="iq-intro">
+            <Inline text={inquiry.intro} />
+          </p>
+        )}
         {parts > 1 && (
           <div className="iq-place">
             <Icon name="book" />
@@ -1606,6 +1685,7 @@ function useActive(ids: string[]): string {
       const line = window.innerHeight * 0.3
       let current = els[0].dataset.iqTarget ?? ''
       for (const el of els) {
+        if (!el.getClientRects().length) continue // a chapter or part that is not shown
         if (el.getBoundingClientRect().top - line <= 0) current = el.dataset.iqTarget ?? current
       }
       setActive(current)
@@ -1678,7 +1758,7 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
   return (
     <InquiryCtx value={{ inquiry, question, lang, numbers, solved, order: sections }}>
       <article className={`iq${inquiry.researched ? ' researched' : ''}`}>
-        <Hero crumbs={crumbs} part={part + 1} parts={sections.length} />
+        <Hero crumbs={crumbs} part={part + 1} parts={sections.length} hasOverview={sections.includes('overview')} />
         <div className={`iq-layout${sides.map ? '' : ' map-min'}${sides.panel ? '' : ' panel-min'}`}>
           <TopicMap targets={targets} active={active} lang={lang} mini={!sides.map} onToggle={() => toggleSide('map')} />
           <div className="iq-main">
@@ -1706,8 +1786,15 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
                 ) : (
                   <span />
                 )}
-                <span className="iq-pager-n">
-                  {roman(part + 1)} / {roman(sections.length)}
+                <span className="iq-pager-mid">
+                  <span className="iq-pager-n">
+                    {part + 1} / {sections.length}
+                  </span>
+                  <span className="iq-dots">
+                    {sections.map((id, i) => (
+                      <button key={id} type="button" className={`iq-dot${i === part ? ' on' : ''}`} aria-label={t(lang, iq.sections[id])} title={t(lang, iq.sections[id])} aria-current={i === part ? 'step' : undefined} onClick={() => goPart(i)} />
+                    ))}
+                  </span>
                 </span>
                 {part < sections.length - 1 ? (
                   <button type="button" className="iq-pager-btn next" onClick={() => goPart(part + 1)}>

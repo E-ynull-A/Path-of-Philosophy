@@ -490,6 +490,7 @@ export const iq = {
     sources: { az: 'Mənbələr və əlavə oxu', en: 'Sources and further reading' },
   } as Record<string, Text>,
   ledes: {
+    overview: { az: 'Mövzuya giriş. Fəsillərdən birini seç — mətni aşağıda açılacaq.', en: 'An introduction to the topic. Choose a chapter — its text opens below.' },
     history: { az: 'Problemin tarixi: dövrlər, mütəfəkkirlər və anlayışların dəyişməsi. Ətraflı izah üçün xətt üzərində bir anı seç.', en: 'The history of the problem: periods, thinkers and how the concepts changed. Choose a moment on the line for a detailed account.' },
     positions: { az: 'Hər mövqe öz ən güclü müdafiəçilərinin təqdim edəcəyi kimi təsvir olunur. Heç biri avtomatik olaraq doğru sayılmır.', en: 'Each position is described as its strongest defenders would present it. None is assumed to be right.' },
     arguments: { az: 'Arqumentin addımlarını seç: hər müqəddimənin nə dediyi və niyə qəbul və ya şübhə edildiyi açılacaq.', en: 'Select the steps of an argument: what each premise says and why it is accepted or doubted will open.' },
