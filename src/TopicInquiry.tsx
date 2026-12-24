@@ -8,6 +8,7 @@ import { inquiryFor, sectionsOf } from './inquiry'
 import type { ArgumentEntry, Block, Chapter, ConceptEntry, ExperimentEntry, Inquiry, Moment, ObjectionEntry, OpenDebate, PositionEntry, SectionId, Source, StudyEntry, ThinkerEntry } from './inquiry/types'
 import { Medallion } from './Library'
 import { findPhilosopher } from './libraryData'
+import { personPhotos } from './photos'
 import { NOTE_MAX, withDraftNote, withNote, withReading } from './progress'
 import { useProgressStore } from './progressContext'
 import { findQuestion, type Question } from './questionData'
@@ -345,8 +346,6 @@ function Overview() {
     setOpen(i)
     requestAnimationFrame(() => {
       document.getElementById('iq-ch-panel')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' })
-      // the map follows the chapter now shown
-      window.dispatchEvent(new Event('scroll'))
     })
   }
   return (
@@ -403,7 +402,7 @@ function ChapterTitle({ chapter, n }: { chapter: Chapter; n: number }) {
 }
 
 /** Small engraved icons for the topic map and the reading companion. */
-function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'target' | 'layers' | 'people' | 'quill' | 'link' | 'spark' }) {
+function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'target' | 'layers' | 'people' | 'quill' | 'link' | 'spark' | 'bolt' | 'shield' | 'dots' }) {
   const paths: Record<string, string[]> = {
     book: ['M12 6.5C9.6 5 6.6 4.8 3.5 5.6v13c3.1-.8 6.1-.6 8.5.9 2.4-1.5 5.4-1.7 8.5-.9v-13c-3.1-.8-6.1-.6-8.5.9zM12 6.5v13'],
     scales: ['M12 4v15.5M7.5 20h9M5 7.5h14', 'M5 7.5L2.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7zM19 7.5L16.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7z'],
@@ -415,6 +414,9 @@ function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'targ
     quill: ['M19.5 4.5C13 5.5 8.5 10 6.5 17l-1 2.5 2.5-1.5c7-2 11-7 11.5-13.5z', 'M6.5 17L14 9.5'],
     link: ['M10 14l4-4', 'M8.5 11.5l-2 2a3 3 0 0 0 4.2 4.2l2-2M15.5 12.5l2-2a3 3 0 0 0-4.2-4.2l-2 2'],
     spark: ['M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z'],
+    bolt: ['M13.5 3L6 13.5h5.5L10 21l8-11h-5.5z'],
+    shield: ['M12 3.5l7 2.6v5.4c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6.1z', 'M8.8 12.2l2.2 2.2 4.2-4.4'],
+    dots: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M8 12h.01M12 12h.01M16 12h.01'],
   }
   return (
     <svg className="iq-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -434,6 +436,8 @@ function eraOf(year: number): Text {
   return { az: 'Müasir dövr', en: 'Contemporary' }
 }
 
+const ERA_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = { Antiquity: 'columns', 'Middle Ages': 'book', 'Early modern and modern': 'spark', Contemporary: 'target' }
+
 function History() {
   const { inquiry, lang } = useCtx()
   const items = inquiry.history ?? []
@@ -441,82 +445,101 @@ function History() {
   const index = Math.max(0, items.findIndex((m) => m.id === current))
   const moment: Moment | undefined = items[index]
   const axis = useRef<HTMLOListElement>(null)
+  if (!moment) return null
+  // the periods the timeline actually reaches, in order
+  const eras = [...new Map(items.map((m) => [t('en', eraOf(m.year)), eraOf(m.year)])).entries()]
+  const eraKey = t('en', eraOf(moment.year))
+  const shown = items.map((m, i) => ({ m, i })).filter(({ m }) => t('en', eraOf(m.year)) === eraKey)
   const choose = (i: number) => {
     const next = items[(i + items.length) % items.length]
     setCurrent(next.id)
-    const btn = axis.current?.querySelector<HTMLElement>(`[data-moment="${next.id}"]`)
-    btn?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest', inline: 'center' })
-    btn?.focus({ preventScroll: true })
+    requestAnimationFrame(() => axis.current?.querySelector<HTMLElement>(`[data-moment="${next.id}"]`)?.focus({ preventScroll: true }))
   }
-  if (!moment) return null
   const person = moment.person ? findPhilosopher(moment.person) : undefined
+  const photo = person ? personPhotos[person.id] : undefined
   return (
     <Section id="history">
       <div className="iq-tl">
-        <ol className="iq-tl-axis" ref={axis} aria-label={t(lang, iq.sections.history)}>
-          {items.map((m, i) => {
-            const era = eraOf(m.year)
-            const newEra = i === 0 || t('en', eraOf(items[i - 1].year)) !== t('en', era)
-            return (
-              <li key={m.id} className={newEra ? 'new-era' : undefined}>
-                {newEra && <span className="iq-tl-era">{t(lang, era)}</span>}
-                <button
-                  type="button"
-                  data-moment={m.id}
-                  className={`iq-tl-dot${m.id === moment.id ? ' on' : ''}${m.uncertain ? ' unc' : ''}`}
-                  aria-pressed={m.id === moment.id}
-                  aria-controls="iq-tl-detail"
-                  onClick={() => setCurrent(m.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'ArrowRight') {
-                      e.preventDefault()
-                      choose(i + 1)
-                    } else if (e.key === 'ArrowLeft') {
-                      e.preventDefault()
-                      choose(i - 1)
-                    }
-                  }}
-                >
-                  <span className="iq-tl-when">{t(lang, m.when)}</span>
-                  <span className="iq-tl-title">{t(lang, m.title)}</span>
-                </button>
-              </li>
-            )
-          })}
-        </ol>
-        <div id="iq-tl-detail" className="iq-tl-detail" aria-live="polite">
-          <div className="iq-tl-detail-head">
-            {person && <Medallion person={person} lang={lang} size={52} />}
-            <div>
-              <p className="iq-kicker">
-                {t(lang, moment.when)} · {t(lang, eraOf(moment.year))}
-                {moment.uncertain && <span className="iq-unc"> · {t(lang, iq.uncertain)}</span>}
-              </p>
-              <h3 className="iq-h3">{t(lang, moment.title)}</h3>
-              <p className="iq-tl-short">
-                <Inline text={moment.short} />
-              </p>
-            </div>
+        {eras.length > 1 && (
+          <div className="iq-eras" role="group" aria-label={t(lang, iq.sections.history)}>
+            {eras.map(([key, era]) => (
+              <button key={key} type="button" className={`iq-era${key === eraKey ? ' on' : ''}`} aria-pressed={key === eraKey} onClick={() => choose(items.findIndex((m) => t('en', eraOf(m.year)) === key))}>
+                <Icon name={ERA_ICONS[key] ?? 'scroll'} />
+                <span>{t(lang, era)}</span>
+              </button>
+            ))}
           </div>
-          <Blocks blocks={moment.detail} />
-          {person && (
-            <p className="iq-small">
-              <a className="iq-link" href={href.person(person.id)}>
-                {t(lang, person.name)} — {t(lang, iq.profile)} →
-              </a>
-            </p>
+        )}
+        <ol className="iq-tl-axis" ref={axis} aria-label={t(lang, eraOf(moment.year))}>
+          {shown.map(({ m, i }) => (
+            <li key={m.id}>
+              <button
+                type="button"
+                data-moment={m.id}
+                className={`iq-tl-dot${m.id === moment.id ? ' on' : ''}${m.uncertain ? ' unc' : ''}`}
+                aria-pressed={m.id === moment.id}
+                aria-controls="iq-tl-detail"
+                onClick={() => setCurrent(m.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') {
+                    e.preventDefault()
+                    choose(i + 1)
+                  } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault()
+                    choose(i - 1)
+                  }
+                }}
+              >
+                <span className="iq-tl-when">{t(lang, m.when)}</span>
+                <span className="iq-tl-title">{t(lang, m.title)}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div id="iq-tl-detail" className={`iq-tl-detail${photo ? ' has-photo' : ''}`} aria-live="polite">
+          {photo && (
+            <figure className="iq-tl-photo">
+              <img src={photo.src} alt="" loading="lazy" decoding="async" />
+            </figure>
           )}
-          <div className="iq-tl-nav">
-            <button type="button" className="iq-btn ghost" onClick={() => choose(index - 1)}>
-              ← {t(lang, iq.prev)}
-            </button>
-            <span className="iq-small">
+          <div className="iq-tl-body">
+            <p className="iq-tl-crumb">
+              {t(lang, moment.when)} <span aria-hidden="true">›</span> {t(lang, eraOf(moment.year))}
+              {moment.uncertain && <span className="iq-unc"> · {t(lang, iq.uncertain)}</span>}
+            </p>
+            <h3 className="iq-tl-h">{t(lang, moment.title)}</h3>
+            <p className="iq-tl-short">
+              <Inline text={moment.short} />
+            </p>
+            <Blocks blocks={moment.detail} />
+            {person && (
+              <p className="iq-small">
+                <a className="iq-link" href={href.person(person.id)}>
+                  {t(lang, person.name)} — {t(lang, iq.profile)} →
+                </a>
+              </p>
+            )}
+          </div>
+        </div>
+        <div className="iq-tl-nav">
+          <button type="button" className="iq-tl-step" onClick={() => choose(index - 1)}>
+            <span aria-hidden="true">← </span>
+            {t(lang, iq.prev)}
+          </button>
+          <span className="iq-pager-mid">
+            <span className="iq-pager-n">
               {index + 1} / {items.length}
             </span>
-            <button type="button" className="iq-btn ghost" onClick={() => choose(index + 1)}>
-              {t(lang, iq.next)} →
-            </button>
-          </div>
+            <span className="iq-dots">
+              {items.map((m, i) => (
+                <button key={m.id} type="button" className={`iq-dot${i === index ? ' on' : ''}`} aria-label={`${t(lang, m.when)} — ${t(lang, m.title)}`} title={t(lang, m.title)} aria-current={i === index ? 'step' : undefined} onClick={() => choose(i)} />
+              ))}
+            </span>
+          </span>
+          <button type="button" className="iq-tl-step next" onClick={() => choose(index + 1)}>
+            {t(lang, iq.next)}
+            <span aria-hidden="true"> →</span>
+          </button>
         </div>
       </div>
     </Section>
@@ -663,8 +686,13 @@ function ArgumentMap({ arg }: { arg: ArgumentEntry }) {
   const noteId = useId()
   return (
     <div className="iq-amap">
-      <p className="iq-label">{t(lang, iq.map2)}</p>
-      <p className="iq-small">{t(lang, iq.stepHint)}</p>
+      <div className="iq-amap-head">
+        <Icon name="layers" />
+        <div>
+          <p className="iq-label">{t(lang, iq.map2)}</p>
+          <p className="iq-small">{t(lang, iq.stepHint)}</p>
+        </div>
+      </div>
       {rows.map((row, r) => {
         const next = rows[r + 1]
         return (
@@ -681,6 +709,11 @@ function ArgumentMap({ arg }: { arg: ArgumentEntry }) {
                       aria-controls={noteId}
                       onClick={() => setSel(sel === id ? null : id)}
                     >
+                      {n.role !== 'premise' && (
+                        <span className="iq-node-check" aria-hidden="true">
+                          ✓
+                        </span>
+                      )}
                       <span className="iq-node-tag">
                         {label(id)} · {t(lang, iq.roles[n.role])}
                       </span>
@@ -744,21 +777,29 @@ function ArgumentView({ arg }: { arg: ArgumentEntry }) {
   const vote = arg.voteId ? votes[arg.voteId] : undefined
   return (
     <article id={`iq-arg-${arg.id}`} className="iq-arg" data-iq-target={`arg-${arg.id}`}>
-      <h3 className="iq-h3">{t(lang, arg.title)}</h3>
-      <dl className="iq-facts">
+      <h3 className="iq-arg-title">
+        <span className="iq-arg-medal" aria-hidden="true">
+          <Icon name="scales" />
+        </span>
+        {t(lang, arg.title)}
+      </h3>
+      <dl className="iq-facts iq-arg-facts">
         <div>
+          <Icon name="quill" />
           <dt>{t(lang, iq.origin)}</dt>
           <dd>
             <Inline text={arg.origin} />
           </dd>
         </div>
         <div>
+          <Icon name="layers" />
           <dt>{t(lang, iq.supports)}</dt>
           <dd>
             <Inline text={arg.supports} />
           </dd>
         </div>
         <div>
+          <Icon name="target" />
           <dt>{t(lang, iq.argKind)}</dt>
           <dd>
             {t(lang, iq.kinds[arg.kind])} — <span className="iq-muted">{t(lang, iq.kindNote[arg.kind])}</span>
@@ -770,10 +811,15 @@ function ArgumentView({ arg }: { arg: ArgumentEntry }) {
         <Inline text={arg.claim} /> <Cites ids={arg.cite} />
       </p>
       <ArgumentMap arg={arg} />
-      <div className="iq-two">
+      <div className="iq-two iq-arg-sides">
         {!!arg.hidden?.length && (
-          <div>
-            <h4 className="iq-h4">{t(lang, iq.hidden)}</h4>
+          <div className="iq-arg-side hidden">
+            <h4 className="iq-h4">
+              <span className="iq-side-mark" aria-hidden="true">
+                ?
+              </span>
+              {t(lang, iq.hidden)}
+            </h4>
             <ul className="iq-list">
               {arg.hidden.map((h, i) => (
                 <li key={i}>
@@ -784,8 +830,13 @@ function ArgumentView({ arg }: { arg: ArgumentEntry }) {
           </div>
         )}
         {!!arg.limits?.length && (
-          <div>
-            <h4 className="iq-h4">{t(lang, iq.limits)}</h4>
+          <div className="iq-arg-side limits">
+            <h4 className="iq-h4">
+              <span className="iq-side-mark" aria-hidden="true">
+                −
+              </span>
+              {t(lang, iq.limits)}
+            </h4>
             <ul className="iq-list">
               {arg.limits.map((h, i) => (
                 <li key={i}>
@@ -822,48 +873,46 @@ function Arguments() {
   const { inquiry, lang } = useCtx()
   const list = inquiry.arguments ?? []
   const [current, setCurrent] = useState(list[0]?.id)
-  // the reader's own ratings (question of God), shown as a mark on each argument
+  // the reader's own ratings (question of God), named in the chooser
   const [votes] = useState(() => (list.some((a) => a.voteId) ? loadVotes() : {}))
   const arg = list.find((a) => a.id === current) ?? list[0]
-  const tabs = useRef<HTMLDivElement>(null)
+  const selectId = useId()
   if (!arg) return null
-  const move = (dir: number) => {
-    const i = list.findIndex((a) => a.id === arg.id)
-    const next = list[(i + dir + list.length) % list.length]
-    setCurrent(next.id)
-    tabs.current?.querySelector<HTMLElement>(`[data-arg="${next.id}"]`)?.focus()
-  }
+  const i = list.findIndex((a) => a.id === arg.id)
+  const move = (dir: number) => setCurrent(list[(i + dir + list.length) % list.length].id)
   return (
     <Section id="arguments">
-      <div className="iq-argtabs" role="tablist" aria-label={t(lang, iq.sections.arguments)} ref={tabs}>
-        {list.map((a) => (
-          <button
-            key={a.id}
-            type="button"
-            role="tab"
-            data-arg={a.id}
-            id={`iq-argtab-${a.id}`}
-            aria-selected={a.id === arg.id}
-            aria-controls="iq-argpanel"
-            tabIndex={a.id === arg.id ? 0 : -1}
-            className={a.id === arg.id ? 'on' : undefined}
-            onClick={() => setCurrent(a.id)}
-            onKeyDown={(e) => {
-              if (e.key === 'ArrowRight') {
-                e.preventDefault()
-                move(1)
-              } else if (e.key === 'ArrowLeft') {
-                e.preventDefault()
-                move(-1)
-              }
-            }}
-          >
-            {t(lang, a.title)}
-            {a.voteId && votes[a.voteId] && <span className={`iq-tab-vote ${votes[a.voteId]}`} title={`${t(lang, iq.yourVote)}: ${t(lang, god.vote[votes[a.voteId]!])}`} aria-label={`${t(lang, iq.yourVote)}: ${t(lang, god.vote[votes[a.voteId]!])}`} />}
-          </button>
-        ))}
-      </div>
-      <div id="iq-argpanel" role="tabpanel" aria-labelledby={`iq-argtab-${arg.id}`}>
+      {list.length > 1 && (
+        <div className="iq-arg-bar">
+          <label className="iq-arg-pick" htmlFor={selectId}>
+            <Icon name="layers" />
+            <span className="sr-only">{t(lang, iq.chooseArg)}</span>
+            <select id={selectId} value={arg.id} onChange={(e) => setCurrent(e.target.value)}>
+              {list.map((a) => {
+                const v = a.voteId ? votes[a.voteId] : undefined
+                return (
+                  <option key={a.id} value={a.id}>
+                    {t(lang, a.title)}
+                    {v ? ` — ${t(lang, iq.yourVote)}: ${t(lang, god.vote[v])}` : ''}
+                  </option>
+                )
+              })}
+            </select>
+          </label>
+          <div className="iq-arg-steps">
+            <button type="button" className="iq-round" aria-label={t(lang, iq.prevArg)} title={t(lang, iq.prevArg)} onClick={() => move(-1)}>
+              <span aria-hidden="true">‹</span>
+            </button>
+            <span className="iq-pager-n">
+              {i + 1} / {list.length}
+            </span>
+            <button type="button" className="iq-round" aria-label={t(lang, iq.nextArg)} title={t(lang, iq.nextArg)} onClick={() => move(1)}>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+        </div>
+      )}
+      <div aria-live="polite">
         <ArgumentView key={arg.id} arg={arg} />
       </div>
     </Section>
@@ -872,41 +921,61 @@ function Arguments() {
 
 // ───────────────────────────────────────── E. objections — debate room
 
-function ObjectionView({ o }: { o: ObjectionEntry }) {
+const STEP_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = { claim: 'book', objection: 'bolt', response: 'shield', counter: 'scales', open: 'dots' }
+
+function ObjectionView({ o, n }: { o: ObjectionEntry; n: number }) {
   const { lang } = useCtx()
   return (
     <article id={`iq-obj-${o.id}`} className="iq-obj" data-iq-target={`obj-${o.id}`}>
-      <h3 className="iq-h3">{t(lang, o.title)}</h3>
-      <dl className="iq-facts">
-        <div>
-          <dt>{t(lang, iq.target)}</dt>
-          <dd>
-            <Inline text={o.target} />
-          </dd>
-        </div>
-        <div>
-          <dt>{t(lang, iq.matters)}</dt>
-          <dd>
-            <Inline text={o.matters} />
-          </dd>
-        </div>
-      </dl>
-      <ol className="iq-chain">
-        {o.chain.map((step, i) => (
-          <li key={i} className={`iq-step ${step.role}`}>
-            <p className="iq-step-role">
-              {t(lang, iq.steps[step.role])}
-              {step.who && <span className="iq-step-who"> · {t(lang, step.who)}</span>}
-            </p>
-            <p>
-              <Inline text={step.text} /> <Cites ids={step.cite} />
-            </p>
-          </li>
-        ))}
-      </ol>
-      <p className="iq-status">
-        <span className="iq-label">{t(lang, iq.status)}</span> <Inline text={o.status} /> <Cites ids={o.cite} />
-      </p>
+      <div className="iq-obj-side">
+        <span className="iq-num" aria-hidden="true">
+          {String(n).padStart(2, '0')}
+        </span>
+        <h3 className="iq-obj-title">{t(lang, o.title)}</h3>
+        <dl className="iq-obj-facts">
+          <div>
+            <Icon name="target" />
+            <dt>{t(lang, iq.target)}?</dt>
+            <dd>
+              <Inline text={o.target} />
+            </dd>
+          </div>
+          <div>
+            <Icon name="scales" />
+            <dt>{t(lang, iq.matters)}?</dt>
+            <dd>
+              <Inline text={o.matters} />
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div className="iq-obj-main">
+        <ol className="iq-chain">
+          {o.chain.map((step, i) => (
+            <li key={i} className={`iq-step ${step.role}`}>
+              <span className="iq-step-icon" aria-hidden="true">
+                <Icon name={STEP_ICONS[step.role] ?? 'dots'} />
+              </span>
+              <div>
+                <p className="iq-step-role">
+                  {t(lang, iq.steps[step.role])}
+                  {step.who && <span className="iq-step-who"> · {t(lang, step.who)}</span>}
+                </p>
+                <p>
+                  <Inline text={step.text} /> <Cites ids={step.cite} />
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="iq-status">
+          <Icon name="quill" />
+          <span className="iq-status-label">{t(lang, iq.status)}:</span>
+          <span>
+            <Inline text={o.status} /> <Cites ids={o.cite} />
+          </span>
+        </p>
+      </div>
     </article>
   )
 }
@@ -915,9 +984,11 @@ function Objections() {
   const { inquiry } = useCtx()
   return (
     <Section id="objections">
-      {(inquiry.objections ?? []).map((o) => (
-        <ObjectionView key={o.id} o={o} />
-      ))}
+      <div className="iq-objs">
+        {(inquiry.objections ?? []).map((o, i) => (
+          <ObjectionView key={o.id} o={o} n={i + 1} />
+        ))}
+      </div>
     </Section>
   )
 }
@@ -1374,57 +1445,63 @@ function targetsOf(inquiry: Inquiry, sections: SectionId[]): Target[] {
 
 const domIdOf = (target: string) => `iq-${target}`
 
-function TopicMap({ targets, active, lang, mini, onToggle }: { targets: Target[]; active: string; lang: Lang; mini: boolean; onToggle: () => void }) {
-  const [open, setOpen] = useState(false)
-  const activeSection = targets.find((x) => x.id === active || x.sub?.some((s) => s.id === active))?.id
+/** The parts of the topic as one row of tabs under the hero; "⋯" lists them all when they do not fit. */
+function PartTabs({ targets, part, lang }: { targets: Target[]; part: number; lang: Lang }) {
+  const track = useRef<HTMLDivElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const [menu, setMenu] = useState(false)
+  // keep the open part in view in the row
+  useEffect(() => {
+    const el = track.current?.querySelector<HTMLElement>('.iq-tab.on')
+    const row = track.current
+    if (el && row) row.scrollTo({ left: el.offsetLeft - row.clientWidth / 2 + el.clientWidth / 2, behavior: reduced() ? 'auto' : 'smooth' })
+  }, [part])
+  useEffect(() => {
+    if (!menu) return
+    const close = (event: MouseEvent | KeyboardEvent) => {
+      if (event instanceof KeyboardEvent ? event.key === 'Escape' : !menuRef.current?.contains(event.target as Node)) setMenu(false)
+    }
+    document.addEventListener('mousedown', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('mousedown', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [menu])
   const go = (id: string) => {
-    setOpen(false)
+    setMenu(false)
     jump(domIdOf(id))
   }
   return (
-    <nav className={`iq-map${open ? ' open' : ''}`} aria-label={t(lang, iq.map)}>
-      <button type="button" className="iq-map-toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <span>{t(lang, iq.map)}</span>
-        <span className="iq-map-current">{activeSection ? t(lang, iq.sections[activeSection]) : ''}</span>
-        <span aria-hidden="true">{open ? '▴' : '▾'}</span>
-      </button>
-      <div className="iq-map-body">
-        <div className="iq-map-head">
-          <p className="iq-map-title">
-            <Icon name="book" />
-            <span className="iq-map-title-text">{t(lang, iq.map)}</span>
-          </p>
-          <SideToggle open={!mini} side="left" label={t(lang, mini ? iq.mapShow : iq.mapHide)} onClick={onToggle} />
-        </div>
-        <ol className="iq-map-parts">
-          {targets.map((item, i) => (
-            <li key={item.id}>
-              <button
-                type="button"
-                className={`iq-map-link part${activeSection === item.id ? ' on' : ''}`}
-                aria-current={activeSection === item.id ? 'location' : undefined}
-                title={mini ? t(lang, item.label) : undefined}
-                onClick={() => go(item.id)}
-              >
-                <span className="iq-map-n" aria-hidden="true">
-                  {roman(i + 1)}
-                </span>
-                <span className="iq-map-label">{t(lang, item.label)}</span>
-              </button>
-              {item.sub && activeSection === item.id && !mini && (
-                <ul className="iq-map-sub">
-                  {item.sub.map((s) => (
-                    <li key={s.id}>
-                      <button type="button" className={`iq-map-link sub${active === s.id ? ' on' : ''}`} aria-current={active === s.id ? 'location' : undefined} onClick={() => go(s.id)}>
-                        {t(lang, s.label)}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ol>
+    <nav className="iq-tabs" aria-label={t(lang, iq.map)}>
+      <div className="iq-tabs-track" ref={track}>
+        {targets.map((item, i) => (
+          <button key={item.id} type="button" className={`iq-tab${i === part ? ' on' : ''}`} aria-current={i === part ? 'location' : undefined} onClick={() => go(item.id)}>
+            <span className="iq-tab-n" aria-hidden="true">
+              {roman(i + 1)}
+            </span>
+            <span>{t(lang, item.label)}</span>
+          </button>
+        ))}
+      </div>
+      <div className="iq-tabs-more" ref={menuRef}>
+        <button type="button" className="iq-tabs-more-btn" aria-expanded={menu} aria-haspopup="true" aria-label={t(lang, iq.allParts)} title={t(lang, iq.allParts)} onClick={() => setMenu((v) => !v)}>
+          <span aria-hidden="true">⋯</span>
+        </button>
+        {menu && (
+          <ol className="iq-tabs-menu">
+            {targets.map((item, i) => (
+              <li key={item.id}>
+                <button type="button" className={i === part ? 'on' : undefined} aria-current={i === part ? 'location' : undefined} onClick={() => go(item.id)}>
+                  <span className="iq-tab-n" aria-hidden="true">
+                    {roman(i + 1)}
+                  </span>
+                  {t(lang, item.label)}
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
       </div>
     </nav>
   )
@@ -1669,42 +1746,6 @@ function Hero({ crumbs, part, parts, hasOverview }: { crumbs: ReactNode; part: n
   )
 }
 
-/** Which part of the article is being read: the last target whose top has passed the reading line. */
-function useActive(ids: string[]): string {
-  const [active, setActive] = useState(ids[0] ?? '')
-  const key = ids.join('|')
-  useEffect(() => {
-    const els = key
-      .split('|')
-      .map((id) => document.querySelector<HTMLElement>(`[data-iq-target="${id}"]`))
-      .filter((el): el is HTMLElement => !!el)
-    if (!els.length) return
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const line = window.innerHeight * 0.3
-      let current = els[0].dataset.iqTarget ?? ''
-      for (const el of els) {
-        if (!el.getClientRects().length) continue // a chapter or part that is not shown
-        if (el.getBoundingClientRect().top - line <= 0) current = el.dataset.iqTarget ?? current
-      }
-      setActive(current)
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    onScroll()
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (frame) cancelAnimationFrame(frame)
-    }
-  }, [key])
-  return active
-}
-
 function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; question: Question; lang: Lang; crumbs: ReactNode; solved: string[] }) {
   const store = useProgressStore()
   const sections = sectionsOf(inquiry)
@@ -1719,7 +1760,6 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
       return next
     })
   const current = targets[part] ?? targets[0]
-  const active = useActive(current ? [current.id, ...(current.sub?.map((s) => s.id) ?? [])] : [])
   const activeSection = (current?.id ?? 'overview') as SectionId
   useEffect(() => {
     openPartOf = (el) => {
@@ -1759,8 +1799,8 @@ function Body({ inquiry, question, lang, crumbs, solved }: { inquiry: Inquiry; q
     <InquiryCtx value={{ inquiry, question, lang, numbers, solved, order: sections }}>
       <article className={`iq${inquiry.researched ? ' researched' : ''}`}>
         <Hero crumbs={crumbs} part={part + 1} parts={sections.length} hasOverview={sections.includes('overview')} />
-        <div className={`iq-layout${sides.map ? '' : ' map-min'}${sides.panel ? '' : ' panel-min'}`}>
-          <TopicMap targets={targets} active={active} lang={lang} mini={!sides.map} onToggle={() => toggleSide('map')} />
+        <PartTabs targets={targets} part={part} lang={lang} />
+        <div className={`iq-layout no-map${sides.panel ? '' : ' panel-min'}`}>
           <div className="iq-main">
             {!inquiry.researched && inquiry.gaps && part === 0 && (
               <aside className="iq-note caution iq-gaps">
