@@ -2,8 +2,10 @@ import { createContext, use, useContext, useEffect, useId, useRef, useState, typ
 import { flushSync } from 'react-dom'
 import { absolute } from './assetUrl'
 import { findChallenge } from './challenges'
-import { god, iq, pf, qs, t } from './copy'
+import { gl, god, iq, pf, qs, t } from './copy'
 import { glossary } from './glossary'
+import { glossEntries } from './glossaryEntries'
+import { domainVisuals } from './domainVisuals'
 import { inquiryFor, sectionsOf } from './inquiry'
 import type { ArgumentEntry, Block, Chapter, ConceptEntry, ExperimentEntry, Inquiry, Moment, ObjectionEntry, OpenDebate, PositionEntry, SectionId, Source, StudyEntry, ThinkerEntry } from './inquiry/types'
 import { Medallion } from './Library'
@@ -1365,33 +1367,89 @@ function conceptText(c: ConceptEntry, lang: Lang) {
   return { entry, term: c.term ? t(lang, c.term) : entry ? t(lang, entry.term) : c.id, def: c.def ? t(lang, c.def) : entry ? t(lang, entry.def) : '' }
 }
 
+const DOMAIN_PIC = (name: string) => `images/philosophical-domains/${name}-sm.webp`
+/** The project's own pictures, matched to a concept's field (glossary category). */
+const CATEGORY_PIC: Record<string, string> = {
+  religion: DOMAIN_PIC('01-varliq-ve-tanri'),
+  ancient: DOMAIN_PIC('01-varliq-ve-tanri'),
+  ethics: DOMAIN_PIC('03-exlaq-ve-edalet'),
+  metaphysics: DOMAIN_PIC('04-bilik-ve-heqiqet'),
+  method: DOMAIN_PIC('04-bilik-ve-heqiqet'),
+  self: DOMAIN_PIC('05-insan-ve-suur'),
+  existentialism: DOMAIN_PIC('06-heyat-ve-mena'),
+  eastern: DOMAIN_PIC('06-heyat-ve-mena'),
+}
+/** further pictures in the same style, so that cards side by side do not repeat one */
+const SPARE_PICS = [
+  DOMAIN_PIC('01-varliq-ve-tanri'),
+  DOMAIN_PIC('02-azadliq-ve-mesuliyyet'),
+  DOMAIN_PIC('03-exlaq-ve-edalet'),
+  DOMAIN_PIC('04-bilik-ve-heqiqet'),
+  DOMAIN_PIC('05-insan-ve-suur'),
+  DOMAIN_PIC('06-heyat-ve-mena'),
+  'images/logic-reasoning/01-argument-or-idea.webp',
+  'images/logic-reasoning/02-premise-and-conclusion.webp',
+  'images/logic-reasoning/03-validity-and-truth.webp',
+  'images/logic-reasoning/04-hidden-premises.webp',
+  'images/logic-reasoning/05-counterexamples.webp',
+  'images/logic-reasoning/06-objection-and-response.webp',
+]
+const CATEGORY_ICON: Record<string, Parameters<typeof Icon>[0]['name']> = {
+  religion: 'columns',
+  ancient: 'columns',
+  ethics: 'scales',
+  metaphysics: 'layers',
+  method: 'target',
+  self: 'people',
+  existentialism: 'quill',
+  eastern: 'spark',
+}
+
 function Concepts() {
-  const { inquiry, lang } = useCtx()
+  const { inquiry, question, lang } = useCtx()
+  const group = groupOf(question.id)
+  const topicPic = group ? domainVisuals[group.icon]?.srcSm : undefined
+  const used = new Set<string>()
+  const cards = (inquiry.concepts ?? []).map((c) => {
+    const category = glossEntries[c.glossary ?? c.id]?.category
+    const portrait = personPhotos[c.glossary ?? ''] ?? personPhotos[c.id]
+    const wanted = [portrait?.src, category ? CATEGORY_PIC[category] : undefined, topicPic].filter((x): x is string => !!x)
+    const pic = wanted.find((x) => !used.has(x)) ?? SPARE_PICS.find((x) => !used.has(x)) ?? wanted[0] ?? SPARE_PICS[0]
+    used.add(pic)
+    return { c, category, pic }
+  })
   return (
     <Section id="concepts">
-      <dl className="iq-concepts">
-        {(inquiry.concepts ?? []).map((c) => {
+      <ul className="iq-concept-cards">
+        {cards.map(({ c, category, pic }) => {
           const { entry, term, def } = conceptText(c, lang)
           return (
-            <div key={c.id} id={`iq-concept-${c.id}`} className="iq-concept">
-              <dt>{term}</dt>
-              <dd>
-                {def && <p>{def}</p>}
+            <li key={c.id} id={`iq-concept-${c.id}`} className="iq-concept-card">
+              <span className="iq-cc-img" aria-hidden="true">
+                <img src={absolute(pic)} alt="" loading="lazy" decoding="async" />
+              </span>
+              <div className="iq-cc-body">
+                <h3 className="iq-cc-title">
+                  <Icon name={(category && CATEGORY_ICON[category]) || 'book'} />
+                  {term}
+                </h3>
+                {def && <p className="iq-cc-def">{def}</p>}
                 {filled(c.context, lang) && (
-                  <p className="iq-muted">
+                  <p className="iq-cc-ctx">
                     <Inline text={c.context} />
                   </p>
                 )}
-                {entry && (
-                  <a className="iq-small iq-link" href={href.concept(entry.id)}>
-                    {t(lang, { az: 'Lüğətdə', en: 'In the glossary' })} →
-                  </a>
-                )}
-              </dd>
-            </div>
+                {category && <span className="iq-cc-chip">{t(lang, gl.category[category])}</span>}
+              </div>
+              {entry && (
+                <a className="iq-cc-go" href={href.concept(entry.id)} aria-label={`${term} — ${t(lang, { az: 'Lüğətdə', en: 'In the glossary' })}`} title={t(lang, { az: 'Lüğətdə', en: 'In the glossary' })}>
+                  <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </li>
           )
         })}
-      </dl>
+      </ul>
     </Section>
   )
 }
