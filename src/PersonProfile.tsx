@@ -1,4 +1,4 @@
-import { createContext, Suspense, use, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, Suspense, use, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { SchoolIcon } from './art'
 import { challengesFor } from './challenges'
 import { ch, db, pf, t } from './copy'
@@ -649,11 +649,18 @@ function Body({ person, cat, lang }: { person: Philosopher; cat: Cat; lang: Lang
   const profile = use(profileFor(person))
   const numbers = new Map([...profile.sources.filter((s) => s.kind === 'primary'), ...profile.sources.filter((s) => s.kind === 'secondary')].map((s, i) => [s.id, i + 1]))
   const ctx: Ctx = { person, profile, lang, numbers }
+  const tabs = useRef<HTMLOListElement>(null)
+  // keep the open category in view in the row
+  useEffect(() => {
+    const row = tabs.current
+    const on = row?.querySelector<HTMLElement>('a.on')
+    if (row && on) row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.clientWidth) / 2
+  }, [cat])
   return (
     <ProfileCtx.Provider value={ctx}>
       <Hero person={person} profile={profile} lang={lang} />
       <nav className="pp-cats" aria-label={t(lang, pf.catNav)}>
-        <ol>
+        <ol ref={tabs}>
           {CATS.map((c) => (
             <li key={c}>
               <a href={href.personCat(person.id, c)} className={c === cat ? 'on' : undefined} aria-current={c === cat ? 'page' : undefined}>
@@ -762,15 +769,23 @@ function Pager({ person, lang }: { person: Philosopher; lang: Lang }) {
 
 export default function PersonProfile({ person, cat, lang }: { person: Philosopher; cat?: string; lang: Lang }) {
   const current = asCat(cat)
-  // a new category: start reading at its title
+  // a new category of the same person: start reading at its title, not at the portrait again
+  const shown = useRef({ id: person.id, cat: current })
   useEffect(() => {
-    if (pendingSource || pendingIdea) return
-    const title = document.getElementById('pp-cat-title')
-    const nav = document.querySelector('.pp-cats')
-    if (!title || !nav) return
-    const top = nav.getBoundingClientRect().top
-    if (top < 0) nav.scrollIntoView({ block: 'start' })
-  }, [current])
+    const before = shown.current
+    shown.current = { id: person.id, cat: current }
+    if (before.id !== person.id || before.cat === current || pendingSource || pendingIdea) return
+    // after the app has put the new route at the top of the page
+    const frame = requestAnimationFrame(() => {
+      const paper = document.querySelector<HTMLElement>('.pp-paper')
+      const nav = document.querySelector<HTMLElement>('.pp-cats')
+      if (!paper || !nav) return
+      // room for the top bar too: it may be showing after the jump
+      const bar = parseFloat(getComputedStyle(nav).getPropertyValue('--topbar-h')) || 76
+      window.scrollTo({ top: window.scrollY + paper.getBoundingClientRect().top - nav.offsetHeight - bar - 12, behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [person.id, current])
   return (
     <article className="pp" data-person={person.id} lang={lang}>
       <Suspense
