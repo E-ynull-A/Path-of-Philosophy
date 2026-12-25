@@ -18,6 +18,7 @@ import { href } from './router'
 import { SaveButton } from './SaveButton'
 import { loadVotes } from './storage'
 import { artOf } from './topicArt'
+import { Icon, type IconName } from './InquiryIcon'
 import { groupOf } from './topicsData'
 import type { Lang, Text } from './types'
 
@@ -421,33 +422,6 @@ function ChapterTitle({ chapter, n }: { chapter: Chapter; n: number }) {
   )
 }
 
-/** Small engraved icons for the topic map and the reading companion. */
-function Icon({ name }: { name: 'book' | 'scales' | 'columns' | 'scroll' | 'target' | 'layers' | 'people' | 'quill' | 'link' | 'spark' | 'bolt' | 'shield' | 'dots' | 'globe' }) {
-  const paths: Record<string, string[]> = {
-    book: ['M12 6.5C9.6 5 6.6 4.8 3.5 5.6v13c3.1-.8 6.1-.6 8.5.9 2.4-1.5 5.4-1.7 8.5-.9v-13c-3.1-.8-6.1-.6-8.5.9zM12 6.5v13'],
-    scales: ['M12 4v15.5M7.5 20h9M5 7.5h14', 'M5 7.5L2.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7zM19 7.5L16.6 13c.5 1.1 1.4 1.7 2.4 1.7s1.9-.6 2.4-1.7z'],
-    columns: ['M3.5 9h17M4.5 9L12 4.5 19.5 9M6 9v9M10 9v9M14 9v9M18 9v9M3.5 20h17'],
-    scroll: ['M7 4.5h10a2 2 0 0 1 2 2V18a1.5 1.5 0 0 1-3 0v-1.5H5V6.5a2 2 0 0 1 2-2zM16 18a1.5 1.5 0 0 0 1.5 1.5H7', 'M8.5 8.5h7M8.5 11.5h7'],
-    target: ['M12 4a8 8 0 1 0 8 8', 'M12 8a4 4 0 1 0 4 4', 'M12 12l7-7M16.5 4.5H19.5V7.5'],
-    layers: ['M12 4l8.5 4.5L12 13 3.5 8.5z', 'M3.5 12.5L12 17l8.5-4.5M3.5 16L12 20.5l8.5-4.5'],
-    people: ['M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3.5 19.5c.8-3 2.9-4.8 5.5-4.8s4.7 1.8 5.5 4.8', 'M15.5 5.3a3 3 0 0 1 0 5.4M17 14.9c1.8.5 3 2 3.5 4.6'],
-    quill: ['M19.5 4.5C13 5.5 8.5 10 6.5 17l-1 2.5 2.5-1.5c7-2 11-7 11.5-13.5z', 'M6.5 17L14 9.5'],
-    link: ['M10 14l4-4', 'M8.5 11.5l-2 2a3 3 0 0 0 4.2 4.2l2-2M15.5 12.5l2-2a3 3 0 0 0-4.2-4.2l-2 2'],
-    spark: ['M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z'],
-    bolt: ['M13.5 3L6 13.5h5.5L10 21l8-11h-5.5z'],
-    shield: ['M12 3.5l7 2.6v5.4c0 4.4-2.9 7.7-7 9-4.1-1.3-7-4.6-7-9V6.1z', 'M8.8 12.2l2.2 2.2 4.2-4.4'],
-    globe: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M3.5 12h17M12 3.5c5 4.7 5 12.3 0 17M12 3.5c-5 4.7-5 12.3 0 17'],
-    dots: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M8 12h.01M12 12h.01M16 12h.01'],
-  }
-  return (
-    <svg className="iq-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {paths[name].map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </svg>
-  )
-}
-
 // ───────────────────────────────────────── B. history — interactive timeline
 
 function eraOf(year: number): Text {
@@ -457,7 +431,7 @@ function eraOf(year: number): Text {
   return { az: 'Müasir dövr', en: 'Contemporary' }
 }
 
-const ERA_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = { Antiquity: 'columns', 'Middle Ages': 'book', 'Early modern and modern': 'spark', Contemporary: 'target' }
+const ERA_ICONS: Record<string, IconName> = { Antiquity: 'columns', 'Middle Ages': 'book', 'Early modern and modern': 'spark', Contemporary: 'target' }
 
 function History() {
   const { inquiry, lang } = useCtx()
@@ -948,7 +922,7 @@ function Arguments() {
 
 // ───────────────────────────────────────── E. objections — debate room
 
-const STEP_ICONS: Record<string, Parameters<typeof Icon>[0]['name']> = { claim: 'book', objection: 'bolt', response: 'shield', counter: 'scales', open: 'dots' }
+const STEP_ICONS: Record<string, IconName> = { claim: 'book', objection: 'bolt', response: 'shield', counter: 'scales', open: 'dots' }
 
 function ObjectionView({ o, n }: { o: ObjectionEntry; n: number }) {
   const { lang, question } = useCtx()
@@ -1395,7 +1369,7 @@ function conceptText(c: ConceptEntry, lang: Lang) {
   return { entry, term: c.term ? t(lang, c.term) : entry ? t(lang, entry.term) : c.id, def: c.def ? t(lang, c.def) : entry ? t(lang, entry.def) : '' }
 }
 
-const CATEGORY_ICON: Record<string, Parameters<typeof Icon>[0]['name']> = {
+const CATEGORY_ICON: Record<string, IconName> = {
   religion: 'columns',
   ancient: 'columns',
   ethics: 'scales',
@@ -1567,7 +1541,7 @@ function SourceEntry({ s, n }: { s: Source; n: number }) {
 
 function Sources() {
   const { inquiry, lang, numbers } = useCtx()
-  const groups: { title: Text; lede: Text; icon: Parameters<typeof Icon>[0]['name']; items: Source[] }[] = [
+  const groups: { title: Text; lede: Text; icon: IconName; items: Source[] }[] = [
     { title: iq.srcTitles.primary, lede: iq.srcLedes.primary, icon: 'book', items: inquiry.sources.filter((s) => s.kind === 'primary' && !s.further) },
     { title: iq.srcTitles.secondary, lede: iq.srcLedes.secondary, icon: 'globe', items: inquiry.sources.filter((s) => s.kind === 'secondary' && !s.further) },
     { title: iq.further, lede: iq.srcLedes.further, icon: 'layers', items: inquiry.sources.filter((s) => s.further) },
@@ -1617,6 +1591,20 @@ function targetsOf(inquiry: Inquiry, sections: SectionId[]): Target[] {
 const domIdOf = (target: string) => `iq-${target}`
 
 /** The parts of the topic as one row of tabs under the hero; "⋯" lists them all when they do not fit. */
+const SECTION_ICONS: Record<SectionId, IconName> = {
+  overview: 'book',
+  history: 'scroll',
+  positions: 'columns',
+  arguments: 'scales',
+  objections: 'shield',
+  debates: 'bubble',
+  thinkers: 'people',
+  experiments: 'bulb',
+  science: 'flask',
+  concepts: 'layers',
+  sources: 'quill',
+}
+
 function PartTabs({ targets, part, lang }: { targets: Target[]; part: number; lang: Lang }) {
   const track = useRef<HTMLDivElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -1655,7 +1643,19 @@ function PartTabs({ targets, part, lang }: { targets: Target[]; part: number; la
           </button>
         ))}
       </div>
+      {/* phones: ten names do not fit in a row, so the open part stands alone between two arrows and its name opens the list */}
+      <button type="button" className="iq-tabs-step" disabled={part === 0} aria-label={t(lang, iq.prevPart)} onClick={() => go(targets[part - 1].id)}>
+        <span aria-hidden="true">‹</span>
+      </button>
       <div className="iq-tabs-more" ref={menuRef}>
+        <button type="button" className="iq-tabs-now" aria-expanded={menu} aria-haspopup="true" onClick={() => setMenu((v) => !v)}>
+          <Icon name={SECTION_ICONS[targets[part].id as SectionId]} />
+          <span className="iq-tabs-now-name">{t(lang, targets[part].label)}</span>
+          <span className="iq-tabs-now-n">
+            {part + 1}/{targets.length}
+          </span>
+          <span className="iq-tabs-now-caret" aria-hidden="true" />
+        </button>
         <button type="button" className="iq-tabs-more-btn" aria-expanded={menu} aria-haspopup="true" aria-label={t(lang, iq.allParts)} title={t(lang, iq.allParts)} onClick={() => setMenu((v) => !v)}>
           <span aria-hidden="true">⋯</span>
         </button>
@@ -1667,13 +1667,17 @@ function PartTabs({ targets, part, lang }: { targets: Target[]; part: number; la
                   <span className="iq-tab-n" aria-hidden="true">
                     {roman(i + 1)}
                   </span>
-                  {t(lang, item.label)}
+                  <Icon name={SECTION_ICONS[item.id as SectionId]} />
+                  <span>{t(lang, item.label)}</span>
                 </button>
               </li>
             ))}
           </ol>
         )}
       </div>
+      <button type="button" className="iq-tabs-step" disabled={part === targets.length - 1} aria-label={t(lang, iq.nextPart)} onClick={() => go(targets[part + 1].id)}>
+        <span aria-hidden="true">›</span>
+      </button>
     </nav>
   )
 }
@@ -1691,7 +1695,7 @@ function Panel({ activeSection, mini, onToggle }: { activeSection: SectionId; mi
   const context = iq.contexts[activeSection]
   if (mini) {
     // folded: one small icon per box; any of them opens the panel
-    const boxes: [Parameters<typeof Icon>[0]['name'], Text, boolean][] = [
+    const boxes: [IconName, Text, boolean][] = [
       ['book', iq.summary, true],
       ['target', iq.context, !!context],
       ['layers', iq.keyConcepts, concepts.length > 0],

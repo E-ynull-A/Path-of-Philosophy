@@ -29249,6 +29249,15 @@ html {
   }
 }
 
+/* parts of the tab bars that only phones show */
+.iq-tabs-step,
+.iq-tabs-now,
+.iq-tabs-menu .iq-icon,
+.pp-cat-short,
+.pp-cats .iq-icon {
+  display: none;
+}
+
 /* ── Phones: section tabs are a slim strip that belongs to the top bar ──────────────────
    It sits flush under the bar, and rises to the very top when the bar tucks away, so no
    text ever shows above it or around its corners. */
@@ -29274,52 +29283,173 @@ html {
     top: -1px;
   }
 
-  .pp-cats ol,
-  .iq-tabs-track {
-    gap: 0;
-    padding: 0 calc(var(--tab-gutter) - 12px);
-  }
-
+  /* a profile: seven icons with one word each, all on screen at once */
   .pp-cats ol {
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+    padding: 0 6px;
+    overflow: visible;
   }
 
-  .pp-cats a,
-  .iq-tab {
-    align-items: center;
-    min-height: 46px;
-    padding: 0 12px;
+  .pp-cats a {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 56px;
+    padding: 6px 0 7px;
     border-radius: 0;
-    color: #b9ad94;
-    font-size: 0.9rem;
+    color: #a99e87;
+    font-size: 0.7rem;
     font-weight: 500;
+    line-height: 1.2;
   }
 
-  .iq-tab + .iq-tab::before {
-    display: none;
-  }
-
-  .pp-cats a:hover,
-  .iq-tab:hover {
+  .pp-cats a:hover {
     background: none;
   }
 
-  .pp-cats a.on,
-  .iq-tab.on {
+  .pp-cats .iq-icon {
+    display: block;
+    width: 21px;
+    height: 21px;
+  }
+
+  .pp-cats a.on {
     background: none;
     box-shadow: inset 0 -2px 0 #e8c47c;
     color: #f4d794;
     font-weight: 600;
   }
 
-  .pp-cats a:focus-visible,
-  .iq-tab:focus-visible {
-    outline-offset: -4px;
+  .pp-cats a:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .pp-cat-short {
+    display: block;
+  }
+
+  .pp-cat-long {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  /* a topic: the open part between two arrows; its name opens the whole list */
+  .iq-tabs {
+    gap: 0;
+  }
+
+  .iq-tabs-track,
+  .iq-tabs-more-btn,
+  .iq-tabs-menu .iq-tab-n {
+    display: none;
+  }
+
+  .iq-tabs-step,
+  .iq-tabs-now {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #f4d794;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .iq-tabs-step {
+    flex: none;
+    width: 52px;
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .iq-tabs-step:disabled {
+    opacity: 0.28;
+    cursor: default;
   }
 
   .iq-tabs-more {
-    margin-right: 10px;
+    flex: 1;
+    min-width: 0;
+    position: static;
+  }
+
+  .iq-tabs-now {
+    width: 100%;
+    gap: 9px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .iq-tabs-now .iq-icon,
+  .iq-tabs-menu .iq-icon {
+    display: block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .iq-tabs-now-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .iq-tabs-now-n {
+    color: #a99e87;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .iq-tabs-now-caret {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .iq-tabs-now[aria-expanded='true'] .iq-tabs-now-caret {
+    margin-top: 4px;
+    transform: rotate(225deg);
+  }
+
+  .iq-tabs-step:focus-visible,
+  .iq-tabs-now:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -4px;
+  }
+
+  .iq-tabs-menu {
+    top: 100%;
+    right: 0;
+    left: 0;
+    min-width: 0;
+    max-height: calc(100dvh - 130px);
+    padding: 6px 12px 10px;
+    overflow-y: auto;
+    border-width: 0 0 1px;
+    border-radius: 0 0 16px 16px;
+    background: #0b0f0d;
+  }
+
+  .iq-tabs-menu button {
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: center;
+    min-height: 46px;
+  }
+
+  .iq-tabs-menu .iq-icon {
+    color: #d6ad66;
   }
 }
 
@@ -29327,5 +29457,16 @@ html {
   .pp-cats,
   .iq-tabs {
     transition: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .iq-tabs-step {
+    width: 36px;
+  }
+
+  .iq-tabs-now {
+    gap: 6px;
+    font-size: 0.84rem;
   }
 }

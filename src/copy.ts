@@ -400,6 +400,16 @@ export const pf = {
     links: { az: 'Əlaqələr', en: 'Connections' },
     critique: { az: 'Tənqidlər və mənbələr', en: 'Criticism and sources' },
   },
+  /** one word under each icon on phones */
+  catsShort: {
+    overview: { az: 'Baxış', en: 'Overview' },
+    biography: { az: 'Həyatı', en: 'Life' },
+    philosophy: { az: 'Fəlsəfə', en: 'Thought' },
+    ideas: { az: 'İdeyalar', en: 'Ideas' },
+    works: { az: 'Əsərlər', en: 'Works' },
+    links: { az: 'Əlaqələr', en: 'Links' },
+    critique: { az: 'Tənqid', en: 'Critique' },
+  },
   catNav: { az: 'Profil bölmələri', en: 'Profile sections' },
   themes: { az: 'Bu profildəki əsas ideyalar', en: 'Key ideas in this profile' },
   schools: { az: 'Məktəbləri', en: 'Schools' },

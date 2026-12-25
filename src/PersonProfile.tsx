@@ -13,6 +13,7 @@ import { useProgressStore } from './progressContext'
 import { Term } from './Rich'
 import { href } from './router'
 import type { Lang, Text } from './types'
+import { Icon, type IconName } from './InquiryIcon'
 
 /*
  * #/learn/p/<id>[/<category>] — one philosopher, one shared layout.
@@ -23,6 +24,7 @@ import type { Lang, Text } from './types'
 
 const CATS = ['overview', 'biography', 'philosophy', 'ideas', 'works', 'links', 'critique'] as const
 type Cat = (typeof CATS)[number]
+const CAT_ICONS: Record<Cat, IconName> = { overview: 'book', biography: 'person', philosophy: 'columns', ideas: 'bulb', works: 'quill', links: 'link', critique: 'scales' }
 
 const asCat = (value?: string): Cat => ((CATS as readonly string[]).includes(value ?? '') ? (value as Cat) : 'overview')
 
@@ -649,22 +651,19 @@ function Body({ person, cat, lang }: { person: Philosopher; cat: Cat; lang: Lang
   const profile = use(profileFor(person))
   const numbers = new Map([...profile.sources.filter((s) => s.kind === 'primary'), ...profile.sources.filter((s) => s.kind === 'secondary')].map((s, i) => [s.id, i + 1]))
   const ctx: Ctx = { person, profile, lang, numbers }
-  const tabs = useRef<HTMLOListElement>(null)
-  // keep the open category in view in the row
-  useEffect(() => {
-    const row = tabs.current
-    const on = row?.querySelector<HTMLElement>('a.on')
-    if (row && on) row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - on.clientWidth) / 2
-  }, [cat])
   return (
     <ProfileCtx.Provider value={ctx}>
       <Hero person={person} profile={profile} lang={lang} />
       <nav className="pp-cats" aria-label={t(lang, pf.catNav)}>
-        <ol ref={tabs}>
+        <ol>
           {CATS.map((c) => (
             <li key={c}>
               <a href={href.personCat(person.id, c)} className={c === cat ? 'on' : undefined} aria-current={c === cat ? 'page' : undefined}>
-                {t(lang, pf.cats[c])}
+                <Icon name={CAT_ICONS[c]} />
+                <span className="pp-cat-long">{t(lang, pf.cats[c])}</span>
+                <span className="pp-cat-short" aria-hidden="true">
+                  {t(lang, pf.catsShort[c])}
+                </span>
               </a>
             </li>
           ))}
