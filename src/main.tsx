@@ -11,6 +11,7 @@ import '@fontsource/cormorant-garamond/500-italic.css'
 import './index.css'
 // Visual design layer ("ink and parchment"); styles only — see the header of design.css.
 import './design.css'
+import './phone.css'
 import App from './App.tsx'
 import { startAccount, takeSigninFlag } from './account'
 

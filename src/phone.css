@@ -1,0 +1,1412 @@
+/* ═══════════════ Phones: one calm column ═══════════════
+   On a phone the frames, glows and filled boxes that organise a wide screen only take room.
+   Here the words and pictures stay exactly the same; hairlines and space do the separating.
+   Loaded after design.css; `.shell-main` lifts every rule above the desktop one. */
+
+@media (max-width: 720px) {
+  .shell-main {
+    --hair: rgba(214, 173, 102, 0.16);
+  }
+
+  /* ── top bar: plain icons, the language as two words */
+  .shell-main .shell-icon-btn,
+  .shell-main .shell-top .search-btn.wide,
+  .shell-main .shell-top .lang {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .shell-top .search-btn.wide,
+  .shell-main .shell-icon-btn {
+    color: #e8dcc2;
+  }
+
+  .shell-main .shell-icon-btn {
+    margin-left: -10px;
+  }
+
+  .shell-main .shell-top .lang button {
+    min-width: 0;
+    padding: 0 8px;
+    border-radius: 0;
+    background: none;
+    color: #9c917b;
+    font-size: 0.88rem;
+  }
+
+  .shell-main .shell-top .lang button.on {
+    background: none;
+    color: #f0ce8c;
+    font-weight: 600;
+  }
+
+  .shell-main .shell-top .lang button + button {
+    border-left: 1px solid var(--hair);
+  }
+
+  /* ── page heading: in Learn the section menu already names the page, in Play the tabs do */
+  .shell-main .lib-head:has(+ .lt-mobile),
+  .shell-main .sina-lib-head {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    clip-path: inset(50%);
+  }
+
+  .shell-main .lt-mobile {
+    margin: 6px 0 14px;
+  }
+
+  .shell-main .lt-mobile .lt-current {
+    justify-content: flex-start;
+    gap: 12px;
+    width: auto;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #f6ecd6;
+    font-family: var(--serif);
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: left;
+  }
+
+  .shell-main .sina-front-tabs {
+    justify-content: space-between;
+    gap: 0;
+    margin: 6px 0 18px;
+    padding: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .shell-main .sina-front-tabs a {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 0 2px;
+    font-size: clamp(0.74rem, 3.55vw, 0.92rem);
+    letter-spacing: 0;
+  }
+
+  /* ── home */
+  .shell-main .dash {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .shell-main .dash-grid,
+  .shell-main .dash-right,
+  .shell-main .dash-lists {
+    gap: 0;
+  }
+
+  .shell-main .dash-hero {
+    margin: 0 -20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .dash-hero-copy {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .shell-main .dash-resume {
+    margin: 0 20px 20px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .dash-resume .dash-thumb {
+    align-self: center;
+    width: 72px;
+    height: 60px;
+    border-radius: 8px;
+  }
+
+  .shell-main .dash-card {
+    padding: 22px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .dash-tiles {
+    gap: 12px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .shell-main .dash-tile {
+    min-height: 116px;
+    height: 116px;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  .shell-main .dash-arrow {
+    border-color: transparent;
+    background: none;
+  }
+
+  /* ── Learn: schools */
+  .shell-main .sch-search,
+  .shell-main .sch-filter-btn,
+  .shell-main .atlas-periods,
+  .shell-main .atlas-select select {
+    border-color: var(--hair);
+    background: rgba(8, 12, 10, 0.5);
+    box-shadow: none;
+  }
+
+  .shell-main .sch-stage {
+    margin: 0 -20px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .sch-frame {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .shell-main .sch-arrow {
+    border-color: transparent;
+    background: rgba(8, 12, 10, 0.45);
+    box-shadow: none;
+  }
+
+  .shell-main .sch-add,
+  .shell-main .sch-keep {
+    border-color: transparent;
+    background: none;
+  }
+
+  .shell-main .sch-strip button {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+    opacity: 0.6;
+  }
+
+  .shell-main .sch-strip button.on {
+    border-color: transparent;
+    background: none;
+    box-shadow: inset 0 -2px 0 #e8c47c;
+    border-radius: 0;
+    opacity: 1;
+  }
+
+  .shell-main .sch-compare {
+    padding: 22px 0;
+    border: 0;
+    border-top: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* ── Learn: philosophers */
+  .shell-main .atlas-periods {
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .atlas-periods button.on {
+    border-radius: 0;
+    background: none;
+    box-shadow: inset 0 -2px 0 #e8c47c;
+    color: #f4d794;
+  }
+
+  .shell-main .atlas-card {
+    border-color: transparent;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+
+  /* ── a philosopher's profile */
+  .shell-main .pp-hero {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .pp-hero::after {
+    display: none;
+  }
+
+  .shell-main .pp-hero-in {
+    padding: 4px 0 18px;
+  }
+
+  .shell-main .pp-portrait {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .shell-main .pp-actions {
+    gap: 4px 20px;
+  }
+
+  .shell-main .pp-save,
+  .shell-main .pp-school {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .shell-main .pp-cats {
+    margin-top: 0;
+  }
+
+  .shell-main .pp-paper {
+    margin: 0 -20px;
+    padding: 26px 20px 30px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .pp-pager a {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* ── Learn: topics */
+  .shell-main .tp-feature {
+    min-height: 0;
+    margin: 0 -20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .tp-feature-in {
+    min-height: 290px;
+    padding: 110px 20px 22px;
+  }
+
+  .shell-main .tp-areas {
+    gap: 0;
+  }
+
+  .shell-main .tp-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    min-height: 76px;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .shell-main .tp-glyph {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* ── one topic */
+  .shell-main .iq-hero {
+    margin: 0 -20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-domain {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .shell-main .iq-hero .save-btn,
+  .shell-main .iq-hero .iq-icon-btn {
+    border-color: transparent;
+  }
+
+  .shell-main .iq-tabs {
+    margin-bottom: 24px;
+  }
+
+  .shell-main .iq-main .iq-sec > .iq-sec-head {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-main .iq-sec > .iq-sec-head::before,
+  .shell-main .iq-sec-kicker-rule {
+    display: none;
+  }
+
+  .shell-main .iq-ch-panel,
+  .shell-main .iq-tl .iq-tl-detail,
+  .shell-main .iq-src-group,
+  .shell-main .iq-panel {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-main > .iq-pager {
+    border-width: 1px 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* ── Learn: glossary */
+  .shell-main .gloss-panel {
+    margin: 0 -20px;
+    padding: 20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .gloss-cards {
+    gap: 0;
+  }
+
+  .shell-main .gloss-card {
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(90, 66, 28, 0.16);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .gloss-go {
+    right: 0;
+    border-color: transparent;
+    background: none;
+  }
+
+  /* ── Play: challenges */
+  .shell-main .ch-journey {
+    border: 0;
+    border-top: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .ch-journey-intro {
+    min-height: 0;
+    height: auto;
+    padding: 22px 0 4px;
+    background: none;
+  }
+
+  .shell-main .ch-journey-intro::before,
+  .shell-main .ch-journey-intro::after,
+  .shell-main .ch-list::before,
+  .shell-main .ch-row::before,
+  .shell-main .ch-row::after,
+  .shell-main .ch-node {
+    display: none;
+  }
+
+  .shell-main .ch-list {
+    padding: 0;
+  }
+
+  .shell-main .ch-row {
+    margin: 0;
+    padding: 0;
+  }
+
+  .shell-main .ch-stage {
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* ── Play: the story */
+  .shell-main .st-feature {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .st-cover {
+    margin: 0 -20px;
+  }
+
+  .shell-main .st-feature .art-wrap {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .shell-main .st-body {
+    padding: 18px 0 8px;
+  }
+
+  .shell-main .st-ch-art,
+  .shell-main .st-ch-blank {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* ── Play: thought experiments, a list with small pictures */
+  .shell-main .ex-wall {
+    display: block;
+  }
+
+  .shell-main .ex-wall > li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .shell-main .ex-card {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    padding: 16px 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .ex-card .ex-art {
+    width: 116px;
+    height: 104px;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 10px;
+  }
+
+  .shell-main .ex-card .ex-body {
+    display: grid;
+    gap: 5px;
+    padding: 0;
+  }
+
+  /* ── inside Play: the same three words as a row of text */
+  .shell-main .sina-nav.compact {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .shell-main .sina-nav.compact .sina-tabs {
+    display: flex;
+    justify-content: space-between;
+    order: -1;
+    width: 100%;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .shell-main .sina-nav.compact .sina-tabs a {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(0.74rem, 3.55vw, 0.92rem);
+    white-space: nowrap;
+  }
+
+  .shell-main .sina-nav.compact .sina-tabs a svg {
+    display: none;
+  }
+
+  .shell-main .sina-nav.compact .sina-tabs a.on {
+    box-shadow: inset 0 -2px 0 #e8c47c;
+    color: #f4d794;
+  }
+
+  .shell-main .sina-nav.compact .restart {
+    align-self: flex-end;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* ── reading sheets run edge to edge, without corner ornaments */
+  .shell-main .ex-sheet {
+    width: auto;
+    margin: 0 -20px;
+    padding: 26px 20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .ex-sheet::before,
+  .shell-main .ex-sheet::after {
+    display: none;
+  }
+
+  .shell-main .layout .side {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .layout .side-block {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .shell-main .journal-page.detail {
+    margin: 0 -20px;
+    padding: 24px 20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .personal-list.pl-frame {
+    padding: 10px 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .personal-list.pl-frame::before,
+  .shell-main .personal-list.pl-frame::after {
+    display: none;
+  }
+
+  .shell-main .site-footer {
+    margin-top: 28px;
+  }
+}
+
+/* ═══════════════ second layer: single pieces ═══════════════ */
+@media (max-width: 720px) {
+  /* headings that were nested one element deeper */
+  .shell-main .lt-mobile .lt-current strong {
+    color: #f6ecd6;
+    font-size: 1.85rem;
+    font-weight: 500;
+  }
+
+  .shell-main .lt-mobile .lt-current .lt-label {
+    display: none;
+  }
+
+  .shell-main .sina-front-tabs a,
+  .shell-main .sina-front-tabs a.on {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+
+  .shell-main .sina-front-tabs a::after {
+    right: 0;
+    left: 0;
+  }
+
+  .shell-main .shell-top .lang {
+    align-items: center;
+  }
+
+  .shell-main .shell-top .lang button + button {
+    position: relative;
+    border-left: 0;
+  }
+
+  .shell-main .shell-top .lang button + button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 1px;
+    height: 12px;
+    margin-top: -6px;
+    background: rgba(214, 173, 102, 0.35);
+  }
+
+  .shell-main .dash-resume .dash-resume-body {
+    padding-left: 14px;
+  }
+
+  .shell-main .dash-tile {
+    min-height: 124px;
+    height: 124px;
+  }
+
+  .shell-main .tp-areas-title {
+    margin-top: 26px;
+  }
+
+  /* ── thought experiments: all ten rows alike */
+  .shell-main .ex-wall > li:nth-child(n) .ex-card {
+    grid-template-rows: none;
+    grid-template-columns: 116px minmax(0, 1fr);
+  }
+
+  .shell-main .ex-wall > li:nth-child(n) .ex-art {
+    width: 116px;
+    height: 104px;
+    min-height: 0;
+    border-radius: 10px;
+  }
+
+  .shell-main .ex-wall > li:nth-child(n) .ex-body {
+    padding: 0;
+  }
+
+  .shell-main .ex-wall > li:nth-child(n) .ex-body strong {
+    font-size: 1.25rem;
+  }
+
+  .shell-main .ex-wall > li:nth-child(n) .ex-teaser {
+    font-size: 0.88rem;
+  }
+
+  .shell-main .ex-wall > li:last-child {
+    border-bottom: 0;
+  }
+
+  /* ── one experiment: parchment edge to edge, answers as plain rows */
+  .shell-main .scene.reader.ex-sheet {
+    width: auto;
+    margin: 0 -20px;
+    padding: 24px 20px 26px;
+    border: 0;
+    border-radius: 0;
+    background: #f5ead2;
+    box-shadow: none;
+  }
+
+  .shell-main .ex-corner,
+  .shell-main .pl-corner {
+    display: none;
+  }
+
+  .shell-main .scene.reader.ex-sheet .choices {
+    gap: 0;
+  }
+
+  .shell-main .scene.reader.ex-sheet .choice {
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(154, 116, 54, 0.28);
+    background: none;
+    clip-path: none;
+  }
+
+  /* ── challenges */
+  .shell-main .ch-row.is-current .ch-stage {
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .ch-stage {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .shell-main .ch-row-art {
+    margin: 0;
+    box-shadow: none;
+  }
+
+  /* ── lessons: a plain list with small pictures */
+  .shell-main .rz-stages,
+  .shell-main .rz-stage-lessons {
+    row-gap: 0;
+  }
+
+  .shell-main .rz-links,
+  .shell-main .rz-stage::before,
+  .shell-main .rz-stage::after,
+  .shell-main .rz-stage-lessons > li::before,
+  .shell-main .rz-stage-lessons > li::after,
+  .shell-main .lesson-card::before,
+  .shell-main .lesson-card::after {
+    display: none;
+  }
+
+  .shell-main .reasoning-index .lesson-card {
+    grid-template-columns: 96px minmax(0, 1fr) 24px;
+    gap: 16px;
+    align-items: center;
+    min-height: 0;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .reasoning-index .lesson-pic {
+    position: relative;
+    inset: auto;
+    width: 96px;
+    height: 76px;
+    border-radius: 10px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .shell-main .reasoning-index .lesson-num {
+    position: absolute;
+    top: 18px;
+    left: 5px;
+    width: auto;
+    height: auto;
+    padding: 1px 6px;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(8, 12, 10, 0.72);
+    box-shadow: none;
+    font-size: 0.72rem;
+  }
+
+  .shell-main .reasoning-index .lesson-label {
+    padding: 0;
+  }
+
+  .shell-main .reasoning-index .lesson-go {
+    position: static;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #d6ad66;
+  }
+
+  .shell-main .rz-private {
+    border: 0;
+  }
+
+  /* ── glossary: keep the words clear of the arrow */
+  .shell-main .gloss-card .gloss-def {
+    padding-right: 22px;
+  }
+
+  /* ── one topic: chapters, positions, thinkers and concepts as rows */
+  .shell-main .iq-sec-kicker::before,
+  .shell-main .iq-sec-kicker::after {
+    display: none;
+  }
+
+  .shell-main .iq-ch-cards {
+    gap: 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .shell-main .iq-ch-card,
+  .shell-main .iq-ch-card.on {
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-ch-card.on .iq-ch-title {
+    color: #f4d794;
+  }
+
+  .shell-main .iq-ch-panel {
+    padding: 26px 0 0;
+  }
+
+  .shell-main .iq-tl .iq-eras {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-tl .iq-era,
+  .shell-main .iq-tl .iq-era.on {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-tl .iq-era.on {
+    color: #f4d794;
+    box-shadow: inset 0 -2px 0 #e8c47c;
+  }
+
+  .shell-main .iq-tl .iq-tl-dot.on {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-tl .iq-tl-detail {
+    padding: 22px 0 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .shell-main .has-photo .iq-tl-top .iq-arg-steps {
+    right: 0;
+  }
+
+  .shell-main .iq-tl-photo {
+    border-color: transparent;
+  }
+
+  .shell-main .iq-round {
+    border-color: transparent;
+    background: none;
+    font-size: 1.35rem;
+  }
+
+  .shell-main .iq-pos,
+  .shell-main .iq-debate,
+  .shell-main .iq-thinker,
+  .shell-main .iq-exp,
+  .shell-main .iq-obj {
+    padding: 20px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-pos-row {
+    padding: 0;
+  }
+
+  .shell-main .iq-pos-art,
+  .shell-main .iq-exp-art {
+    border-color: transparent;
+  }
+
+  .shell-main .iq-pos-more {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #e8c47c;
+  }
+
+  .shell-main .iq-positions,
+  .shell-main .iq-debates,
+  .shell-main .iq-thinkers,
+  .shell-main .iq-objs,
+  .shell-main .iq-exps,
+  .shell-main .iq-concept-cards {
+    gap: 0;
+  }
+
+  .shell-main .iq-debate,
+  .shell-main .iq-obj,
+  .shell-main .iq-exp {
+    margin: 0;
+  }
+
+  .shell-main .iq-side {
+    padding: 12px 0 12px 14px;
+    border: 0;
+    border-left: 2px solid rgba(214, 173, 102, 0.45);
+    background: none;
+  }
+
+  .shell-main .iq-concept-card {
+    padding: 18px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-cc-go {
+    top: 14px;
+    right: -6px;
+    border-color: transparent;
+    background: none;
+  }
+
+  .shell-main .iq-cc-chip {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #d6ad66;
+  }
+
+  /* objections: the steps hang on one line instead of four boxes */
+  .shell-main .iq-obj-side {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-obj-side .iq-obj-art {
+    width: calc(100% + 40px);
+    margin-right: -20px;
+    margin-left: -20px;
+  }
+
+  .shell-main .iq-objs .iq-chain {
+    padding-left: 24px;
+  }
+
+  .shell-main .iq-objs .iq-chain::before {
+    left: 5px;
+  }
+
+  .shell-main .iq-objs .iq-step {
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-objs .iq-step::before {
+    top: 21px;
+    left: -23px;
+    width: 9px;
+    height: 9px;
+    margin: 0;
+    border-width: 1.5px;
+  }
+
+  .shell-main .iq-objs .iq-status {
+    padding: 14px 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* arguments: only the steps of the map keep a (quiet) outline, because it is a diagram */
+  .shell-main .iq-arg-medal {
+    display: none;
+  }
+
+  .shell-main .iq-facts.iq-arg-facts {
+    border-color: var(--hair);
+  }
+
+  .shell-main .iq-arguments .iq-thesis,
+  .shell-main .iq-sec-arguments .iq-thesis {
+    padding: 4px 0 4px 16px;
+    border: 0;
+    border-left: 2px solid #d6ad66;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-sec-arguments .iq-thesis::before {
+    display: none;
+  }
+
+  .shell-main .iq-amap {
+    padding: 22px 0;
+    border: 0;
+    border-top: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-node {
+    border-color: var(--hair);
+    border-radius: 10px;
+    background: rgba(14, 20, 17, 0.6);
+    box-shadow: none;
+  }
+
+  .shell-main .iq-node.conclusion {
+    border-color: rgba(214, 173, 102, 0.5);
+  }
+
+  .shell-main .iq-arg-side {
+    padding: 18px 0;
+    border: 0;
+    border-top: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+  }
+
+  /* a thinker or experiment */
+  .shell-main .iq-exp-q {
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* sources */
+  .shell-main .iq-sec-sources .iq-src-group {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-sec-sources .iq-src {
+    padding: 14px 0;
+  }
+
+  .shell-main .iq-src-head {
+    padding-left: 0;
+  }
+
+  .shell-main .iq-sec-sources .iq-src-n {
+    justify-content: flex-start;
+    width: 24px;
+    border: 0;
+  }
+
+  .shell-main .iq-sec-sources .iq-src-form {
+    padding-left: 0;
+    border: 0;
+  }
+
+  .shell-main .iq-sec-sources .iq-src {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+
+  .shell-main .iq-src-more {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #e8c47c;
+  }
+
+  /* the first part has nothing before it: no empty box */
+  .shell-main .iq-main > .iq-pager .iq-pager-btn.next {
+    border-left: 0;
+  }
+
+  .shell-main .iq-main > .iq-pager .iq-pager-btn,
+  .shell-main .iq-main > .iq-pager .iq-pager-btn.next {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  /* ── a school's article, a lesson, the question of God */
+  .shell-main .sp-hero,
+  .shell-main .lp-hero {
+    margin-right: -20px;
+    margin-left: -20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .shell-main .sp-icon-btn,
+  .shell-main .bk-tool,
+  .shell-main .bk-turn {
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .bk-tool,
+  .shell-main .bk-turn {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .shell-main .detail.lp-paper,
+  .shell-main .detail.god-detail {
+    margin-right: -20px;
+    margin-left: -20px;
+    padding-right: 20px;
+    padding-left: 20px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* ── comparing, credits */
+  .shell-main .cmp-facts > div,
+  .shell-main .credit-row {
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* ═══════════════ third layer: ornate frames inside single pages ═══════════════ */
+@media (max-width: 720px) {
+  .shell-main .iq-main > div + div > .iq-sec {
+    padding-top: 8px;
+    border-top: 0;
+  }
+
+  .shell-main .iq-positions .iq-pos,
+  .shell-main .iq-positions .iq-pos:first-child,
+  .shell-main .iq-positions .iq-pos.open {
+    padding: 20px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-hero .save-btn {
+    padding-left: 0;
+    background: none;
+    text-shadow: 0 1px 6px #000;
+  }
+
+  .shell-main .iq-hero .iq-icon-btn {
+    background: none;
+  }
+
+  /* a challenge: the statement and its answers, without the plate around them */
+  .shell-main .dc-plate {
+    padding-right: 0;
+    padding-left: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .dc-plate-corner,
+  .shell-main .dc-plate-crest {
+    display: none;
+  }
+
+  .shell-main .dc-pill {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .shell-main .dc-cards {
+    gap: 0;
+    border-top: 1px solid var(--hair);
+  }
+
+  .shell-main .dc-card,
+  .shell-main .dc-card.is-on {
+    min-height: 0;
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .dc-card.is-on .dc-card-word {
+    color: #f4d794;
+  }
+
+  .shell-main .dc-card:has(input:focus-visible) {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* the story: answers as rows on the same paper, the side notes on the plain page */
+  .shell-main .manuscript .ms-choices {
+    gap: 0;
+  }
+
+  .shell-main .manuscript .ms-choices .choice {
+    grid-template-columns: 26px 44px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(133, 97, 47, 0.3);
+    background: none;
+    clip-path: none;
+    filter: none;
+  }
+
+  .shell-main .manuscript .ms-choices .choice::before,
+  .shell-main .manuscript .ms-choices .choice::after {
+    display: none;
+  }
+
+  .shell-main .manuscript .ms-choices .choice:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 2px;
+  }
+
+  .shell-main .manuscript .ms-choices .choice .num {
+    width: 26px;
+    height: 26px;
+    background: none;
+    clip-path: none;
+    color: #7a5520;
+    font-size: 1.3rem;
+  }
+
+  .shell-main .manuscript .ms-choices .ms-choice-medal {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .manuscript .ms-choices .ms-choice-medal::after {
+    display: none;
+  }
+
+  .shell-main .manuscript .ms-choices .ms-choice-text {
+    grid-column: 3;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shell-main .cp-panel {
+    padding: 0;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .shell-main .cp-panel::before {
+    display: none;
+  }
+
+  /* the question of God, on parchment */
+  .shell-main .detail .arg-card,
+  .shell-main .detail .list-block {
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(90, 66, 28, 0.18);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .detail .daily {
+    padding: 4px 0 4px 16px;
+    border: 0;
+    border-left: 2px solid #a37a37;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .detail .detail-icon {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .detail .save-btn {
+    border-color: transparent;
+    background: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell-main .iq-main .iq-sec {
+    border-top: 0;
+  }
+
+  .shell-main .sina-nav.compact {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell-main .iq-main .iq-sec {
+    background: none;
+  }
+
+  .shell-main .iq-main > div + div > .iq-sec {
+    padding-top: 0;
+  }
+
+  .shell-main .iq-panel .iq-box {
+    padding: 18px 0;
+    border: 0;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .shell-main .iq-src.open .iq-src-more {
+    background: none;
+  }
+
+  .shell-main .iq-src-detail {
+    padding: 4px 0 6px 14px;
+    border: 0;
+    border-left: 2px solid rgba(214, 173, 102, 0.45);
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-note.iq-gaps {
+    padding: 4px 0 4px 16px;
+    border: 0;
+    border-left: 2px solid rgba(214, 173, 102, 0.45);
+    border-radius: 0;
+    background: none;
+  }
+
+  .shell-main .iq-note.iq-gaps::before {
+    display: none;
+  }
+
+  .shell-main .personal-list.pl-frame {
+    overflow: hidden;
+  }
+}
