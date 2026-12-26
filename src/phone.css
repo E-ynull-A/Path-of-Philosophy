@@ -1410,3 +1410,60 @@
     overflow: hidden;
   }
 }
+
+/* ── pictures under the top bar melt into the page instead of starting at a hard line */
+@media (max-width: 720px) {
+  .shell-main .iq-hero {
+    background: linear-gradient(180deg, transparent 0, #090e0b 150px);
+  }
+
+  .shell-main .iq-hero::before {
+    height: 250px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.35) 34px, rgba(0, 0, 0, 0.8) 78px, #000 112px, rgba(0, 0, 0, 0.6) 62%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.35) 34px, rgba(0, 0, 0, 0.8) 78px, #000 112px, rgba(0, 0, 0, 0.6) 62%, transparent 100%);
+  }
+
+  .shell-main .lp-hero {
+    background: linear-gradient(180deg, transparent 0, #0a100d 130px);
+  }
+
+  .shell-main .lp-hero::after {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 130px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 130px);
+  }
+
+  .shell-main .lp-hero-art {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 130px), linear-gradient(90deg, transparent 0, #000 50%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 130px), linear-gradient(90deg, transparent 0, #000 50%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  .shell-main .tp-feature,
+  .shell-main .sch-room {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.4) 36px, #000 112px);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.4) 36px, #000 112px);
+  }
+
+  .shell-main .sch-stage::before {
+    background: linear-gradient(180deg, transparent 0, rgba(15, 13, 10, 0.25) 150px, #0f0d0a 262px);
+  }
+
+  .shell-main .ch-hero-figure,
+  .shell-main .st-cover {
+    margin-right: -20px;
+    margin-left: -20px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.45) 28px, #000 84px, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.45) 28px, #000 84px, #000 72%, transparent 100%);
+  }
+
+  /* the story's picture keeps its place in the column, so its sides fade as well */
+  .shell-main .st-cover {
+    margin-right: 0;
+    margin-left: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.45) 28px, #000 84px, #000 72%, transparent 100%), linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 0.45) 28px, #000 84px, #000 72%, transparent 100%), linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
